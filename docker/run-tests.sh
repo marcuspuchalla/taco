@@ -28,5 +28,7 @@ done
 docker compose up -d --wait --wait-timeout 120 "${services[@]}"
 docker inspect $(docker compose ps -q) --format '{{json .}}' > reports/runtime-containers.jsonl
 docker image inspect $(docker compose images -q | sort -u) > reports/runtime-images.json
+# Match the owner of the bind-mounted reports on Linux. With all capabilities
+# dropped, container root cannot overwrite files owned by the checkout user.
 # docker compose run propagates the runner's status, including unavailable adapters.
-docker compose run --rm --no-deps test-runner
+docker compose run --rm --no-deps --user "$(id -u):$(id -g)" test-runner
