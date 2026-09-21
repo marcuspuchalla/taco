@@ -10,121 +10,71 @@ use CBOR::XS;
 use Time::HiRes qw(gettimeofday tv_interval);
 use POSIX qw(INFINITY);
 use Encode qw(decode_utf8);
+use B ();
+use Scalar::Util qw(refaddr);
+use Math::BigInt;
+use Types::Serialiser;
 
 my $PORT = 8080;
 my $LIBRARY_NAME = 'CBOR::XS';
 my $LIBRARY_VERSION = '1.87';
 my $MAX_BODY_SIZE = 10 * 1024 * 1024;  # 10MB limit
 
+sub typed { return {type=>$_[0],value=>$_[1]}; }
 sub to_json_safe {
-    my ($value) = @_;
-    return undef unless defined $value;
-
-    my $ref = ref($value);
-
-    # Handle JSON::XS::Boolean or Types::Serialiser::Boolean
-    if ($ref eq 'JSON::XS::Boolean' || $ref eq 'Types::Serialiser::Boolean') {
-        return $value ? JSON::XS::true : JSON::XS::false;
-    }
-
+    my ($value)=@_;
+    return typed('simple',22) unless defined $value;
+    my $ref=ref($value);
+    return typed('simple',23) if $ref && refaddr($value)==refaddr(Types::Serialiser::error);
+    if ($ref eq 'JSON::XS::Boolean' || $ref eq 'Types::Serialiser::Boolean') { return typed('simple',$value?21:20); }
     if (!$ref) {
-        # Scalar - could be number or string
-        # Check for special floats (use eval to avoid warnings)
-        my $is_nan = eval { $value != $value };
-        if ($is_nan) {
-            return { '__cbor_float__' => 'NaN' };
+        my $flags=B::svref_2object(\$value)->FLAGS;
+        if ($flags & B::SVf_IOK()) { return typed('integer',"$value"); }
+        if ($flags & B::SVf_NOK()) {
+            my $text="$value";
+            if ($value != $value) { my $bits=Math::BigInt->from_hex('0x'.unpack('H*',pack('d>',$value)));my $sign=$bits->copy->brsft(63);my $payload=$bits->copy->band(Math::BigInt->new(2)->bpow(52)->bdec)->blsft(12);$text="nan:$sign:$payload"; }
+            elsif ($value == POSIX::INFINITY) {$text='Infinity';}
+            elsif ($value == -POSIX::INFINITY) {$text='-Infinity';}
+            elsif ($value == 0 && (unpack('H*',pack('d>',$value)) =~ /^8/)) {$text='-0';}
+            return typed('float',$text);
         }
-        my $is_inf = eval { $value == POSIX::INFINITY };
-        if ($is_inf) {
-            return { '__cbor_float__' => 'Infinity' };
-        }
-        my $is_neginf = eval { $value == -POSIX::INFINITY };
-        if ($is_neginf) {
-            return { '__cbor_float__' => '-Infinity' };
-        }
-        # Check for big integers
-        if ($value =~ /^-?\d+$/ && (length($value) > 15 || abs($value) > 9007199254740991)) {
-            return "$value";  # Return as string
-        }
-        return $value;
+        return utf8::is_utf8($value) ? typed('text',$value) : typed('bytes',unpack('H*',$value));
     }
-
-    if ($ref eq 'ARRAY') {
-        return [map { to_json_safe($_) } @$value];
-    }
-
+    if ($ref eq 'ARRAY') {return typed('array',[map {to_json_safe($_)} @$value]);}
     if ($ref eq 'HASH') {
-        my %result;
-        for my $key (keys %$value) {
-            my $key_str = ref($key) ? encode_json(to_json_safe($key)) : $key;
-            $result{$key_str} = to_json_safe($value->{$key});
-        }
-        return \%result;
+        # CBOR::XS stringifies map keys; report this model limitation explicitly.
+        die "adapter_limitation: CBOR::XS native hash has lost original map key types";
     }
-
-    if ($ref eq 'CBOR::XS::Tagged') {
-        return {
-            '__cbor_tag__' => $value->tag,
-            '__cbor_value__' => to_json_safe($value->value)
-        };
-    }
-
-    # Byte strings are returned as blessed refs
-    if (UNIVERSAL::isa($value, 'CBOR::XS::bytes')) {
-        return { '__cbor_bytes__' => unpack('H*', $$value) };
-    }
-
-    # Handle other refs
-    if ($ref eq 'SCALAR') {
-        if (defined $$value && $$value eq '') {
-            return { '__cbor_undefined__' => JSON::XS::true };
-        }
-        return $$value;
-    }
-
-    return "$value";  # Stringify unknown types
+    if ($ref eq 'CBOR::XS::Tagged') { return {type=>'tag',tag=>"$value->[0]",value=>to_json_safe($value->[1])}; }
+    die "adapter_limitation: unsupported native value $ref";
 }
-
 sub from_json_safe {
-    my ($value) = @_;
-    return undef unless defined $value;
-
-    my $ref = ref($value);
-
-    if ($ref eq 'HASH') {
-        if (exists $value->{'__cbor_bytes__'}) {
-            my $bytes = pack('H*', $value->{'__cbor_bytes__'});
-            return \$bytes;
-        }
-        if (exists $value->{'__cbor_float__'}) {
-            my $f = $value->{'__cbor_float__'};
-            return 'NaN' + 0 if $f eq 'NaN';
-            return POSIX::INFINITY if $f eq 'Infinity';
-            return -POSIX::INFINITY if $f eq '-Infinity';
-        }
-        if (exists $value->{'__cbor_undefined__'}) {
-            return \undef;
-        }
-
-        my %result;
-        for my $key (keys %$value) {
-            $result{$key} = from_json_safe($value->{$key});
-        }
-        return \%result;
+    my ($item)=@_;my $type=$item->{type};my $value=$item->{value};
+    return CBOR::XS::as_int(0+$value) if $type eq 'integer';
+    return CBOR::XS::as_text($value) if $type eq 'text';
+    return CBOR::XS::as_bytes(pack('H*',$value)) if $type eq 'bytes';
+    if($type eq 'float') {
+        my $number;
+        if($value =~ /^nan:([01]):(\d+)$/) {my $bits=Math::BigInt->new($1)->blsft(63)->bior(Math::BigInt->new(2047)->blsft(52))->bior(Math::BigInt->new($2)->brsft(12));my $hex=$bits->as_hex;$hex=~s/^0x//;$number=unpack('d>',pack('H*',('0'x(16-length($hex))).$hex));}
+        elsif($value eq 'NaN') {$number=POSIX::nan('');}
+        elsif($value eq 'Infinity') {$number=POSIX::INFINITY;}
+        elsif($value eq '-Infinity') {$number=-POSIX::INFINITY;}
+        else {$number=0.0+$value;}
+        return CBOR::XS::as_float64($number);
     }
-
-    if ($ref eq 'ARRAY') {
-        return [map { from_json_safe($_) } @$value];
-    }
-
-    return $value;
+    return [map {from_json_safe($_)} @$value] if $type eq 'array';
+    if($type eq 'map') {my @pairs;for my $pair(@$value){push @pairs,from_json_safe($pair->[0]),from_json_safe($pair->[1]);}return CBOR::XS::as_map(\@pairs);}
+    return CBOR::XS::tag(0+$item->{tag},from_json_safe($value)) if $type eq 'tag';
+    if($type eq 'simple') {return Types::Serialiser::false if $value==20;return Types::Serialiser::true if $value==21;return undef if $value==22;return Types::Serialiser::error if $value==23;}
+    die "unsupported: protocol type/simple value";
 }
 
 sub handle_health {
     return {
         status => 'ok',
         library => $LIBRARY_NAME,
-        version => $LIBRARY_VERSION,
+        version => $CBOR::XS::VERSION,
+        protocolVersion => 3, runtime => "$^V", profiles => ['permissive'], operations => ['decode','encode','roundtrip','byte-roundtrip'], fidelity => 'Native scalar flags; map decoding cannot preserve key types',
         language => 'perl'
     };
 }
@@ -139,13 +89,15 @@ sub handle_decode {
     my $hex = $body->{hex};
     my $start = [gettimeofday];
     my $result;
+    my $origin = "codec";
 
     eval {
         my $bytes = pack('H*', $hex);
-        my $cbor = CBOR::XS->new;
+        my $cbor = CBOR::XS->new->filter(sub {})->forbid_objects->max_depth(100)->max_size(10*1024*1024);
         my $decoded = $cbor->decode($bytes);
         my $duration = tv_interval($start) * 1000;
 
+        $origin = "conversion";
         $result = {
             success => JSON::XS::true,
             result => to_json_safe($decoded),
@@ -155,7 +107,7 @@ sub handle_decode {
     if ($@) {
         my $error = $@;
         $error =~ s/\s+at\s+\S+\s+line\s+\d+.*//s;
-        return { success => JSON::XS::false, error => $error };
+        return { success => JSON::XS::false, error => {code => ($origin eq 'conversion' || $error =~ /adapter_limitation/ ? 'adapter_limitation' : $error =~ /Can't locate|Undefined subroutine|Can't use/i ? 'codec_error' : $error =~ /unsupported/i ? 'unsupported' : $error =~ /depth|size|memory/i ? 'resource_limit' : 'invalid'), message => "$error"} };
     }
     return $result;
 }
@@ -169,10 +121,12 @@ sub handle_encode {
 
     my $start = [gettimeofday];
     my $result;
+    my $origin = "conversion";
 
     eval {
         my $value = from_json_safe($body->{value});
-        my $cbor = CBOR::XS->new;
+        my $cbor = CBOR::XS->new->filter(sub {})->forbid_objects->max_depth(100)->max_size(10*1024*1024);
+        $origin = "codec";
         my $encoded = $cbor->encode($value);
         my $duration = tv_interval($start) * 1000;
 
@@ -185,7 +139,7 @@ sub handle_encode {
     if ($@) {
         my $error = $@;
         $error =~ s/\s+at\s+\S+\s+line\s+\d+.*//s;
-        return { success => JSON::XS::false, error => $error };
+        return { success => JSON::XS::false, error => {code => ($origin eq 'conversion' ? 'adapter_limitation' : $error =~ /depth|size|memory/i ? 'resource_limit' : 'codec_error'), message => "$error"} };
     }
     return $result;
 }
@@ -211,7 +165,7 @@ sub parse_request {
         if ($len > $MAX_BODY_SIZE) {
             return { method => $method, path => $path, body => '', error => 'Request body too large (max 10MB)' };
         }
-        read($client, $body, $len);
+        while(length($body)<$len) { my $part='';my $count=read($client,$part,$len-length($body));last unless $count;$body.=$part; }
     }
 
     return { method => $method, path => $path, body => $body };

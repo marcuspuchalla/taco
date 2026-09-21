@@ -1,0 +1,1174 @@
+{
+  "schemaVersion": 3,
+  "testCases": [
+    {
+      "schemaVersion": 3,
+      "id": "malformed-truncated-empty",
+      "category": "malformed",
+      "description": "Empty input",
+      "inputHex": "",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "malformed-truncated-uint-24",
+      "category": "malformed",
+      "description": "Truncated: uint with additional info 24 but no byte",
+      "inputHex": "18",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "452ba1ddef80246c48be7690193c76c1d61185906be9401014fe14f1be64b74f",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "malformed-truncated-uint-25",
+      "category": "malformed",
+      "description": "Truncated: uint with additional info 25 but only 1 byte",
+      "inputHex": "1901",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "ddab094fcd1ca5f66239f6c35e74e47524dddd5833cd8bc370ba19b67491b350",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "malformed-truncated-bytes",
+      "category": "malformed",
+      "description": "Truncated: byte string length 10 but only 5 bytes",
+      "inputHex": "4a0102030405",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "e4f7d05fc167a523742055691d37e0fb1355f747123aa78f629bece254c2de6a",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "malformed-truncated-text",
+      "category": "malformed",
+      "description": "Truncated: text string length 10 but only 3 bytes",
+      "inputHex": "6a414243",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "a48656eabf731b68a0ea6a89a309e73042c2a8ea84b24c162c3b54b38e8ee1a1",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "malformed-truncated-array",
+      "category": "malformed",
+      "description": "Truncated: array length 5 but only 3 elements",
+      "inputHex": "85010203",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "4f17b9105eb5e28aa3b94327355e806954ef8520f87bb00624c5196c83a5f6fa",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "malformed-truncated-map",
+      "category": "malformed",
+      "description": "Truncated: map length 2 but only 1 pair",
+      "inputHex": "a2010203",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "dd0cc58e03ccd3f16045eb5421d1cf261b9a43dcc9413e0123e1201be652e2f3",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "malformed-reserved-uint-28",
+      "category": "malformed",
+      "description": "Reserved: major type 0 additional info 28",
+      "inputHex": "1c",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "bd4fc42a21f1f860a1030e6eba23d53ecab71bd19297ab6c074381d4ecee0018",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "malformed-reserved-uint-29",
+      "category": "malformed",
+      "description": "Reserved: major type 0 additional info 29",
+      "inputHex": "1d",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "1f18d650d205d71d934c3646ff5fac1c096ba52eba4cf758b865364f4167d3cd",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "malformed-reserved-uint-30",
+      "category": "malformed",
+      "description": "Reserved: major type 0 additional info 30",
+      "inputHex": "1e",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "9652595f37edd08c51dfa26567e6cd76e6fa2709c3e578478ca398d316837a7a",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "malformed-reserved-tag-28",
+      "category": "malformed",
+      "description": "Reserved: major type 6 additional info 28",
+      "inputHex": "dc",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "fb95aa98d6e6c5827a57ec17b978d647fcc01d98c357b7e64989af57339e9ac3",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "malformed-utf8-overlong",
+      "category": "malformed",
+      "description": "Invalid UTF-8: Overlong encoding of NULL",
+      "inputHex": "63c08041",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "eaeb423719e01c2f48cbe62af94fd39e361a206d4bf1a2803b731938301065a8",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "��A"
+        }
+      },
+      "anyOf": [
+        {
+          "success": false,
+          "errorCodes": [
+            "malformed",
+            "invalid",
+            "rejected"
+          ]
+        },
+        {
+          "success": true,
+          "value": {
+            "type": "text",
+            "value": "��A"
+          }
+        },
+        {
+          "success": true,
+          "value": {
+            "type": "text",
+            "value": "��A"
+          }
+        }
+      ],
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "malformed-utf8-surrogate-high",
+      "category": "malformed",
+      "description": "Invalid UTF-8: High surrogate half (U+D800)",
+      "inputHex": "63eda080",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "177734908469c8b1011633be6815ec0e50a7f1ac3e6b7c99f3311db89b48c6ca",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "���"
+        }
+      },
+      "anyOf": [
+        {
+          "success": false,
+          "errorCodes": [
+            "malformed",
+            "invalid",
+            "rejected"
+          ]
+        },
+        {
+          "success": true,
+          "value": {
+            "type": "text",
+            "value": "���"
+          }
+        },
+        {
+          "success": true,
+          "value": {
+            "type": "text",
+            "value": "���"
+          }
+        }
+      ],
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "malformed-utf8-surrogate-low",
+      "category": "malformed",
+      "description": "Invalid UTF-8: Low surrogate half (U+DC00)",
+      "inputHex": "63edb080",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "5ccf66bb69864715304504bf8b119b20718e09676561c2aa8fc7c6192ae90267",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "���"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "malformed-utf8-truncated-2byte",
+      "category": "malformed",
+      "description": "Invalid UTF-8: Truncated 2-byte sequence",
+      "inputHex": "61c2",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "f700bdc73aa05b66bf73480e872964c474495277aaf86696713d7c24cd81f875",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "�"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "malformed-utf8-truncated-3byte",
+      "category": "malformed",
+      "description": "Invalid UTF-8: Truncated 3-byte sequence",
+      "inputHex": "62e282",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "899edfe1b307aafa42e7e18c11273bab0afffd400ccdd2c1cf43600437cb1138",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "�"
+        }
+      },
+      "anyOf": [
+        {
+          "success": false,
+          "errorCodes": [
+            "malformed",
+            "invalid",
+            "rejected"
+          ]
+        },
+        {
+          "success": true,
+          "value": {
+            "type": "text",
+            "value": "�"
+          }
+        },
+        {
+          "success": true,
+          "value": {
+            "type": "text",
+            "value": "�"
+          }
+        }
+      ],
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "malformed-utf8-invalid-continuation",
+      "category": "malformed",
+      "description": "Invalid UTF-8: Invalid continuation byte",
+      "inputHex": "62c241",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "99b2d93d2a61ffed7ae904ff7433c07cc92cdc0c19f8886f3e72c4e9a7e0127e",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "�A"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "malformed-utf8-beyond-unicode",
+      "category": "malformed",
+      "description": "Invalid UTF-8: Code point beyond U+10FFFF",
+      "inputHex": "64f4908080",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "bdcea5951c76e5f6ba0d1720f4ebd493eaf7041c40eceb2b56d1ded727efb48b",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "����"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "malformed-break-outside-indefinite",
+      "category": "malformed",
+      "description": "Break code (0xFF) outside indefinite context",
+      "inputHex": "ff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "malformed-break-after-definite-array",
+      "category": "malformed",
+      "description": "Break code after definite-length array",
+      "inputHex": "83010203ff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "8197074e80d96153331de3e21dc8611a760036e124b297be835df0ad564ed60b",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "malformed-break-as-map-key",
+      "category": "malformed",
+      "description": "Break code used as map key",
+      "inputHex": "bfff01ff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "980dd1640a86fbac1e07104faa02a5eed248ddf520bd6fc5fbfc8da1b51c3ce8",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "malformed-map-odd-elements",
+      "category": "malformed",
+      "description": "Map with odd number of elements (key without value)",
+      "inputHex": "a16161",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "dd6bc896e35467ea6ec29f79457edf1bab24d38055900b02c309c4c9b3cc7110",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "malformed-map-indefinite-odd",
+      "category": "malformed",
+      "description": "Indefinite map with odd elements",
+      "inputHex": "bf616101616202616303ff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "644ca6b7151b9de15374d2f0fb5d3157ce469eb3218191bf7e578d0018c5c4ba",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "a"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "b"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "c"
+              },
+              {
+                "type": "integer",
+                "value": "3"
+              }
+            ]
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "malformed-nested-indefinite-bytes",
+      "category": "malformed",
+      "description": "Nested indefinite byte strings",
+      "inputHex": "5f5f4101ff420203ff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "2598d1c19fe7bfa36335254a8912de0f783989edec1febfa8f1c010125db27ef",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "malformed-nested-indefinite-text",
+      "category": "malformed",
+      "description": "Nested indefinite text strings",
+      "inputHex": "7f7f6161ff6262ff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "8fd8ff90ddd0d1c9401221392e278cf36e8e5f4765ed77783b748fab8eddd117",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "malformed-simple-reserved-0-19",
+      "category": "malformed",
+      "description": "Reserved simple value 19 in two-byte form",
+      "inputHex": "f813",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "c899a7153a62653f012cd77f193872412b781d15dedc82711eaa14f2886fb5da",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "malformed-simple-false-twobyte",
+      "category": "malformed",
+      "description": "False encoded in two-byte form",
+      "inputHex": "f814",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "8d5abc08d4f4f01b8c53fa37075df1aadb02f976a004d89fbc1cfa4acb9ed51c",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "malformed-trailing-bytes-after-int",
+      "category": "malformed",
+      "description": "Trailing bytes after complete integer",
+      "inputHex": "0101",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "9dcf97a184f32623d11a73124ceb99a5709b083721e878a16d78f596718ba7b2",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "anyOf": [
+        {
+          "success": false,
+          "errorCodes": [
+            "malformed",
+            "invalid",
+            "rejected"
+          ]
+        },
+        {
+          "success": false,
+          "errorCodes": [
+            "malformed",
+            "invalid",
+            "rejected"
+          ]
+        }
+      ],
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "malformed-trailing-bytes-after-array",
+      "category": "malformed",
+      "description": "Trailing bytes after complete array",
+      "inputHex": "830102030405",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "8d692974449f066d5e593c524897b4a1471f56893f01994f6ec65768810ae26b",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "anyOf": [
+        {
+          "success": false,
+          "errorCodes": [
+            "malformed",
+            "invalid",
+            "rejected"
+          ]
+        },
+        {
+          "success": false,
+          "errorCodes": [
+            "malformed",
+            "invalid",
+            "rejected"
+          ]
+        }
+      ],
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "malformed-tag-0-invalid-content",
+      "category": "malformed",
+      "description": "Tag 0 (datetime) with non-string content (integer)",
+      "inputHex": "c001",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "04b2bc61031e5e4002c21ef9b7be1dd338dd6757e2b90a5b956b7603bca5a3af",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "0",
+          "value": {
+            "type": "integer",
+            "value": "1"
+          }
+        }
+      },
+      "anyOf": [
+        {
+          "success": true,
+          "value": {
+            "type": "tag",
+            "tag": "0",
+            "value": {
+              "type": "integer",
+              "value": "1"
+            }
+          }
+        },
+        {
+          "success": false,
+          "errorCodes": [
+            "malformed",
+            "invalid",
+            "rejected"
+          ]
+        }
+      ],
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "malformed-tag-1-invalid-content",
+      "category": "malformed",
+      "description": "Tag 1 (epoch) with string content",
+      "inputHex": "c16568656c6c6f",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "2696980f4563f3a6955935f66bba80fe7fd90ce67cc05b65befbae381cfa8714",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "1",
+          "value": {
+            "type": "text",
+            "value": "hello"
+          }
+        }
+      },
+      "anyOf": [
+        {
+          "success": true,
+          "value": {
+            "type": "tag",
+            "tag": "1",
+            "value": {
+              "type": "text",
+              "value": "hello"
+            }
+          }
+        },
+        {
+          "success": false,
+          "errorCodes": [
+            "malformed",
+            "invalid",
+            "rejected"
+          ]
+        }
+      ],
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "malformed-tag-2-invalid-content",
+      "category": "malformed",
+      "description": "Tag 2 (bignum) with non-bytes content",
+      "inputHex": "c201",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.malformed"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "53522cf4f248caa75f77430fcf176ed00c486a0307b24b2b03e929a5a35e51e5",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "2",
+          "value": {
+            "type": "integer",
+            "value": "1"
+          }
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1940 @@
+{
+  "schemaVersion": 3,
+  "testCases": [
+    {
+      "schemaVersion": 3,
+      "id": "cose-CWT-A_3",
+      "description": "cose-CWT-A_3",
+      "category": "roadmap",
+      "inputHex": "d28443a10126a05850a70175636f61703a2f2f61732e6578616d706c652e636f6d02656572696b77037818636f61703a2f2f6c696768742e6578616d706c652e636f6d041a5612aeb0051a5610d9f0061a5610d9f007420b7158405427c1ff28d23fbad1f29c4c7c6a555e601d6fa29f9179bc3d7438bacaca5acd08c8d4d4f96131680c429a01f85951ecee743a52b9b63632c57209120e1c9e30",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://github.com/cose-wg/Examples/tree/53c9d634333bb4f529d78f5980fffa2667ee2c12",
+        "bytesSha256": "22040c2580831e3392379443f9be6823863ef674ce2b733f72f22bcd95b9975a",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "kty": "EC",
+          "crv": "P-256",
+          "x": "FDMpzOeGjkFpJ1mc9lo0884v_aVafspp7YkZo5TULw8",
+          "y": "YPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257k"
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-CWT-A_3-signature-altered",
+      "description": "cose-CWT-A_3-signature-altered",
+      "category": "roadmap",
+      "inputHex": "d28443a10126a05850a70175636f61703a2f2f61732e6578616d706c652e636f6d02656572696b77037818636f61703a2f2f6c696768742e6578616d706c652e636f6d041a5612aeb0051a5610d9f0061a5610d9f007420b7158405427c1ff28d23fbad1f29c4c7c6a555e601d6fa29f9179bc3d7438bacaca5acd08c8d4d4f96131680c429a01f85951ecee743a52b9b63632c57209120e1c9e31",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://github.com/cose-wg/Examples/tree/53c9d634333bb4f529d78f5980fffa2667ee2c12",
+        "bytesSha256": "a295aea48831d53a4dd27e6d01db43f75f1d495f36116aa417603a55b99f5283",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 20
+        }
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "kty": "EC",
+          "crv": "P-256",
+          "x": "FDMpzOeGjkFpJ1mc9lo0884v_aVafspp7YkZo5TULw8",
+          "y": "YPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257k"
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-CWT-A_3-aad-altered",
+      "description": "cose-CWT-A_3-aad-altered",
+      "category": "roadmap",
+      "inputHex": "d28443a10126a05850a70175636f61703a2f2f61732e6578616d706c652e636f6d02656572696b77037818636f61703a2f2f6c696768742e6578616d706c652e636f6d041a5612aeb0051a5610d9f0061a5610d9f007420b7158405427c1ff28d23fbad1f29c4c7c6a555e601d6fa29f9179bc3d7438bacaca5acd08c8d4d4f96131680c429a01f85951ecee743a52b9b63632c57209120e1c9e30",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://github.com/cose-wg/Examples/tree/53c9d634333bb4f529d78f5980fffa2667ee2c12",
+        "bytesSha256": "22040c2580831e3392379443f9be6823863ef674ce2b733f72f22bcd95b9975a",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 20
+        }
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "kty": "EC",
+          "crv": "P-256",
+          "x": "FDMpzOeGjkFpJ1mc9lo0884v_aVafspp7YkZo5TULw8",
+          "y": "YPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257k"
+        },
+        "externalAAD": "00"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-sign1-tests-sign-pass-01",
+      "description": "cose-sign1-tests-sign-pass-01",
+      "category": "roadmap",
+      "inputHex": "d28441a0a201260442313154546869732069732074686520636f6e74656e742e584087db0d2e5571843b78ac33ecb2830df7b6e0a4d5b7376de336b23c591c90c425317e56127fbe04370097ce347087b233bf722b64072beb4486bda4031d27244f",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://github.com/cose-wg/Examples/tree/53c9d634333bb4f529d78f5980fffa2667ee2c12",
+        "bytesSha256": "400fbb35d13543097ec7cc9e21e71e4edb18849aff915ee17730507dcdc76d21",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "kty": "EC",
+          "crv": "P-256",
+          "x": "usWxHK2PmfnHKwXPS54m0kTcGJ90UiglWiGahtagnv8",
+          "y": "IBOL-C3BttVivg-lSreASjpkttcsz-1rb7btKLv8EX4"
+        },
+        "algorithm": -7
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-sign1-tests-sign-pass-01-signature-altered",
+      "description": "cose-sign1-tests-sign-pass-01-signature-altered",
+      "category": "roadmap",
+      "inputHex": "d28441a0a201260442313154546869732069732074686520636f6e74656e742e584087db0d2e5571843b78ac33ecb2830df7b6e0a4d5b7376de336b23c591c90c425317e56127fbe04370097ce347087b233bf722b64072beb4486bda4031d27244e",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://github.com/cose-wg/Examples/tree/53c9d634333bb4f529d78f5980fffa2667ee2c12",
+        "bytesSha256": "53317c43fe95879a35cf2e49db60e5e6fb084c18c559c8406e0dcf18227a340f",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 20
+        }
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "kty": "EC",
+          "crv": "P-256",
+          "x": "usWxHK2PmfnHKwXPS54m0kTcGJ90UiglWiGahtagnv8",
+          "y": "IBOL-C3BttVivg-lSreASjpkttcsz-1rb7btKLv8EX4"
+        },
+        "algorithm": -7
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-sign1-tests-sign-pass-01-aad-altered",
+      "description": "cose-sign1-tests-sign-pass-01-aad-altered",
+      "category": "roadmap",
+      "inputHex": "d28441a0a201260442313154546869732069732074686520636f6e74656e742e584087db0d2e5571843b78ac33ecb2830df7b6e0a4d5b7376de336b23c591c90c425317e56127fbe04370097ce347087b233bf722b64072beb4486bda4031d27244f",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://github.com/cose-wg/Examples/tree/53c9d634333bb4f529d78f5980fffa2667ee2c12",
+        "bytesSha256": "400fbb35d13543097ec7cc9e21e71e4edb18849aff915ee17730507dcdc76d21",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 20
+        }
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "kty": "EC",
+          "crv": "P-256",
+          "x": "usWxHK2PmfnHKwXPS54m0kTcGJ90UiglWiGahtagnv8",
+          "y": "IBOL-C3BttVivg-lSreASjpkttcsz-1rb7btKLv8EX4"
+        },
+        "algorithm": -7,
+        "externalAAD": "00"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-sign1-tests-sign-pass-02",
+      "description": "cose-sign1-tests-sign-pass-02",
+      "category": "roadmap",
+      "inputHex": "d28443a10126a10442313154546869732069732074686520636f6e74656e742e584010729cd711cb3813d8d8e944a8da7111e7b258c9bdca6135f7ae1adbee9509891267837e1e33bd36c150326ae62755c6bd8e540c3e8f92d7d225e8db72b8820b",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://github.com/cose-wg/Examples/tree/53c9d634333bb4f529d78f5980fffa2667ee2c12",
+        "bytesSha256": "806cb45fc09dc7784315da4707260c4add7a48444d61a61431845abe21c8ef23",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "kty": "EC",
+          "crv": "P-256",
+          "x": "usWxHK2PmfnHKwXPS54m0kTcGJ90UiglWiGahtagnv8",
+          "y": "IBOL-C3BttVivg-lSreASjpkttcsz-1rb7btKLv8EX4"
+        },
+        "externalAAD": "11aa22bb33cc44dd55006699"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-sign1-tests-sign-pass-02-signature-altered",
+      "description": "cose-sign1-tests-sign-pass-02-signature-altered",
+      "category": "roadmap",
+      "inputHex": "d28443a10126a10442313154546869732069732074686520636f6e74656e742e584010729cd711cb3813d8d8e944a8da7111e7b258c9bdca6135f7ae1adbee9509891267837e1e33bd36c150326ae62755c6bd8e540c3e8f92d7d225e8db72b8820a",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://github.com/cose-wg/Examples/tree/53c9d634333bb4f529d78f5980fffa2667ee2c12",
+        "bytesSha256": "9f42fcb20e1a853056a4ed592bf1bed46b19701ac28bdd1dd254405dfda417ac",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 20
+        }
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "kty": "EC",
+          "crv": "P-256",
+          "x": "usWxHK2PmfnHKwXPS54m0kTcGJ90UiglWiGahtagnv8",
+          "y": "IBOL-C3BttVivg-lSreASjpkttcsz-1rb7btKLv8EX4"
+        },
+        "externalAAD": "11aa22bb33cc44dd55006699"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-sign1-tests-sign-pass-02-aad-altered",
+      "description": "cose-sign1-tests-sign-pass-02-aad-altered",
+      "category": "roadmap",
+      "inputHex": "d28443a10126a10442313154546869732069732074686520636f6e74656e742e584010729cd711cb3813d8d8e944a8da7111e7b258c9bdca6135f7ae1adbee9509891267837e1e33bd36c150326ae62755c6bd8e540c3e8f92d7d225e8db72b8820b",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://github.com/cose-wg/Examples/tree/53c9d634333bb4f529d78f5980fffa2667ee2c12",
+        "bytesSha256": "806cb45fc09dc7784315da4707260c4add7a48444d61a61431845abe21c8ef23",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 20
+        }
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "kty": "EC",
+          "crv": "P-256",
+          "x": "usWxHK2PmfnHKwXPS54m0kTcGJ90UiglWiGahtagnv8",
+          "y": "IBOL-C3BttVivg-lSreASjpkttcsz-1rb7btKLv8EX4"
+        },
+        "externalAAD": "00"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-P-256",
+      "description": "cose-P-256",
+      "category": "roadmap",
+      "inputHex": "d28443a10126a0581f524643203930353220657874656e73696f6e20766572696669636174696f6e5840661a6f1c29dc2a2aaed69fc89260edb4c96091d966062946bb31f8482cfe7025f5f511058543c4cccef524b6d0513f6562c9730740e9aa0ecfebdda663163988",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://www.rfc-editor.org/rfc/rfc9052.html#section-4.4",
+        "bytesSha256": "7c8b8458f6eac5f9ff57f565529673f38f2d013e8949ac2cf2052c7a4206ddaa",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "kty": "EC",
+          "x": "I-HNu415o61pESWBQdtwo3w2YP-zZoKMP-N-viI3Ozg",
+          "y": "fnhBLSD4R5aKChRjUAYiX9zshTLtv97pgOpOKJXTt5A",
+          "crv": "P-256"
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-P-256-payload-altered",
+      "description": "cose-P-256-payload-altered",
+      "category": "roadmap",
+      "inputHex": "d28443a10126a047616c74657265645840661a6f1c29dc2a2aaed69fc89260edb4c96091d966062946bb31f8482cfe7025f5f511058543c4cccef524b6d0513f6562c9730740e9aa0ecfebdda663163988",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://www.rfc-editor.org/rfc/rfc9052.html#section-4.4",
+        "bytesSha256": "cf74e51b953e26621f9c2d97a9ed6a7a4026a3bd4344bdd188587c6b92f71459",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 20
+        }
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "kty": "EC",
+          "x": "I-HNu415o61pESWBQdtwo3w2YP-zZoKMP-N-viI3Ozg",
+          "y": "fnhBLSD4R5aKChRjUAYiX9zshTLtv97pgOpOKJXTt5A",
+          "crv": "P-256"
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-P-256-detached",
+      "description": "cose-P-256-detached",
+      "category": "roadmap",
+      "inputHex": "d28443a10126a0f65840661a6f1c29dc2a2aaed69fc89260edb4c96091d966062946bb31f8482cfe7025f5f511058543c4cccef524b6d0513f6562c9730740e9aa0ecfebdda663163988",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://www.rfc-editor.org/rfc/rfc9052.html#section-4.4",
+        "bytesSha256": "0d2ecac8f1c423e7a1faa6b67533558a304dfd5740a4b2db40e552e82a93f1b1",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "kty": "EC",
+          "x": "I-HNu415o61pESWBQdtwo3w2YP-zZoKMP-N-viI3Ozg",
+          "y": "fnhBLSD4R5aKChRjUAYiX9zshTLtv97pgOpOKJXTt5A",
+          "crv": "P-256"
+        },
+        "detachedPayload": "524643203930353220657874656e73696f6e20766572696669636174696f6e"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-P-256-missing-detached",
+      "description": "cose-P-256-missing-detached",
+      "category": "roadmap",
+      "inputHex": "d28443a10126a0f65840661a6f1c29dc2a2aaed69fc89260edb4c96091d966062946bb31f8482cfe7025f5f511058543c4cccef524b6d0513f6562c9730740e9aa0ecfebdda663163988",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://www.rfc-editor.org/rfc/rfc9052.html#section-4.4",
+        "bytesSha256": "0d2ecac8f1c423e7a1faa6b67533558a304dfd5740a4b2db40e552e82a93f1b1",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed"
+        ]
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "kty": "EC",
+          "x": "I-HNu415o61pESWBQdtwo3w2YP-zZoKMP-N-viI3Ozg",
+          "y": "fnhBLSD4R5aKChRjUAYiX9zshTLtv97pgOpOKJXTt5A",
+          "crv": "P-256"
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-P-256-disallowed-algorithm",
+      "description": "cose-P-256-disallowed-algorithm",
+      "category": "roadmap",
+      "inputHex": "d28443a10126a0581f524643203930353220657874656e73696f6e20766572696669636174696f6e5840661a6f1c29dc2a2aaed69fc89260edb4c96091d966062946bb31f8482cfe7025f5f511058543c4cccef524b6d0513f6562c9730740e9aa0ecfebdda663163988",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://www.rfc-editor.org/rfc/rfc9052.html#section-4.4",
+        "bytesSha256": "7c8b8458f6eac5f9ff57f565529673f38f2d013e8949ac2cf2052c7a4206ddaa",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed"
+        ]
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "kty": "EC",
+          "x": "I-HNu415o61pESWBQdtwo3w2YP-zZoKMP-N-viI3Ozg",
+          "y": "fnhBLSD4R5aKChRjUAYiX9zshTLtv97pgOpOKJXTt5A",
+          "crv": "P-256"
+        },
+        "algorithms": [
+          -8
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-P-384",
+      "description": "cose-P-384",
+      "category": "roadmap",
+      "inputHex": "d28444a1013822a0581f524643203930353220657874656e73696f6e20766572696669636174696f6e5860dddd8969b2a9d21d9e176ec54809ddd1954634d324ad9aa7a806095b4658aaca0420e06c69b444745eb60978b9fdf14c8949ca361e0b98147694f8d1a3c55bac7cec5c06372cafe62e2a3ebb787489f3438efb41204b33b373bad148f3ee6264",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://www.rfc-editor.org/rfc/rfc9052.html#section-4.4",
+        "bytesSha256": "7eb2835711335c850b7113619e26901c333f6c23753f215968dc4a7c4424cf3b",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "kty": "EC",
+          "x": "JTk1MG90VYcPKiszNCqfxhW78TLzzSaYvECPFjDqQlsHWV2a0JgEVGd2Qc25t3Pd",
+          "y": "FAO8A0V-8EVe7g8VsV0y4uKY-kGZ-sMF5bOOKyQibpkZuEdpOxLm9lndFtbXMcjH",
+          "crv": "P-384"
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-P-384-payload-altered",
+      "description": "cose-P-384-payload-altered",
+      "category": "roadmap",
+      "inputHex": "d28444a1013822a047616c74657265645860dddd8969b2a9d21d9e176ec54809ddd1954634d324ad9aa7a806095b4658aaca0420e06c69b444745eb60978b9fdf14c8949ca361e0b98147694f8d1a3c55bac7cec5c06372cafe62e2a3ebb787489f3438efb41204b33b373bad148f3ee6264",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://www.rfc-editor.org/rfc/rfc9052.html#section-4.4",
+        "bytesSha256": "d4626c5440dee318a9665f131187fa8a09286a252261fe8c370432d4392a66da",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 20
+        }
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "kty": "EC",
+          "x": "JTk1MG90VYcPKiszNCqfxhW78TLzzSaYvECPFjDqQlsHWV2a0JgEVGd2Qc25t3Pd",
+          "y": "FAO8A0V-8EVe7g8VsV0y4uKY-kGZ-sMF5bOOKyQibpkZuEdpOxLm9lndFtbXMcjH",
+          "crv": "P-384"
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-P-384-detached",
+      "description": "cose-P-384-detached",
+      "category": "roadmap",
+      "inputHex": "d28444a1013822a0f65860dddd8969b2a9d21d9e176ec54809ddd1954634d324ad9aa7a806095b4658aaca0420e06c69b444745eb60978b9fdf14c8949ca361e0b98147694f8d1a3c55bac7cec5c06372cafe62e2a3ebb787489f3438efb41204b33b373bad148f3ee6264",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://www.rfc-editor.org/rfc/rfc9052.html#section-4.4",
+        "bytesSha256": "0a74d9de3aead78d1bba6f253cfd9cb26c5c665a952d21bb603da7fad0a898e0",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "kty": "EC",
+          "x": "JTk1MG90VYcPKiszNCqfxhW78TLzzSaYvECPFjDqQlsHWV2a0JgEVGd2Qc25t3Pd",
+          "y": "FAO8A0V-8EVe7g8VsV0y4uKY-kGZ-sMF5bOOKyQibpkZuEdpOxLm9lndFtbXMcjH",
+          "crv": "P-384"
+        },
+        "detachedPayload": "524643203930353220657874656e73696f6e20766572696669636174696f6e"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-P-384-missing-detached",
+      "description": "cose-P-384-missing-detached",
+      "category": "roadmap",
+      "inputHex": "d28444a1013822a0f65860dddd8969b2a9d21d9e176ec54809ddd1954634d324ad9aa7a806095b4658aaca0420e06c69b444745eb60978b9fdf14c8949ca361e0b98147694f8d1a3c55bac7cec5c06372cafe62e2a3ebb787489f3438efb41204b33b373bad148f3ee6264",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://www.rfc-editor.org/rfc/rfc9052.html#section-4.4",
+        "bytesSha256": "0a74d9de3aead78d1bba6f253cfd9cb26c5c665a952d21bb603da7fad0a898e0",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed"
+        ]
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "kty": "EC",
+          "x": "JTk1MG90VYcPKiszNCqfxhW78TLzzSaYvECPFjDqQlsHWV2a0JgEVGd2Qc25t3Pd",
+          "y": "FAO8A0V-8EVe7g8VsV0y4uKY-kGZ-sMF5bOOKyQibpkZuEdpOxLm9lndFtbXMcjH",
+          "crv": "P-384"
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-P-384-disallowed-algorithm",
+      "description": "cose-P-384-disallowed-algorithm",
+      "category": "roadmap",
+      "inputHex": "d28444a1013822a0581f524643203930353220657874656e73696f6e20766572696669636174696f6e5860dddd8969b2a9d21d9e176ec54809ddd1954634d324ad9aa7a806095b4658aaca0420e06c69b444745eb60978b9fdf14c8949ca361e0b98147694f8d1a3c55bac7cec5c06372cafe62e2a3ebb787489f3438efb41204b33b373bad148f3ee6264",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://www.rfc-editor.org/rfc/rfc9052.html#section-4.4",
+        "bytesSha256": "7eb2835711335c850b7113619e26901c333f6c23753f215968dc4a7c4424cf3b",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed"
+        ]
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "kty": "EC",
+          "x": "JTk1MG90VYcPKiszNCqfxhW78TLzzSaYvECPFjDqQlsHWV2a0JgEVGd2Qc25t3Pd",
+          "y": "FAO8A0V-8EVe7g8VsV0y4uKY-kGZ-sMF5bOOKyQibpkZuEdpOxLm9lndFtbXMcjH",
+          "crv": "P-384"
+        },
+        "algorithms": [
+          -8
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-P-521",
+      "description": "cose-P-521",
+      "category": "roadmap",
+      "inputHex": "d28444a1013823a0581f524643203930353220657874656e73696f6e20766572696669636174696f6e588401239bcc197125fa5854aa51b573b562e57da45a78d2fa5af5827e155b314a18a2ccb7a784469f8940f5496d1bcaac11b5e5548ebe02b0acadca8f807928e06dd1b401a51ab08059fb95178318f9be5a258a941bd511f47ac99983a47d9b8b54107187942f35ad4f2d79fb8e0e6e0ea95fd29205ea673e47ece9d1b5c43095631a2a33ab",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://www.rfc-editor.org/rfc/rfc9052.html#section-4.4",
+        "bytesSha256": "81b9d222c77419d392580847031e928822f34825e01861666d3858b7ac0e1475",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "kty": "EC",
+          "x": "AK7alkryA5MUSwFs6ZpfPy1p18FmMvBRrq21UttBx4dB9QkCyCBZtU8_6RRnuCsT52k5dNMJd9vpV1nlEtlw599B",
+          "y": "Ac1lxtEN0nJ8v5chsTl--BfMl6V8H62uWhpCtNaUQTNqFdU0-uFQTJsOHvjsNqn4IJZAdQkj3HcXWJTW5VhJuti_",
+          "crv": "P-521"
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-P-521-payload-altered",
+      "description": "cose-P-521-payload-altered",
+      "category": "roadmap",
+      "inputHex": "d28444a1013823a047616c7465726564588401239bcc197125fa5854aa51b573b562e57da45a78d2fa5af5827e155b314a18a2ccb7a784469f8940f5496d1bcaac11b5e5548ebe02b0acadca8f807928e06dd1b401a51ab08059fb95178318f9be5a258a941bd511f47ac99983a47d9b8b54107187942f35ad4f2d79fb8e0e6e0ea95fd29205ea673e47ece9d1b5c43095631a2a33ab",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://www.rfc-editor.org/rfc/rfc9052.html#section-4.4",
+        "bytesSha256": "e86b4c157b510a1c75f80794750365b66f49e52d386ceda673878c809ffb2912",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 20
+        }
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "kty": "EC",
+          "x": "AK7alkryA5MUSwFs6ZpfPy1p18FmMvBRrq21UttBx4dB9QkCyCBZtU8_6RRnuCsT52k5dNMJd9vpV1nlEtlw599B",
+          "y": "Ac1lxtEN0nJ8v5chsTl--BfMl6V8H62uWhpCtNaUQTNqFdU0-uFQTJsOHvjsNqn4IJZAdQkj3HcXWJTW5VhJuti_",
+          "crv": "P-521"
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-P-521-detached",
+      "description": "cose-P-521-detached",
+      "category": "roadmap",
+      "inputHex": "d28444a1013823a0f6588401239bcc197125fa5854aa51b573b562e57da45a78d2fa5af5827e155b314a18a2ccb7a784469f8940f5496d1bcaac11b5e5548ebe02b0acadca8f807928e06dd1b401a51ab08059fb95178318f9be5a258a941bd511f47ac99983a47d9b8b54107187942f35ad4f2d79fb8e0e6e0ea95fd29205ea673e47ece9d1b5c43095631a2a33ab",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://www.rfc-editor.org/rfc/rfc9052.html#section-4.4",
+        "bytesSha256": "d904c4252fef1c6554f31e4105c65ae9371c2832931c2b5eccb5d6f3291eab52",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "kty": "EC",
+          "x": "AK7alkryA5MUSwFs6ZpfPy1p18FmMvBRrq21UttBx4dB9QkCyCBZtU8_6RRnuCsT52k5dNMJd9vpV1nlEtlw599B",
+          "y": "Ac1lxtEN0nJ8v5chsTl--BfMl6V8H62uWhpCtNaUQTNqFdU0-uFQTJsOHvjsNqn4IJZAdQkj3HcXWJTW5VhJuti_",
+          "crv": "P-521"
+        },
+        "detachedPayload": "524643203930353220657874656e73696f6e20766572696669636174696f6e"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-P-521-missing-detached",
+      "description": "cose-P-521-missing-detached",
+      "category": "roadmap",
+      "inputHex": "d28444a1013823a0f6588401239bcc197125fa5854aa51b573b562e57da45a78d2fa5af5827e155b314a18a2ccb7a784469f8940f5496d1bcaac11b5e5548ebe02b0acadca8f807928e06dd1b401a51ab08059fb95178318f9be5a258a941bd511f47ac99983a47d9b8b54107187942f35ad4f2d79fb8e0e6e0ea95fd29205ea673e47ece9d1b5c43095631a2a33ab",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://www.rfc-editor.org/rfc/rfc9052.html#section-4.4",
+        "bytesSha256": "d904c4252fef1c6554f31e4105c65ae9371c2832931c2b5eccb5d6f3291eab52",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed"
+        ]
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "kty": "EC",
+          "x": "AK7alkryA5MUSwFs6ZpfPy1p18FmMvBRrq21UttBx4dB9QkCyCBZtU8_6RRnuCsT52k5dNMJd9vpV1nlEtlw599B",
+          "y": "Ac1lxtEN0nJ8v5chsTl--BfMl6V8H62uWhpCtNaUQTNqFdU0-uFQTJsOHvjsNqn4IJZAdQkj3HcXWJTW5VhJuti_",
+          "crv": "P-521"
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-P-521-disallowed-algorithm",
+      "description": "cose-P-521-disallowed-algorithm",
+      "category": "roadmap",
+      "inputHex": "d28444a1013823a0581f524643203930353220657874656e73696f6e20766572696669636174696f6e588401239bcc197125fa5854aa51b573b562e57da45a78d2fa5af5827e155b314a18a2ccb7a784469f8940f5496d1bcaac11b5e5548ebe02b0acadca8f807928e06dd1b401a51ab08059fb95178318f9be5a258a941bd511f47ac99983a47d9b8b54107187942f35ad4f2d79fb8e0e6e0ea95fd29205ea673e47ece9d1b5c43095631a2a33ab",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://www.rfc-editor.org/rfc/rfc9052.html#section-4.4",
+        "bytesSha256": "81b9d222c77419d392580847031e928822f34825e01861666d3858b7ac0e1475",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed"
+        ]
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "kty": "EC",
+          "x": "AK7alkryA5MUSwFs6ZpfPy1p18FmMvBRrq21UttBx4dB9QkCyCBZtU8_6RRnuCsT52k5dNMJd9vpV1nlEtlw599B",
+          "y": "Ac1lxtEN0nJ8v5chsTl--BfMl6V8H62uWhpCtNaUQTNqFdU0-uFQTJsOHvjsNqn4IJZAdQkj3HcXWJTW5VhJuti_",
+          "crv": "P-521"
+        },
+        "algorithms": [
+          -8
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-Ed25519",
+      "description": "cose-Ed25519",
+      "category": "roadmap",
+      "inputHex": "d28443a10127a0581f524643203930353220657874656e73696f6e20766572696669636174696f6e58409ad5cc0ffe86b173aa4a3a0c1adeb274830baa52a871f8a1fe258d77250285f897f37b81e2834c67816e349099989843c0b54f3bfe7599ff4467d46fffc8ed0a",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://www.rfc-editor.org/rfc/rfc9052.html#section-4.4",
+        "bytesSha256": "b4f8221c4976ebd0dfacc86e804f3363393966e61cce47c2ef880c0e9291d562",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "alg": "Ed25519",
+          "crv": "Ed25519",
+          "x": "k3OQAtXZff4i5Ne3LVbtNY4SJ1_Hogg6qwYU-w4Hpyw",
+          "kty": "OKP"
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-Ed25519-payload-altered",
+      "description": "cose-Ed25519-payload-altered",
+      "category": "roadmap",
+      "inputHex": "d28443a10127a047616c746572656458409ad5cc0ffe86b173aa4a3a0c1adeb274830baa52a871f8a1fe258d77250285f897f37b81e2834c67816e349099989843c0b54f3bfe7599ff4467d46fffc8ed0a",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://www.rfc-editor.org/rfc/rfc9052.html#section-4.4",
+        "bytesSha256": "878f82490065d3411622dd1fc8828ff7a9bcbedc15d4493a19afcf05cdb4fe39",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 20
+        }
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "alg": "Ed25519",
+          "crv": "Ed25519",
+          "x": "k3OQAtXZff4i5Ne3LVbtNY4SJ1_Hogg6qwYU-w4Hpyw",
+          "kty": "OKP"
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-Ed25519-detached",
+      "description": "cose-Ed25519-detached",
+      "category": "roadmap",
+      "inputHex": "d28443a10127a0f658409ad5cc0ffe86b173aa4a3a0c1adeb274830baa52a871f8a1fe258d77250285f897f37b81e2834c67816e349099989843c0b54f3bfe7599ff4467d46fffc8ed0a",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://www.rfc-editor.org/rfc/rfc9052.html#section-4.4",
+        "bytesSha256": "0b1d3122f9dfe7d254e3b49ae22755323bcc488f4f9a1ebf3a03d65ff49314a4",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "alg": "Ed25519",
+          "crv": "Ed25519",
+          "x": "k3OQAtXZff4i5Ne3LVbtNY4SJ1_Hogg6qwYU-w4Hpyw",
+          "kty": "OKP"
+        },
+        "detachedPayload": "524643203930353220657874656e73696f6e20766572696669636174696f6e"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-Ed25519-missing-detached",
+      "description": "cose-Ed25519-missing-detached",
+      "category": "roadmap",
+      "inputHex": "d28443a10127a0f658409ad5cc0ffe86b173aa4a3a0c1adeb274830baa52a871f8a1fe258d77250285f897f37b81e2834c67816e349099989843c0b54f3bfe7599ff4467d46fffc8ed0a",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://www.rfc-editor.org/rfc/rfc9052.html#section-4.4",
+        "bytesSha256": "0b1d3122f9dfe7d254e3b49ae22755323bcc488f4f9a1ebf3a03d65ff49314a4",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed"
+        ]
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "alg": "Ed25519",
+          "crv": "Ed25519",
+          "x": "k3OQAtXZff4i5Ne3LVbtNY4SJ1_Hogg6qwYU-w4Hpyw",
+          "kty": "OKP"
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-Ed25519-disallowed-algorithm",
+      "description": "cose-Ed25519-disallowed-algorithm",
+      "category": "roadmap",
+      "inputHex": "d28443a10127a0581f524643203930353220657874656e73696f6e20766572696669636174696f6e58409ad5cc0ffe86b173aa4a3a0c1adeb274830baa52a871f8a1fe258d77250285f897f37b81e2834c67816e349099989843c0b54f3bfe7599ff4467d46fffc8ed0a",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://www.rfc-editor.org/rfc/rfc9052.html#section-4.4",
+        "bytesSha256": "b4f8221c4976ebd0dfacc86e804f3363393966e61cce47c2ef880c0e9291d562",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed"
+        ]
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "alg": "Ed25519",
+          "crv": "Ed25519",
+          "x": "k3OQAtXZff4i5Ne3LVbtNY4SJ1_Hogg6qwYU-w4Hpyw",
+          "kty": "OKP"
+        },
+        "algorithms": [
+          -7
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-Ed448",
+      "description": "cose-Ed448",
+      "category": "roadmap",
+      "inputHex": "d28443a10127a0581f524643203930353220657874656e73696f6e20766572696669636174696f6e5872d5fe24843b74d61c0a2081154855eeb5a4cfec356ab8c71fa621d268f97deb086ab998adbf62235c9ca5aa5cff63230f9ec661e4ab4c81670078e97722468ba03f91583d55583a32c8e8f9555d44fcd8a58052b3030b57738c00e973803ba58484d5529e1f6ea29a706a3167ad1cc99c3600",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://www.rfc-editor.org/rfc/rfc9052.html#section-4.4",
+        "bytesSha256": "86f4d91c99ff8c9cccf4397a71d227339c8e14a09f7bd815a0711809bfa93038",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "alg": "Ed448",
+          "crv": "Ed448",
+          "x": "HGNgPwXCZwsmFOvhL1lHqhtPfjCe5OO_yZHeuYe166BHKh02KK1crwODvZPukF2hj7GKEyfDtiyA",
+          "kty": "OKP"
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-Ed448-payload-altered",
+      "description": "cose-Ed448-payload-altered",
+      "category": "roadmap",
+      "inputHex": "d28443a10127a047616c74657265645872d5fe24843b74d61c0a2081154855eeb5a4cfec356ab8c71fa621d268f97deb086ab998adbf62235c9ca5aa5cff63230f9ec661e4ab4c81670078e97722468ba03f91583d55583a32c8e8f9555d44fcd8a58052b3030b57738c00e973803ba58484d5529e1f6ea29a706a3167ad1cc99c3600",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://www.rfc-editor.org/rfc/rfc9052.html#section-4.4",
+        "bytesSha256": "102868cbf43429d536abfa0fb8a6ce4074d04dbc7e6e0b11ebc501e3a7701107",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 20
+        }
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "alg": "Ed448",
+          "crv": "Ed448",
+          "x": "HGNgPwXCZwsmFOvhL1lHqhtPfjCe5OO_yZHeuYe166BHKh02KK1crwODvZPukF2hj7GKEyfDtiyA",
+          "kty": "OKP"
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-Ed448-detached",
+      "description": "cose-Ed448-detached",
+      "category": "roadmap",
+      "inputHex": "d28443a10127a0f65872d5fe24843b74d61c0a2081154855eeb5a4cfec356ab8c71fa621d268f97deb086ab998adbf62235c9ca5aa5cff63230f9ec661e4ab4c81670078e97722468ba03f91583d55583a32c8e8f9555d44fcd8a58052b3030b57738c00e973803ba58484d5529e1f6ea29a706a3167ad1cc99c3600",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://www.rfc-editor.org/rfc/rfc9052.html#section-4.4",
+        "bytesSha256": "c35c401b37cc4b6e28c3e18abb8d92327c0b29553378d0343c2dfa592727eb55",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "alg": "Ed448",
+          "crv": "Ed448",
+          "x": "HGNgPwXCZwsmFOvhL1lHqhtPfjCe5OO_yZHeuYe166BHKh02KK1crwODvZPukF2hj7GKEyfDtiyA",
+          "kty": "OKP"
+        },
+        "detachedPayload": "524643203930353220657874656e73696f6e20766572696669636174696f6e"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-Ed448-missing-detached",
+      "description": "cose-Ed448-missing-detached",
+      "category": "roadmap",
+      "inputHex": "d28443a10127a0f65872d5fe24843b74d61c0a2081154855eeb5a4cfec356ab8c71fa621d268f97deb086ab998adbf62235c9ca5aa5cff63230f9ec661e4ab4c81670078e97722468ba03f91583d55583a32c8e8f9555d44fcd8a58052b3030b57738c00e973803ba58484d5529e1f6ea29a706a3167ad1cc99c3600",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://www.rfc-editor.org/rfc/rfc9052.html#section-4.4",
+        "bytesSha256": "c35c401b37cc4b6e28c3e18abb8d92327c0b29553378d0343c2dfa592727eb55",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed"
+        ]
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "alg": "Ed448",
+          "crv": "Ed448",
+          "x": "HGNgPwXCZwsmFOvhL1lHqhtPfjCe5OO_yZHeuYe166BHKh02KK1crwODvZPukF2hj7GKEyfDtiyA",
+          "kty": "OKP"
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-Ed448-disallowed-algorithm",
+      "description": "cose-Ed448-disallowed-algorithm",
+      "category": "roadmap",
+      "inputHex": "d28443a10127a0581f524643203930353220657874656e73696f6e20766572696669636174696f6e5872d5fe24843b74d61c0a2081154855eeb5a4cfec356ab8c71fa621d268f97deb086ab998adbf62235c9ca5aa5cff63230f9ec661e4ab4c81670078e97722468ba03f91583d55583a32c8e8f9555d44fcd8a58052b3030b57738c00e973803ba58484d5529e1f6ea29a706a3167ad1cc99c3600",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "cryptographic-verification-vector",
+        "source": "https://www.rfc-editor.org/rfc/rfc9052.html#section-4.4",
+        "bytesSha256": "86f4d91c99ff8c9cccf4397a71d227339c8e14a09f7bd815a0711809bfa93038",
+        "generation": "Published cose-wg fixture, or independently signed using Node Web Crypto and node-cbor"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed"
+        ]
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "alg": "Ed448",
+          "crv": "Ed448",
+          "x": "HGNgPwXCZwsmFOvhL1lHqhtPfjCe5OO_yZHeuYe166BHKh02KK1crwODvZPukF2hj7GKEyfDtiyA",
+          "kty": "OKP"
+        },
+        "algorithms": [
+          -7
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-sign-multi-valid",
+      "description": "cose-sign-multi-valid",
+      "category": "roadmap",
+      "inputHex": "d862844da1036a746578742f706c61696ea0581e54776f207369676e6174757265732c20626f74682072657175697265642e828343a10127a05840b685f10fc92940f7c717e5b3fe7ffc2eae57cf8f4486e8501de0f1b22cabb9e7ea24a2ccdd8a535c7364efc5feb407d7babcd6e8e85c372b77b6efc0b0f00b0e8343a10127a05840b685f10fc92940f7c717e5b3fe7ffc2eae57cf8f4486e8501de0f1b22cabb9e7ea24a2ccdd8a535c7364efc5feb407d7babcd6e8e85c372b77b6efc0b0f00b0e",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9052.html#section-4.4",
+        "bytesSha256": "0beb367f82e75fa8033e1c07baffe1a43274f27f2ac8920a4902950d14c50113"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "messageType": "Sign",
+        "keys": [
+          {
+            "key_ops": [
+              "verify"
+            ],
+            "ext": true,
+            "alg": "Ed25519",
+            "crv": "Ed25519",
+            "x": "8KSxUq-Ihu6nKhkQRTaBXH7PiOWVVvJItV86ASLD8bk",
+            "kty": "OKP"
+          },
+          {
+            "key_ops": [
+              "verify"
+            ],
+            "ext": true,
+            "alg": "Ed25519",
+            "crv": "Ed25519",
+            "x": "8KSxUq-Ihu6nKhkQRTaBXH7PiOWVVvJItV86ASLD8bk",
+            "kty": "OKP"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-sign-multi-tampered-second",
+      "description": "cose-sign-multi-tampered-second",
+      "category": "roadmap",
+      "inputHex": "d862844da1036a746578742f706c61696ea0581e54776f207369676e6174757265732c20626f74682072657175697265642e828343a10127a05840b685f10fc92940f7c717e5b3fe7ffc2eae57cf8f4486e8501de0f1b22cabb9e7ea24a2ccdd8a535c7364efc5feb407d7babcd6e8e85c372b77b6efc0b0f00b0e8343a10127a05840b785f10fc92940f7c717e5b3fe7ffc2eae57cf8f4486e8501de0f1b22cabb9e7ea24a2ccdd8a535c7364efc5feb407d7babcd6e8e85c372b77b6efc0b0f00b0e",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9052.html#section-4.4",
+        "bytesSha256": "81f8061b499709875c183f2a110feefc1a3dfea0f6b591404e4495556dde51d3"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 20
+        }
+      },
+      "operations": [
+        "cose-verify"
+      ],
+      "options": {
+        "messageType": "Sign",
+        "keys": [
+          {
+            "key_ops": [
+              "verify"
+            ],
+            "ext": true,
+            "alg": "Ed25519",
+            "crv": "Ed25519",
+            "x": "8KSxUq-Ihu6nKhkQRTaBXH7PiOWVVvJItV86ASLD8bk",
+            "kty": "OKP"
+          },
+          {
+            "key_ops": [
+              "verify"
+            ],
+            "ext": true,
+            "alg": "Ed25519",
+            "crv": "Ed25519",
+            "x": "8KSxUq-Ihu6nKhkQRTaBXH7PiOWVVvJItV86ASLD8bk",
+            "kty": "OKP"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-rfc9864-P-256-valid",
+      "description": "RFC 9864 P-256 signature",
+      "category": "roadmap",
+      "profile": "permissive",
+      "layer": "extension",
+      "inputHex": "d28443a10128a05352464320393836342072656772657373696f6e58401b84b11af47fd522a00f4a56029ab78becba4c40e477eb7db5f4a20fb881eb20ebfd60d3fb500fbce27b1e78c2c1be781bce7ce527d361fa41121ee6f0cc3136",
+      "operations": [
+        "cose-verify"
+      ],
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9864.html",
+        "bytesSha256": "a71d8b74499e1613bd653194647709b14f5596e76f2f202edd5c023c5f6070ae"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "kty": "EC",
+          "x": "XxVGTxCOgJBJhTH1nx3VAzw0BX8nnye6FMAXNi5EBuI",
+          "y": "g1znXKRqCigbVpwpM42lxz92Dc1D_oDgutcU-wvnHms",
+          "crv": "P-256"
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-rfc9864-P-256-tampered",
+      "description": "RFC 9864 P-256 signature",
+      "category": "roadmap",
+      "profile": "permissive",
+      "layer": "extension",
+      "inputHex": "d28443a10128a05352464320393836342072656772657373696f6e58401a84b11af47fd522a00f4a56029ab78becba4c40e477eb7db5f4a20fb881eb20ebfd60d3fb500fbce27b1e78c2c1be781bce7ce527d361fa41121ee6f0cc3136",
+      "operations": [
+        "cose-verify"
+      ],
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9864.html",
+        "bytesSha256": "c38691e875e461f0395bd8e4abb5080f2bb652133aad6a0acd924303702d7169"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 20
+        }
+      },
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "kty": "EC",
+          "x": "XxVGTxCOgJBJhTH1nx3VAzw0BX8nnye6FMAXNi5EBuI",
+          "y": "g1znXKRqCigbVpwpM42lxz92Dc1D_oDgutcU-wvnHms",
+          "crv": "P-256"
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-rfc9864-P-384-valid",
+      "description": "RFC 9864 P-384 signature",
+      "category": "roadmap",
+      "profile": "permissive",
+      "layer": "extension",
+      "inputHex": "d28444a1013832a05352464320393836342072656772657373696f6e586009fe240f533d3069f28dd4bb93a9792980d6e59bdbf6e47de62121de155ce243e78e39479d37bcf5c4e9832ed79e9666ce22813cea5b4d7de0189eadf1a0731778d2de0bdaa9113469a7898009964eadc373fae7c07ec25d31a22de6a4a1d50d",
+      "operations": [
+        "cose-verify"
+      ],
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9864.html",
+        "bytesSha256": "44482b40581f0c724458d0680e0036ac95c549cc42f61bd51e017dbb0d481e33"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "kty": "EC",
+          "x": "2zsnw0b2hb-aSatffsmfBwRiKtfPgpEzQTbHHcPY2EU74P_XTp6XK4ZgWdQzieL3",
+          "y": "nsovorrDYNjH78XhRYqz8y7BfYEihLopBoQPLi0YV0RomHzentghwp7G9peFsW1G",
+          "crv": "P-384"
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-rfc9864-P-384-tampered",
+      "description": "RFC 9864 P-384 signature",
+      "category": "roadmap",
+      "profile": "permissive",
+      "layer": "extension",
+      "inputHex": "d28444a1013832a05352464320393836342072656772657373696f6e586008fe240f533d3069f28dd4bb93a9792980d6e59bdbf6e47de62121de155ce243e78e39479d37bcf5c4e9832ed79e9666ce22813cea5b4d7de0189eadf1a0731778d2de0bdaa9113469a7898009964eadc373fae7c07ec25d31a22de6a4a1d50d",
+      "operations": [
+        "cose-verify"
+      ],
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9864.html",
+        "bytesSha256": "91e27c00970f68b4e962a747cf76be5dfcededf8a44971a686e9965e4c6586a4"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 20
+        }
+      },
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "kty": "EC",
+          "x": "2zsnw0b2hb-aSatffsmfBwRiKtfPgpEzQTbHHcPY2EU74P_XTp6XK4ZgWdQzieL3",
+          "y": "nsovorrDYNjH78XhRYqz8y7BfYEihLopBoQPLi0YV0RomHzentghwp7G9peFsW1G",
+          "crv": "P-384"
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-rfc9864-P-521-valid",
+      "description": "RFC 9864 P-521 signature",
+      "category": "roadmap",
+      "profile": "permissive",
+      "layer": "extension",
+      "inputHex": "d28444a1013833a05352464320393836342072656772657373696f6e5884009a0892f59a0dafbaf77cb4000bcfb180996d6fca4073a39660040d4183b2d3c7f0438c0fd4585019e7678e810db19808004667998f17c50c979c12e3306fab90e90045af33451bcfe238a038f7a448e0456c261540eb2105a9182590992e781db98c28530f1d636b7b1d3bf7d61fcb2d9eba6b079ba2612f9b1ee0c334645187b6e021",
+      "operations": [
+        "cose-verify"
+      ],
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9864.html",
+        "bytesSha256": "4e319d282148a6e30dbdc26af4809637c9dcc4bea164895e219794079655c28e"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "kty": "EC",
+          "x": "AYH_0mpoFqp9y3AMuOJz0RVaqq-4EPpy-3e-n_ky-MpmZEFzdcjroe_o_6Zeugmx1QcnepjknrEhF12sCUmxXBBV",
+          "y": "AMMv0ewpHaK8Bf-zHDe3CjHI1vNvpnwyUVYhJ6xR9kqbo8ApLQCMew13HgT4iU5NWxZ_wdjA5nA_6UlzHIAaCtDV",
+          "crv": "P-521"
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-rfc9864-P-521-tampered",
+      "description": "RFC 9864 P-521 signature",
+      "category": "roadmap",
+      "profile": "permissive",
+      "layer": "extension",
+      "inputHex": "d28444a1013833a05352464320393836342072656772657373696f6e5884019a0892f59a0dafbaf77cb4000bcfb180996d6fca4073a39660040d4183b2d3c7f0438c0fd4585019e7678e810db19808004667998f17c50c979c12e3306fab90e90045af33451bcfe238a038f7a448e0456c261540eb2105a9182590992e781db98c28530f1d636b7b1d3bf7d61fcb2d9eba6b079ba2612f9b1ee0c334645187b6e021",
+      "operations": [
+        "cose-verify"
+      ],
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9864.html",
+        "bytesSha256": "2a264bc748a25120ea85d549a14db6c22a3d56ff8241686e4831e77f656950d7"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 20
+        }
+      },
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "kty": "EC",
+          "x": "AYH_0mpoFqp9y3AMuOJz0RVaqq-4EPpy-3e-n_ky-MpmZEFzdcjroe_o_6Zeugmx1QcnepjknrEhF12sCUmxXBBV",
+          "y": "AMMv0ewpHaK8Bf-zHDe3CjHI1vNvpnwyUVYhJ6xR9kqbo8ApLQCMew13HgT4iU5NWxZ_wdjA5nA_6UlzHIAaCtDV",
+          "crv": "P-521"
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-rfc9864-Ed25519-valid",
+      "description": "RFC 9864 Ed25519 signature",
+      "category": "roadmap",
+      "profile": "permissive",
+      "layer": "extension",
+      "inputHex": "d28443a10132a05352464320393836342072656772657373696f6e5840e29ef932dcedd151a1056f647dc97572e7060a8db093ee885dba0469f4c902affe5d9bf404d96a7f5c513b38ff7f4823675212533810874d4699c1fd65f53d0e",
+      "operations": [
+        "cose-verify"
+      ],
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9864.html",
+        "bytesSha256": "95a44d9d5356808080062aeb37f61dafaae27d6153bfa86b35c5af5ae02af0b5"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "alg": "Ed25519",
+          "crv": "Ed25519",
+          "x": "TPjD4Lw45d43J4Knjn8nsolSCRLsh2jtw8_Wd5yK9-Q",
+          "kty": "OKP"
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-rfc9864-Ed25519-tampered",
+      "description": "RFC 9864 Ed25519 signature",
+      "category": "roadmap",
+      "profile": "permissive",
+      "layer": "extension",
+      "inputHex": "d28443a10132a05352464320393836342072656772657373696f6e5840e39ef932dcedd151a1056f647dc97572e7060a8db093ee885dba0469f4c902affe5d9bf404d96a7f5c513b38ff7f4823675212533810874d4699c1fd65f53d0e",
+      "operations": [
+        "cose-verify"
+      ],
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9864.html",
+        "bytesSha256": "d0614293724f92966e3a6188fb3ace49174b639e34f515aa903089caa998a0b5"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 20
+        }
+      },
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "alg": "Ed25519",
+          "crv": "Ed25519",
+          "x": "TPjD4Lw45d43J4Knjn8nsolSCRLsh2jtw8_Wd5yK9-Q",
+          "kty": "OKP"
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-rfc9864-Ed448-valid",
+      "description": "RFC 9864 Ed448 signature",
+      "category": "roadmap",
+      "profile": "permissive",
+      "layer": "extension",
+      "inputHex": "d28444a1013834a05352464320393836342072656772657373696f6e5872c2ee018c4c3411bd5ff01c71c8d1f368cd23a27ad81c4c95047a7a05fbcc4975ce507ad52019098f6c8af7786587c98fbbe7530d796ead8e8005f1f9ba9aeaab45ba69f4ba6c428598a0778d76959eecfabee3d80d362791dbfe912387012b47733bfdf7502b85773a8df2f1c680e2ec3300",
+      "operations": [
+        "cose-verify"
+      ],
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9864.html",
+        "bytesSha256": "ebe2a603eb902cfe57aee8b6a6d7ef0f3e96e84af66c91a533442f798f8f220a"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "alg": "Ed448",
+          "crv": "Ed448",
+          "x": "4Tt0zMlsSYTiH66nlmwt1L3sWdFv0kaBMvpRdb3-zmhgvI3YMhBe-Nr37JUbDbI_bgcQSeXrelmA",
+          "kty": "OKP"
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-rfc9864-Ed448-tampered",
+      "description": "RFC 9864 Ed448 signature",
+      "category": "roadmap",
+      "profile": "permissive",
+      "layer": "extension",
+      "inputHex": "d28444a1013834a05352464320393836342072656772657373696f6e5872c3ee018c4c3411bd5ff01c71c8d1f368cd23a27ad81c4c95047a7a05fbcc4975ce507ad52019098f6c8af7786587c98fbbe7530d796ead8e8005f1f9ba9aeaab45ba69f4ba6c428598a0778d76959eecfabee3d80d362791dbfe912387012b47733bfdf7502b85773a8df2f1c680e2ec3300",
+      "operations": [
+        "cose-verify"
+      ],
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9864.html",
+        "bytesSha256": "4615ef69d6d2553276eafee9c462defb7ae9115b817d896ea6f498ef4cb15f50"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 20
+        }
+      },
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "alg": "Ed448",
+          "crv": "Ed448",
+          "x": "4Tt0zMlsSYTiH66nlmwt1L3sWdFv0kaBMvpRdb3-zmhgvI3YMhBe-Nr37JUbDbI_bgcQSeXrelmA",
+          "kty": "OKP"
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-jose-curve-policy-unrestricted",
+      "description": "JWK ES256 binds P-256 even though legacy COSE ES256 permits other curves",
+      "category": "roadmap",
+      "profile": "permissive",
+      "layer": "extension",
+      "inputHex": "8443a10126a0581b4a4f5345206b657920706f6c69637920737461797320626f756e6458602e6f0ebb1213d2f4d11f491a39aaf25a1e5dd8cee0f6fbb23e241cab57303e2adec0664812b0ed4ea16fed4bbfa6e9aeb59f582719aedc09925757b7d2a53bbab95c5aac17c41bc9dc3aebd3e421a4cca9505811e281ff901da3e3aedcb4ff24",
+      "operations": [
+        "cose-verify"
+      ],
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9864.html#section-2.1",
+        "bytesSha256": "0f52d57004e8e8d409fe2d1ba154889ebb816671e46dbd86ec40ff8ae06eb9a8"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "kty": "EC",
+          "x": "TPuH5D72fNgNXcQYVkcH-sP77g1GM3tfpba1S2z6Qf-ZzXsBFiM7kl8ZcJaWY6dB",
+          "y": "m9Ys_5WQ85c6ZU_fS_BFSnX6deiRTQINP_P76YBVI5oU0po7dVLEg73rRmHqetzA",
+          "crv": "P-384"
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cose-jose-curve-policy-restricted",
+      "description": "JWK ES256 binds P-256 even though legacy COSE ES256 permits other curves",
+      "category": "roadmap",
+      "profile": "permissive",
+      "layer": "extension",
+      "inputHex": "8443a10126a0581b4a4f5345206b657920706f6c69637920737461797320626f756e6458602e6f0ebb1213d2f4d11f491a39aaf25a1e5dd8cee0f6fbb23e241cab57303e2adec0664812b0ed4ea16fed4bbfa6e9aeb59f582719aedc09925757b7d2a53bbab95c5aac17c41bc9dc3aebd3e421a4cca9505811e281ff901da3e3aedcb4ff24",
+      "operations": [
+        "cose-verify"
+      ],
+      "requirementIds": [
+        "cose.signature-verification"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9864.html#section-2.1",
+        "bytesSha256": "0f52d57004e8e8d409fe2d1ba154889ebb816671e46dbd86ec40ff8ae06eb9a8"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected"
+        ]
+      },
+      "options": {
+        "key": {
+          "key_ops": [
+            "verify"
+          ],
+          "ext": true,
+          "kty": "EC",
+          "x": "TPuH5D72fNgNXcQYVkcH-sP77g1GM3tfpba1S2z6Qf-ZzXsBFiM7kl8ZcJaWY6dB",
+          "y": "m9Ys_5WQ85c6ZU_fS_BFSnX6deiRTQINP_P76YBVI5oU0po7dVLEg73rRmHqetzA",
+          "crv": "P-384",
+          "alg": "ES256"
+        }
+      }
+    }
+  ]
+}

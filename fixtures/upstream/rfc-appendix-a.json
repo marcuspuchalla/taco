@@ -1,0 +1,3163 @@
+{
+  "schemaVersion": 3,
+  "testCases": [
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-0",
+      "description": "upstream-rfc-appendix-a-0",
+      "category": "upstream",
+      "inputHex": "00",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "0"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-1",
+      "description": "upstream-rfc-appendix-a-1",
+      "category": "upstream",
+      "inputHex": "01",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "1"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-2",
+      "description": "upstream-rfc-appendix-a-2",
+      "category": "upstream",
+      "inputHex": "0a",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "10"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-3",
+      "description": "upstream-rfc-appendix-a-3",
+      "category": "upstream",
+      "inputHex": "17",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "8f11b05da785e43e713d03774c6bd3405d99cd3024af334ffd68db663aa37034"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "23"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-4",
+      "description": "upstream-rfc-appendix-a-4",
+      "category": "upstream",
+      "inputHex": "1818",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "7c6348f7ea8a4e831aafe688a2557d7a3ab0be8549cdb190a029956ade971b15"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "24"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-5",
+      "description": "upstream-rfc-appendix-a-5",
+      "category": "upstream",
+      "inputHex": "1819",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "eb55bbe158f7e0930600c8bc71f93e2fef7ac86c386a57269ded7c97ace9831e"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "25"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-6",
+      "description": "upstream-rfc-appendix-a-6",
+      "category": "upstream",
+      "inputHex": "1864",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "877b5d35933ab6aebfce305f2ba80afb51ddae6c77a45072247a22690bde2eda"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "100"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-7",
+      "description": "upstream-rfc-appendix-a-7",
+      "category": "upstream",
+      "inputHex": "1903e8",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "5e8f74961ede79063fa728a34d36f7baf4a563b225df62e4eb9349b94d612a3f"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "1000"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-8",
+      "description": "upstream-rfc-appendix-a-8",
+      "category": "upstream",
+      "inputHex": "1a000f4240",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "cbbec14103147af122feaff2419ad885d372d04bfd9d0af1714dd20dff24b6e3"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "1000000"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-9",
+      "description": "upstream-rfc-appendix-a-9",
+      "category": "upstream",
+      "inputHex": "1b000000e8d4a51000",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "214fdb52f0e69eb826b535b2cc1ecfe798a1d3da66215cfe10f767b2c6cf9d64"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "1000000000000"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-10",
+      "description": "upstream-rfc-appendix-a-10",
+      "category": "upstream",
+      "inputHex": "1bffffffffffffffff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "2d7cb0927d162df726656d7155780f0486760e4327b537b54d0187e57209517c"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "18446744073709551615"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-11",
+      "description": "upstream-rfc-appendix-a-11",
+      "category": "upstream",
+      "inputHex": "c249010000000000000000",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "140308c2b6fefc2dab159b96a16190a016ac4a30f6130591e33a01b741a6538a"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "2",
+          "value": {
+            "type": "bytes",
+            "value": "010000000000000000"
+          }
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-12",
+      "description": "upstream-rfc-appendix-a-12",
+      "category": "upstream",
+      "inputHex": "3bffffffffffffffff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "fe8908232e288502601792e108c3d65f2aa3b2b226090851b224aee4175f020c"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "-18446744073709551616"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-13",
+      "description": "upstream-rfc-appendix-a-13",
+      "category": "upstream",
+      "inputHex": "c349010000000000000000",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "ea7a19842e8e0bb0bb6f8b6c4d9e9a762e99d2bd9c961aa294da66913fc99615"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "3",
+          "value": {
+            "type": "bytes",
+            "value": "010000000000000000"
+          }
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-14",
+      "description": "upstream-rfc-appendix-a-14",
+      "category": "upstream",
+      "inputHex": "20",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "-1"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-15",
+      "description": "upstream-rfc-appendix-a-15",
+      "category": "upstream",
+      "inputHex": "29",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "ba5ec51d07a4ac0e951608704431d59a02b21a4e951acc10505a8dc407c501ee"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "-10"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-16",
+      "description": "upstream-rfc-appendix-a-16",
+      "category": "upstream",
+      "inputHex": "3863",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "8afde23c6889fde007e74871494b3b985f3778a96e55c7b575367a84c74b8e97"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "-100"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-17",
+      "description": "upstream-rfc-appendix-a-17",
+      "category": "upstream",
+      "inputHex": "3903e7",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "e12267a8ecaa88c6f81071b963362422fff3245dee5510801dbf23768c9c4d4c"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "-1000"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-18",
+      "description": "upstream-rfc-appendix-a-18",
+      "category": "upstream",
+      "inputHex": "f90000",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "3c213998cb56b97b31168d9dce02d084fb5f5103caef41fb6dc375f593749a7d"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "0"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-19",
+      "description": "upstream-rfc-appendix-a-19",
+      "category": "upstream",
+      "inputHex": "f98000",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "e95873bb6549017f8cd72cc8af178667d65261077ca89caf09a330742965f851"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "-0"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-20",
+      "description": "upstream-rfc-appendix-a-20",
+      "category": "upstream",
+      "inputHex": "f93c00",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "d823dcdc2d6aaab28aef32ce978988f5108ff31130f79d7f77117826d2cebc15"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "1"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-21",
+      "description": "upstream-rfc-appendix-a-21",
+      "category": "upstream",
+      "inputHex": "fb3ff199999999999a",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "a4228d39c4305d53065498d47e30300bda9106f41e8fc1a7a131bf1261d7ae1a"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "1.1"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-22",
+      "description": "upstream-rfc-appendix-a-22",
+      "category": "upstream",
+      "inputHex": "f93e00",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "b68bb45ecab0329ab815daf44f5a02d2a11a8ab87fbbdf4b08bcae00cada0324"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "1.5"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-23",
+      "description": "upstream-rfc-appendix-a-23",
+      "category": "upstream",
+      "inputHex": "f97bff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "f5c6aa1852f46bdb4ea6bf642388523d2395df848dd09133281818c2284a324c"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "65504"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-24",
+      "description": "upstream-rfc-appendix-a-24",
+      "category": "upstream",
+      "inputHex": "fa47c35000",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "05a7624cd6aa2fc46465dd99039855f16816fdc7a9200b2f350170ac4ca6ac47"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "100000"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-25",
+      "description": "upstream-rfc-appendix-a-25",
+      "category": "upstream",
+      "inputHex": "fa7f7fffff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "7fc7267fa6ecb26b571d1a8554bcba16010e10e75377d9b13154bae59a0bff0e"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "3.4028234663852886e+38"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-26",
+      "description": "upstream-rfc-appendix-a-26",
+      "category": "upstream",
+      "inputHex": "fb7e37e43c8800759c",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "0d626869ae37f6148ae9a144e64ba373d6764a79bec04ca5e1dd6fc5e940bba4"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "1e+300"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-27",
+      "description": "upstream-rfc-appendix-a-27",
+      "category": "upstream",
+      "inputHex": "f90001",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "84d2bc9918d08f38fa6881f3d52207ce526699b489982bfe18a9817f53b8af95"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "5.960464477539063e-8"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-28",
+      "description": "upstream-rfc-appendix-a-28",
+      "category": "upstream",
+      "inputHex": "f90400",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "394a0478d980b32892c4cb2dde7c2485f6d21b18cca1403c378fae66daec9e09"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "0.00006103515625"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-29",
+      "description": "upstream-rfc-appendix-a-29",
+      "category": "upstream",
+      "inputHex": "f9c400",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "47184e63d117f49a70bf3392804ac72517c648002c5a44d733f6ff6a5fbf5023"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "-4"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-30",
+      "description": "upstream-rfc-appendix-a-30",
+      "category": "upstream",
+      "inputHex": "fbc010666666666666",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "b9e516c65bb0bcbab38f1217f4db07cee6099b028be4a7bea6a9eb922d4ee408"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "-4.1"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-31",
+      "description": "upstream-rfc-appendix-a-31",
+      "category": "upstream",
+      "inputHex": "f97c00",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "diagnostic": "Infinity",
+        "bytesSha256": "33198540d806815f249ae78851dafcb865dbff2fdae12608808a95fdd68a9857"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "Infinity"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-32",
+      "description": "upstream-rfc-appendix-a-32",
+      "category": "upstream",
+      "inputHex": "f97e00",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "diagnostic": "NaN",
+        "bytesSha256": "510364a22f07e10b06ba37c25de66e4b549ed7a63394eb73388b36d8deed536a"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "nan:0:9223372036854775808"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-33",
+      "description": "upstream-rfc-appendix-a-33",
+      "category": "upstream",
+      "inputHex": "f9fc00",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "diagnostic": "-Infinity",
+        "bytesSha256": "737f0b59f0006eb69b6d9ed56efe6df7667fe1c0921ad3097a76cb2e86a847b2"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "-Infinity"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-34",
+      "description": "upstream-rfc-appendix-a-34",
+      "category": "upstream",
+      "inputHex": "fa7f800000",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "diagnostic": "Infinity",
+        "bytesSha256": "a0554292322833d0517a18b8f52b95705aa524225143bf74d3071a4999b0ac3d"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "Infinity"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-35",
+      "description": "upstream-rfc-appendix-a-35",
+      "category": "upstream",
+      "inputHex": "fa7fc00000",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "diagnostic": "NaN",
+        "bytesSha256": "b2daee8371a0a6e62f1300611e5950fcbddea44e9ead56c738db3cc4382102fd"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "nan:0:9223372036854775808"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-36",
+      "description": "upstream-rfc-appendix-a-36",
+      "category": "upstream",
+      "inputHex": "faff800000",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "diagnostic": "-Infinity",
+        "bytesSha256": "0d43b979c7df3a20d28c206cb3a26467d93ac27b66fe29cecb6073b460c1a231"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "-Infinity"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-37",
+      "description": "upstream-rfc-appendix-a-37",
+      "category": "upstream",
+      "inputHex": "fb7ff0000000000000",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "diagnostic": "Infinity",
+        "bytesSha256": "6cdec179976a412f59a2f158ccd5a8d85755b1a00f5975264510030c3f2426c4"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "Infinity"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-38",
+      "description": "upstream-rfc-appendix-a-38",
+      "category": "upstream",
+      "inputHex": "fb7ff8000000000000",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "diagnostic": "NaN",
+        "bytesSha256": "c7a0b2fb24a887e3b99385cc27fd23546d12a29b9e719f532e039a16acaeef07"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "nan:0:9223372036854775808"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-39",
+      "description": "upstream-rfc-appendix-a-39",
+      "category": "upstream",
+      "inputHex": "fbfff0000000000000",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "diagnostic": "-Infinity",
+        "bytesSha256": "e539158e5cc0c246cbc3fdbef808ec59a2f7f45e939ec45c53f4ce01e0a0a49f"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "-Infinity"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-40",
+      "description": "upstream-rfc-appendix-a-40",
+      "category": "upstream",
+      "inputHex": "f4",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "2017ff3461395672aa0aa4f64894fd2f95a4b120e2690e8951656d79adc2eed2"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 20
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-41",
+      "description": "upstream-rfc-appendix-a-41",
+      "category": "upstream",
+      "inputHex": "f5",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "27abdeddfe8503496adeb623466caa47da5f63abd2bc6fa19f6cfcb73ecfed70"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-42",
+      "description": "upstream-rfc-appendix-a-42",
+      "category": "upstream",
+      "inputHex": "f6",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "b0b2988b6bbe724bacda5e9e524736de0bc7dae41c46b4213c50e1d35d4e5f13"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 22
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-43",
+      "description": "upstream-rfc-appendix-a-43",
+      "category": "upstream",
+      "inputHex": "f7",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "diagnostic": "undefined",
+        "bytesSha256": "50868f20258bbc9cce0da2719e8654c108733dd2f663b8737c574ec0ead93eb3"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 23
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-44",
+      "description": "upstream-rfc-appendix-a-44",
+      "category": "upstream",
+      "inputHex": "f0",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "diagnostic": "simple(16)",
+        "bytesSha256": "fde502858306c235a3121e42326b53228b7ef4690eeed92a2b2eafe73c03a3ef"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 16
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-45",
+      "description": "RFC 7049 simple(24) example is not well formed under RFC 8949 §3.3",
+      "category": "upstream",
+      "inputHex": "f818",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "bytesSha256": "209d9f5a949df2fddac7421214ed872f0f7dd7f793881c9b77cc409e0b0a5b35",
+        "correction": "RFC 8949 §3.3 forbids two-byte simple values below 32"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-46",
+      "description": "upstream-rfc-appendix-a-46",
+      "category": "upstream",
+      "inputHex": "f8ff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "diagnostic": "simple(255)",
+        "bytesSha256": "abc4b998a3a6e9ea57053e8feba47af7ea00b524264c6395bf269c60f03bfa9a"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 255
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-47",
+      "description": "upstream-rfc-appendix-a-47",
+      "category": "upstream",
+      "inputHex": "c074323031332d30332d32315432303a30343a30305a",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "diagnostic": "0(\"2013-03-21T20:04:00Z\")",
+        "bytesSha256": "2fa0f9b98327db5c4040f246da9a188494069106146aabed9cab6fe4be45dc82"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "0",
+          "value": {
+            "type": "text",
+            "value": "2013-03-21T20:04:00Z"
+          }
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-48",
+      "description": "upstream-rfc-appendix-a-48",
+      "category": "upstream",
+      "inputHex": "c11a514b67b0",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "diagnostic": "1(1363896240)",
+        "bytesSha256": "10debb238c3aed6abf287615af7277df1eb1e53cd960da656894912b396009da"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "1",
+          "value": {
+            "type": "integer",
+            "value": "1363896240"
+          }
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-49",
+      "description": "upstream-rfc-appendix-a-49",
+      "category": "upstream",
+      "inputHex": "c1fb41d452d9ec200000",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "diagnostic": "1(1363896240.5)",
+        "bytesSha256": "4fe55a1f061e95c26aa3f62eae14ddef53050ea566df4e77648f7d3261ade2f3"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "1",
+          "value": {
+            "type": "float",
+            "value": "1363896240.5"
+          }
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-50",
+      "description": "upstream-rfc-appendix-a-50",
+      "category": "upstream",
+      "inputHex": "d74401020304",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "diagnostic": "23(h'01020304')",
+        "bytesSha256": "be840b55b0ab1f9ece78195459750e5b6470c9646b1db12f67ada1b4523d06ef"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "23",
+          "value": {
+            "type": "bytes",
+            "value": "01020304"
+          }
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-51",
+      "description": "upstream-rfc-appendix-a-51",
+      "category": "upstream",
+      "inputHex": "d818456449455446",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "diagnostic": "24(h'6449455446')",
+        "bytesSha256": "8f624ad1a2879f533937d222ddca71d177cfb923ac348ceca6dd7a0811aa1942"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "24",
+          "value": {
+            "type": "bytes",
+            "value": "6449455446"
+          }
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-52",
+      "description": "upstream-rfc-appendix-a-52",
+      "category": "upstream",
+      "inputHex": "d82076687474703a2f2f7777772e6578616d706c652e636f6d",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "diagnostic": "32(\"http://www.example.com\")",
+        "bytesSha256": "0fa7c88c2fb52a4cdba9cb8b8722cfcc15dafbfcc1889b34faa5b7e16127fe39"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "32",
+          "value": {
+            "type": "text",
+            "value": "http://www.example.com"
+          }
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-53",
+      "description": "upstream-rfc-appendix-a-53",
+      "category": "upstream",
+      "inputHex": "40",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "diagnostic": "h''",
+        "bytesSha256": "c3641f8544d7c02f3580b07c0f9887f0c6a27ff5ab1d4a3e29caf197cfc299ae"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": ""
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-54",
+      "description": "upstream-rfc-appendix-a-54",
+      "category": "upstream",
+      "inputHex": "4401020304",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "diagnostic": "h'01020304'",
+        "bytesSha256": "6e13c579b2d74a80a017dc7ec52c23fa8be41b88b7d4322c4cdcaa65658acac1"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "01020304"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-55",
+      "description": "upstream-rfc-appendix-a-55",
+      "category": "upstream",
+      "inputHex": "60",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "8d33f520a3c4cef80d2453aef81b612bfe1cb44c8b2025630ad38662763f13d3"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": ""
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-56",
+      "description": "upstream-rfc-appendix-a-56",
+      "category": "upstream",
+      "inputHex": "6161",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "961b6dd3ede3cb8ecbaacbd68de040cd78eb2ed5889130cceb4c49268ea4d506"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "a"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-57",
+      "description": "upstream-rfc-appendix-a-57",
+      "category": "upstream",
+      "inputHex": "6449455446",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "b8c85d4ab7b2d652f7d4e43624401c3288cbde02a46b0240ae5f17ffa5bdc573"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "IETF"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-58",
+      "description": "upstream-rfc-appendix-a-58",
+      "category": "upstream",
+      "inputHex": "62225c",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "cbcb3c2691ae3158b1537eb22d408671f6b9aad059eeb0c78a3849f3a23f6b02"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "\"\\"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-59",
+      "description": "upstream-rfc-appendix-a-59",
+      "category": "upstream",
+      "inputHex": "62c3bc",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "579077f8dd4d539fa306635d1bb46a134bfe3e7ec064be8a0381cde26894d78a"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "ü"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-60",
+      "description": "upstream-rfc-appendix-a-60",
+      "category": "upstream",
+      "inputHex": "63e6b0b4",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "3cefbad0a789f314b146c981875dd2dc478b1e8e01e0df01427234724c1be763"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "水"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-61",
+      "description": "upstream-rfc-appendix-a-61",
+      "category": "upstream",
+      "inputHex": "64f0908591",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "e67afd4eab187d5b3b01091d7f6b9114a19de8d2899fbba220cc7ebf90444b03"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "𐅑"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-62",
+      "description": "upstream-rfc-appendix-a-62",
+      "category": "upstream",
+      "inputHex": "80",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "76be8b528d0075f7aae98d6fa57a6d3c83ae480a8469e668d7b0af968995ac71"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": []
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-63",
+      "description": "upstream-rfc-appendix-a-63",
+      "category": "upstream",
+      "inputHex": "83010203",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "4abc31137ce738d9aceb8a1d1d51f15cad42c2b08dcb7ed179f737a194b355e7"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "1"
+            },
+            {
+              "type": "integer",
+              "value": "2"
+            },
+            {
+              "type": "integer",
+              "value": "3"
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-64",
+      "description": "upstream-rfc-appendix-a-64",
+      "category": "upstream",
+      "inputHex": "8301820203820405",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "041a510bd095f767f4038399275e3f2c0488fd23d4a459989ce31942311127f7"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "1"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "2"
+                },
+                {
+                  "type": "integer",
+                  "value": "3"
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "4"
+                },
+                {
+                  "type": "integer",
+                  "value": "5"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-65",
+      "description": "upstream-rfc-appendix-a-65",
+      "category": "upstream",
+      "inputHex": "98190102030405060708090a0b0c0d0e0f101112131415161718181819",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "f6ace041cc979454717ec9a2d09b4cfd410dfe85a831401736e644efad9d564f"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "1"
+            },
+            {
+              "type": "integer",
+              "value": "2"
+            },
+            {
+              "type": "integer",
+              "value": "3"
+            },
+            {
+              "type": "integer",
+              "value": "4"
+            },
+            {
+              "type": "integer",
+              "value": "5"
+            },
+            {
+              "type": "integer",
+              "value": "6"
+            },
+            {
+              "type": "integer",
+              "value": "7"
+            },
+            {
+              "type": "integer",
+              "value": "8"
+            },
+            {
+              "type": "integer",
+              "value": "9"
+            },
+            {
+              "type": "integer",
+              "value": "10"
+            },
+            {
+              "type": "integer",
+              "value": "11"
+            },
+            {
+              "type": "integer",
+              "value": "12"
+            },
+            {
+              "type": "integer",
+              "value": "13"
+            },
+            {
+              "type": "integer",
+              "value": "14"
+            },
+            {
+              "type": "integer",
+              "value": "15"
+            },
+            {
+              "type": "integer",
+              "value": "16"
+            },
+            {
+              "type": "integer",
+              "value": "17"
+            },
+            {
+              "type": "integer",
+              "value": "18"
+            },
+            {
+              "type": "integer",
+              "value": "19"
+            },
+            {
+              "type": "integer",
+              "value": "20"
+            },
+            {
+              "type": "integer",
+              "value": "21"
+            },
+            {
+              "type": "integer",
+              "value": "22"
+            },
+            {
+              "type": "integer",
+              "value": "23"
+            },
+            {
+              "type": "integer",
+              "value": "24"
+            },
+            {
+              "type": "integer",
+              "value": "25"
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-66",
+      "description": "upstream-rfc-appendix-a-66",
+      "category": "upstream",
+      "inputHex": "a0",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "c19a797fa1fd590cd2e5b42d1cf5f246e29b91684e2f87404b81dc345c7a56a0"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": []
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-67",
+      "description": "upstream-rfc-appendix-a-67",
+      "category": "upstream",
+      "inputHex": "a201020304",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "diagnostic": "{1: 2, 3: 4}",
+        "bytesSha256": "37e59eb5bd82b1dceb28aea0f77da25639918891b1d6bc6a2ed16a91cb110a43"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "3"
+              },
+              {
+                "type": "integer",
+                "value": "4"
+              }
+            ]
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-68",
+      "description": "upstream-rfc-appendix-a-68",
+      "category": "upstream",
+      "inputHex": "a26161016162820203",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "b44774f185e1268bc3bfc660f02b1153546030565dd1b71c517a7390dbb24e02"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "a"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "b"
+              },
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "integer",
+                    "value": "2"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "3"
+                  }
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-69",
+      "description": "upstream-rfc-appendix-a-69",
+      "category": "upstream",
+      "inputHex": "826161a161626163",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "1c92855b8433c33a03dbe34212bb698fd1b3746d29e9073eafd8eaa93b976cd8"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "text",
+              "value": "a"
+            },
+            {
+              "type": "map",
+              "value": [
+                [
+                  {
+                    "type": "text",
+                    "value": "b"
+                  },
+                  {
+                    "type": "text",
+                    "value": "c"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-70",
+      "description": "upstream-rfc-appendix-a-70",
+      "category": "upstream",
+      "inputHex": "a56161614161626142616361436164614461656145",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "f1389c01eba35949c61dfa620e4f118c0b74e546ddc409a2f0f09e23260ce1ec"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "a"
+              },
+              {
+                "type": "text",
+                "value": "A"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "b"
+              },
+              {
+                "type": "text",
+                "value": "B"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "c"
+              },
+              {
+                "type": "text",
+                "value": "C"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "d"
+              },
+              {
+                "type": "text",
+                "value": "D"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "e"
+              },
+              {
+                "type": "text",
+                "value": "E"
+              }
+            ]
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-71",
+      "description": "upstream-rfc-appendix-a-71",
+      "category": "upstream",
+      "inputHex": "5f42010243030405ff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "diagnostic": "(_ h'0102', h'030405')",
+        "bytesSha256": "9e6bb12cd61c1cecf4f0ae39f47b75a69a48b08cc066164de5626aef9fa13a6e"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "0102030405"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-72",
+      "description": "upstream-rfc-appendix-a-72",
+      "category": "upstream",
+      "inputHex": "7f657374726561646d696e67ff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "2aedea4af37ebb05919fbe33be756c723ca06a851944899336e9b07ac213bb97"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "streaming"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-73",
+      "description": "upstream-rfc-appendix-a-73",
+      "category": "upstream",
+      "inputHex": "9fff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "902540f397802792a8b1860591f9d04221b6ea15be395ae86a96007337291aa5"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": []
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-74",
+      "description": "upstream-rfc-appendix-a-74",
+      "category": "upstream",
+      "inputHex": "9f018202039f0405ffff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "69ae0bbaa2c544b0d5d815258d2b7bfc65300c36eb6aaa8a25296bc0a01dcf3b"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "1"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "2"
+                },
+                {
+                  "type": "integer",
+                  "value": "3"
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "4"
+                },
+                {
+                  "type": "integer",
+                  "value": "5"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-75",
+      "description": "upstream-rfc-appendix-a-75",
+      "category": "upstream",
+      "inputHex": "9f01820203820405ff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "efa69c95a5a942c200158bfa294cc4cd43e165e156697a47fbecf502122751c9"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "1"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "2"
+                },
+                {
+                  "type": "integer",
+                  "value": "3"
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "4"
+                },
+                {
+                  "type": "integer",
+                  "value": "5"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-76",
+      "description": "upstream-rfc-appendix-a-76",
+      "category": "upstream",
+      "inputHex": "83018202039f0405ff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "819c465c8f7cff2d87d1eee75427fe656aabcf0575cfd81265507706281ba411"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "1"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "2"
+                },
+                {
+                  "type": "integer",
+                  "value": "3"
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "4"
+                },
+                {
+                  "type": "integer",
+                  "value": "5"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-77",
+      "description": "upstream-rfc-appendix-a-77",
+      "category": "upstream",
+      "inputHex": "83019f0203ff820405",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "a0dde328abe2056a5aeae1e2241c171214c4c4894b99c40377f9582906c7cd73"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "1"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "2"
+                },
+                {
+                  "type": "integer",
+                  "value": "3"
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "4"
+                },
+                {
+                  "type": "integer",
+                  "value": "5"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-78",
+      "description": "upstream-rfc-appendix-a-78",
+      "category": "upstream",
+      "inputHex": "9f0102030405060708090a0b0c0d0e0f101112131415161718181819ff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "ccafeb2ea1be541b0523eb33c531b746cadbfe6ae270942b8b09c27919b31b6c"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "1"
+            },
+            {
+              "type": "integer",
+              "value": "2"
+            },
+            {
+              "type": "integer",
+              "value": "3"
+            },
+            {
+              "type": "integer",
+              "value": "4"
+            },
+            {
+              "type": "integer",
+              "value": "5"
+            },
+            {
+              "type": "integer",
+              "value": "6"
+            },
+            {
+              "type": "integer",
+              "value": "7"
+            },
+            {
+              "type": "integer",
+              "value": "8"
+            },
+            {
+              "type": "integer",
+              "value": "9"
+            },
+            {
+              "type": "integer",
+              "value": "10"
+            },
+            {
+              "type": "integer",
+              "value": "11"
+            },
+            {
+              "type": "integer",
+              "value": "12"
+            },
+            {
+              "type": "integer",
+              "value": "13"
+            },
+            {
+              "type": "integer",
+              "value": "14"
+            },
+            {
+              "type": "integer",
+              "value": "15"
+            },
+            {
+              "type": "integer",
+              "value": "16"
+            },
+            {
+              "type": "integer",
+              "value": "17"
+            },
+            {
+              "type": "integer",
+              "value": "18"
+            },
+            {
+              "type": "integer",
+              "value": "19"
+            },
+            {
+              "type": "integer",
+              "value": "20"
+            },
+            {
+              "type": "integer",
+              "value": "21"
+            },
+            {
+              "type": "integer",
+              "value": "22"
+            },
+            {
+              "type": "integer",
+              "value": "23"
+            },
+            {
+              "type": "integer",
+              "value": "24"
+            },
+            {
+              "type": "integer",
+              "value": "25"
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-79",
+      "description": "upstream-rfc-appendix-a-79",
+      "category": "upstream",
+      "inputHex": "bf61610161629f0203ffff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "b1f88b478875f908d3e49cc9b16edef4cb6fd92d89e0d7fb0664e7ef8a5e0eaa"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "a"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "b"
+              },
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "integer",
+                    "value": "2"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "3"
+                  }
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-80",
+      "description": "upstream-rfc-appendix-a-80",
+      "category": "upstream",
+      "inputHex": "826161bf61626163ff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "ef9e273f053e1f2ec60a5ab18d4cf4a82bcb3447a6f3b0e75f8f773b48286cae"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "text",
+              "value": "a"
+            },
+            {
+              "type": "map",
+              "value": [
+                [
+                  {
+                    "type": "text",
+                    "value": "b"
+                  },
+                  {
+                    "type": "text",
+                    "value": "c"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-rfc-appendix-a-81",
+      "description": "upstream-rfc-appendix-a-81",
+      "category": "upstream",
+      "inputHex": "bf6346756ef563416d7421ff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.appendix-a"
+      ],
+      "origin": {
+        "kind": "standards-example",
+        "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+        "revision": "aba89b653e484bc8573c22f3ff35641d79dfd8c1",
+        "sourceSha256": "80e78dc2f53cfdc9836094791d09e84c6818edf380f7cdd4be26a5c2dc4e9f3a",
+        "bytesSha256": "fa561ffaaf5226941a2023a2967eed7ccfb133a57b4f6bc851526a7c441cc454"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "Fun"
+              },
+              {
+                "type": "simple",
+                "value": 21
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "Amt"
+              },
+              {
+                "type": "integer",
+                "value": "-2"
+              }
+            ]
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip",
+        "byte-roundtrip"
+      ]
+    }
+  ]
+}

@@ -1,21 +1,25 @@
 {
   "name": "taco",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "TACO's A CBOR Observer - Comprehensive CBOR testing framework",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
     "build": "tsc",
-    "generate-tests": "ts-node src/generators/generate-all-tests.ts",
-    "test": "cd docker && docker compose up --abort-on-container-exit",
-    "docker:test": "cd docker && docker compose up --abort-on-container-exit",
+    "generate-tests": "node scripts/generate-vectors.mjs",
+    "test": "npm run test:unit && npm run lint:vectors && npm run check:generated",
+    "docker:test": "bash docker/run-tests.sh",
+    "lint:vectors": "node scripts/lint-vectors.mjs",
     "docker:build": "cd docker && docker compose build",
     "docker:clean": "cd docker && docker compose down --rmi all --volumes",
     "report:results": "cat docker/reports/TEST_RESULTS.md",
     "report:table": "cat docker/reports/README_TABLE.md",
     "clean": "rm -rf docker/reports/*.json docker/reports/*.md",
     "lint": "eslint src/**/*.ts",
-    "format": "prettier --write \"src/**/*.ts\""
+    "format": "prettier --write \"src/**/*.ts\"",
+    "check:generated": "node scripts/generate-vectors.mjs --check",
+    "test:unit": "node --test harness-tests/*.test.mjs",
+    "test:matrix": "node scripts/run-local-matrix.mjs"
   },
   "keywords": [
     "cbor",
@@ -42,7 +46,7 @@
     "typescript": "^5.9.3"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=22.12.0"
   },
   "directories": {
     "doc": "docs",
@@ -60,6 +64,7 @@
     "@harmoniclabs/cbor": "^1.6.6",
     "@ipld/dag-cbor": "^9.2.5",
     "@levischuck/tiny-cbor": "^0.3.2",
+    "@marcuspuchalla/nachos": "file:vendor/marcuspuchalla-nachos-0.4.0.tgz",
     "@oslojs/cbor": "^1.0.0",
     "@stablelib/cbor": "^2.0.1",
     "@stricahq/cbors": "^1.0.3",

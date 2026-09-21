@@ -1,224 +1,79 @@
-#!/usr/bin/env python3
-"""
-CBOR Test Container - Python with cbor2 library
-Implements the standard HTTP bridge protocol
-"""
-
-import json
-import math
-import time
+"""TACO v3: cbor2 native values with explicit typed transport."""
+import io, json, math, platform, struct
+from importlib.metadata import version
 from http.server import HTTPServer, BaseHTTPRequestHandler
-from typing import Any
-
 import cbor2
 
-PORT = 8080
-LIBRARY_NAME = 'cbor2'
-LIBRARY_VERSION = '5.6.5'
-LANGUAGE = 'python'
-MAX_BODY_SIZE = 10 * 1024 * 1024  # 10MB limit
+class AdapterLimitation(Exception): pass
+class NativeOutputError(Exception): pass
 
-
-def to_json_safe(value: Any) -> Any:
-    """Convert Python value to JSON-safe format with type markers."""
-
-    if value is None:
-        return None
-
-    if isinstance(value, bytes):
-        return {'__cbor_bytes__': value.hex()}
-
-    if isinstance(value, bytearray):
-        return {'__cbor_bytes__': bytes(value).hex()}
-
+def typed(value):
+    if value is None: return {'type':'simple','value':22}
+    if value is cbor2.undefined: return {'type':'simple','value':23}
+    if isinstance(value, bool): return {'type':'simple','value':21 if value else 20}
+    if isinstance(value, cbor2.CBORSimpleValue):
+        if 24 <= value.value <= 31: raise NativeOutputError('Native decoder accepted a reserved CBOR simple value')
+        return {'type':'simple','value':value.value}
+    if isinstance(value, int): return {'type':'integer','value':str(value)}
     if isinstance(value, float):
         if math.isnan(value):
-            return {'__cbor_float__': 'NaN'}
-        if math.isinf(value):
-            return {'__cbor_float__': 'Infinity' if value > 0 else '-Infinity'}
-        return value
+            bits = int.from_bytes(struct.pack('>d',value),'big'); text = f'nan:{bits >> 63}:{(bits & ((1 << 52)-1)) << 12}'
+        elif math.isinf(value): text = 'Infinity' if value > 0 else '-Infinity'
+        elif value == 0 and math.copysign(1,value) < 0: text = '-0'
+        else: text = repr(value); text = text[:-2] if text.endswith('.0') else text
+        return {'type':'float','value':text}
+    if isinstance(value, str): return {'type':'text','value':value}
+    if isinstance(value, (bytes,bytearray)): return {'type':'bytes','value':value.hex()}
+    if isinstance(value, cbor2.CBORTag): return {'type':'tag','tag':str(value.tag),'value':typed(value.value)}
+    if isinstance(value, (list,tuple)): return {'type':'array','value':[typed(v) for v in value]}
+    if isinstance(value, dict): return {'type':'map','value':[[typed(k),typed(v)] for k,v in value.items()]}
+    raise AdapterLimitation(f'Native {type(value).__name__} cannot retain its original tag')
 
-    if isinstance(value, int):
-        # Large integers beyond JS safe range as strings
-        if value > 9007199254740991 or value < -9007199254740991:
-            return str(value)
-        return value
+def native(item, key=False):
+    kind, value = item['type'], item['value']
+    if kind == 'integer': return int(value)
+    if kind == 'float':
+        if value.startswith('nan:'):
+            _, sign, payload = value.split(':'); return struct.unpack('>d',((int(sign)<<63)|(2047<<52)|(int(payload)>>12)).to_bytes(8,'big'))[0]
+        return float(value)
+    if kind == 'bytes': return bytes.fromhex(value)
+    if kind == 'text': return value
+    if kind == 'simple': return {20:False,21:True,22:None,23:cbor2.undefined}.get(value, cbor2.CBORSimpleValue(value))
+    if kind == 'array': return tuple(native(v,True) for v in value) if key else [native(v) for v in value]
+    if kind == 'map':
+        try: return {native(k,True):native(v) for k,v in value}
+        except TypeError as error: raise AdapterLimitation('Native map cannot use this CBOR key type') from error
+    if kind == 'tag': return cbor2.CBORTag(int(item['tag']),native(value,key))
+    raise AdapterLimitation('Unknown typed input')
 
-    # Handle cbor2 Tag objects
-    if isinstance(value, cbor2.CBORTag):
-        return {
-            '__cbor_tag__': value.tag,
-            '__cbor_value__': to_json_safe(value.value)
-        }
-
-    if isinstance(value, dict):
-        result = {}
-        for k, v in value.items():
-            # Convert non-string keys
-            if isinstance(k, bytes):
-                key = k.hex()
-            elif isinstance(k, int):
-                key = str(k)
-            elif isinstance(k, str):
-                key = k
-            else:
-                key = json.dumps(to_json_safe(k))
-            result[key] = to_json_safe(v)
-        return result
-
-    if isinstance(value, (list, tuple)):
-        return [to_json_safe(v) for v in value]
-
-    if isinstance(value, set):
-        return [to_json_safe(v) for v in value]
-
+def decode(hex_value):
+    source = io.BytesIO(bytes.fromhex(hex_value)); value = cbor2.CBORDecoder(source).decode()
+    if source.read(1): raise ValueError('Trailing data after one CBOR item')
     return value
 
-
-def from_json_safe(value: Any) -> Any:
-    """Convert JSON value with type markers back to Python."""
-
-    if value is None:
-        return None
-
-    if isinstance(value, dict):
-        if '__cbor_bytes__' in value:
-            return bytes.fromhex(value['__cbor_bytes__'])
-
-        if '__cbor_float__' in value:
-            float_val = value['__cbor_float__']
-            if float_val == 'NaN':
-                return float('nan')
-            if float_val == 'Infinity':
-                return float('inf')
-            if float_val == '-Infinity':
-                return float('-inf')
-
-        if '__cbor_tag__' in value and '__cbor_value__' in value:
-            return cbor2.CBORTag(value['__cbor_tag__'], from_json_safe(value['__cbor_value__']))
-
-        if '__cbor_undefined__' in value:
-            return cbor2.undefined
-
-        return {k: from_json_safe(v) for k, v in value.items()}
-
-    if isinstance(value, list):
-        return [from_json_safe(v) for v in value]
-
-    return value
-
-
-def decode_cbor(hex_string: str) -> dict:
-    """Decode CBOR hex string."""
-    start_time = time.perf_counter()
-
-    try:
-        data = bytes.fromhex(hex_string)
-        result = cbor2.loads(data)
-        json_result = to_json_safe(result)
-
-        duration_ms = (time.perf_counter() - start_time) * 1000
-
-        return {
-            'success': True,
-            'result': json_result,
-            'duration_ms': duration_ms
-        }
-    except Exception as e:
-        return {
-            'success': False,
-            'error': str(e)
-        }
-
-
-def encode_cbor(value: Any) -> dict:
-    """Encode value to CBOR hex string."""
-    start_time = time.perf_counter()
-
-    try:
-        py_value = from_json_safe(value)
-        encoded = cbor2.dumps(py_value)
-        hex_string = encoded.hex()
-
-        duration_ms = (time.perf_counter() - start_time) * 1000
-
-        return {
-            'success': True,
-            'hex': hex_string,
-            'duration_ms': duration_ms
-        }
-    except Exception as e:
-        return {
-            'success': False,
-            'error': str(e)
-        }
-
-
-class CBORHandler(BaseHTTPRequestHandler):
-    """HTTP request handler for CBOR operations."""
-
-    def log_message(self, format, *args):
-        """Suppress default logging."""
-        pass
-
-    def send_json(self, status: int, data: dict):
-        """Send JSON response."""
-        self.send_response(status)
-        self.send_header('Content-Type', 'application/json')
-        self.end_headers()
-        self.wfile.write(json.dumps(data).encode())
-
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self,*args): pass
+    def send(self,body,status=200):
+        self.send_response(status); self.send_header('Content-Type','application/json'); self.end_headers(); self.wfile.write(json.dumps(body).encode())
     def do_GET(self):
-        """Handle GET requests."""
-        if self.path == '/health':
-            self.send_json(200, {
-                'status': 'ok',
-                'library': LIBRARY_NAME,
-                'version': LIBRARY_VERSION,
-                'language': LANGUAGE
-            })
-        else:
-            self.send_json(404, {'error': 'Not found'})
-
+        self.send({'status':'ok','protocolVersion':3,'library':'cbor2','version':version('cbor2'),'runtime':platform.python_version(),'profiles':['permissive'],'operations':['decode','encode','roundtrip','byte-roundtrip','deterministic'],'fidelity':'Native Python types; automatic semantic tags and native map equality may lose wire distinctions'})
     def do_POST(self):
-        """Handle POST requests."""
+        length = int(self.headers.get('Content-Length',0))
+        if length > 10*1024*1024: return self.send({'success':False,'error':{'code':'resource_limit','message':'Request exceeds 10 MB'}},413)
+        try: data = json.loads(self.rfile.read(length))
+        except Exception as error: return self.send({'success':False,'error':{'code':'bridge_error','message':str(error)}},400)
+        if data.get('profile','permissive') != 'permissive': return self.send({'success':False,'error':{'code':'unsupported','message':'Unsupported profile'}})
         try:
-            content_length = int(self.headers.get('Content-Length', 0))
-            if content_length > MAX_BODY_SIZE:
-                self.send_json(413, {'success': False, 'error': 'Request body too large (max 10MB)'})
-                return
-            body = self.rfile.read(content_length).decode()
-            data = json.loads(body)
-
             if self.path == '/decode':
-                if 'hex' not in data:
-                    self.send_json(400, {'success': False, 'error': 'Missing "hex" field'})
-                    return
-                result = decode_cbor(data['hex'])
-                self.send_json(200, result)
+                value = decode(data['hex'])
+                try: result = typed(value)
+                except Exception as error: return self.send({'success':False,'error':{'code':'codec_error' if isinstance(error,NativeOutputError) else 'adapter_limitation','message':str(error)}})
+                return self.send({'success':True,'protocolVersion':3,'result':result})
+            if self.path == '/encode':
+                value = native(data['value']); encoded = cbor2.dumps(value, canonical=data.get('options',{}).get('canonical',False))
+                return self.send({'success':True,'protocolVersion':3,'hex':encoded.hex()})
+            return self.send({'success':False,'error':{'code':'unsupported','message':'Unknown operation'}})
+        except AdapterLimitation as error: return self.send({'success':False,'error':{'code':'adapter_limitation','message':str(error)}})
+        except Exception as error: return self.send({'success':False,'error':{'code':'resource_limit' if isinstance(error,(MemoryError,RecursionError)) else 'codec_error' if isinstance(error,(TypeError,AttributeError)) else 'invalid','message':str(error)}})
 
-            elif self.path == '/encode':
-                if 'value' not in data:
-                    self.send_json(400, {'success': False, 'error': 'Missing "value" field'})
-                    return
-                result = encode_cbor(data['value'])
-                self.send_json(200, result)
-
-            else:
-                self.send_json(404, {'error': 'Not found'})
-
-        except json.JSONDecodeError:
-            self.send_json(400, {'success': False, 'error': 'Invalid JSON'})
-        except Exception as e:
-            self.send_json(500, {'success': False, 'error': str(e)})
-
-
-def main():
-    """Start the HTTP server."""
-    server = HTTPServer(('0.0.0.0', PORT), CBORHandler)
-    print(f'CBOR test container ({LIBRARY_NAME} {LIBRARY_VERSION}) listening on port {PORT}')
-    server.serve_forever()
-
-
-if __name__ == '__main__':
-    main()
+if __name__ == '__main__': HTTPServer(('0.0.0.0',8080),Handler).serve_forever()

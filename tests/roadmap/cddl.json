@@ -1,0 +1,3659 @@
+{
+  "schemaVersion": 3,
+  "testCases": [
+    {
+      "schemaVersion": 3,
+      "id": "cddl-0-valid/cddl-validate",
+      "description": "cddl-0-valid",
+      "category": "roadmap",
+      "inputHex": "a2646e616d6565416c69636563616765182a",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "8067a61f4c1960ed6f3c1d73b349768feee95b3777e9062a8c3a828e3aaa85a8"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = {name: tstr, age: 0..150, ? active: bool}"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-0-invalid/cddl-validate",
+      "description": "cddl-0-invalid",
+      "category": "roadmap",
+      "inputHex": "a2646e616d6565416c696365636167651897",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "188ed3891c40623f4d986976fc7eedea421bd5b9de4de0c2bb4fd3de1fb1000c"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = {name: tstr, age: 0..150, ? active: bool}"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-1-valid/cddl-validate",
+      "description": "cddl-1-valid",
+      "category": "roadmap",
+      "inputHex": "830161616162",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "a98664a8c46d83eda90d01ce493df5fd9f12d4859f71cb440181022da1f20313"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = [uint, + tstr]"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-1-invalid/cddl-validate",
+      "description": "cddl-1-invalid",
+      "category": "roadmap",
+      "inputHex": "8101",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "ac38783f6a3b2fe3b579718d6ba8493a456d800665b4433a0e7c823cff90a603"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = [uint, + tstr]"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-2-valid/cddl-validate",
+      "description": "cddl-2-valid",
+      "category": "roadmap",
+      "inputHex": "83010203",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "4abc31137ce738d9aceb8a1d1d51f15cad42c2b08dcb7ed179f737a194b355e7"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = [2*3 uint]"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-2-invalid/cddl-validate",
+      "description": "cddl-2-invalid",
+      "category": "roadmap",
+      "inputHex": "8401020304",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "d761ebbe8144fb873a370dacf843f2cac16bd264b40f0e730aaeca14f0d8d6c6"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = [2*3 uint]"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-3-valid/cddl-validate",
+      "description": "cddl-3-valid",
+      "category": "roadmap",
+      "inputHex": "83010263656e64",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "b2a9bc05bd974e1702fa6b798bc86dbb080057608e44eed9663b40824040d545"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = [(* uint, tstr)]"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-3-invalid/cddl-validate",
+      "description": "cddl-3-invalid",
+      "category": "roadmap",
+      "inputHex": "820102",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "94f3e3eb591c6fbe01668206677a28adc2c950a15a69f508e320af788f9a3629"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = [(* uint, tstr)]"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-4-valid/cddl-validate",
+      "description": "cddl-4-valid",
+      "category": "roadmap",
+      "inputHex": "a2616101616202",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "a0d3af9e86e5517f729bad0657e2c6f3b7d03899894c8d6b33759074c893b5e3"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = {+ tstr => uint}"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-4-invalid/cddl-validate",
+      "description": "cddl-4-invalid",
+      "category": "roadmap",
+      "inputHex": "a0",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "c19a797fa1fd590cd2e5b42d1cf5f246e29b91684e2f87404b81dc345c7a56a0"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = {+ tstr => uint}"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-5-valid/cddl-validate",
+      "description": "cddl-5-valid",
+      "category": "roadmap",
+      "inputHex": "6178",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "5e85370e555e95d27df68f93c0ccaa4edfc1da5e281b47a2ebba2649a13ea5f4"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = 1 / 2 / tstr"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-5-invalid/cddl-validate",
+      "description": "cddl-5-invalid",
+      "category": "roadmap",
+      "inputHex": "03",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "084fed08b978af4d7d196a7446a86b58009e636b611db16211b65a9aadff29c5"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = 1 / 2 / tstr"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-6-valid/cddl-validate",
+      "description": "cddl-6-valid",
+      "category": "roadmap",
+      "inputHex": "826178f5",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "6c5472df4dae916a2d2c9f00bfddd0c288cf3b2702859dba0fd77a97d054d329"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = [(uint, tstr) // (tstr, bool)]"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-6-invalid/cddl-validate",
+      "description": "cddl-6-invalid",
+      "category": "roadmap",
+      "inputHex": "82617803",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "8760c03cea7ddeecec4652781b09616e28e9167ed9edf6560941d0481a9a76cb"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = [(uint, tstr) // (tstr, bool)]"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-7-valid/cddl-validate",
+      "description": "cddl-7-valid",
+      "category": "roadmap",
+      "inputHex": "820102",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "94f3e3eb591c6fbe01668206677a28adc2c950a15a69f508e320af788f9a3629"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = pair<uint>\npair<T> = [T, T]"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-7-invalid/cddl-validate",
+      "description": "cddl-7-invalid",
+      "category": "roadmap",
+      "inputHex": "82016178",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "8bff58d1c4b4ef39af14d08b37ee910d9ad6304ca42c966c82df6e8e6845e292"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = pair<uint>\npair<T> = [T, T]"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-8-valid/cddl-validate",
+      "description": "cddl-8-valid",
+      "category": "roadmap",
+      "inputHex": "a26576616c756501646e657874a16576616c756502",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "214aca28b272d99e0af5d812f1c6bbac4d0d6f26b1e46b49d1f3d899fec1ee84"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = {value:uint, ? next: root}"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-8-invalid/cddl-validate",
+      "description": "cddl-8-invalid",
+      "category": "roadmap",
+      "inputHex": "a26576616c756501646e657874a16576616c756520",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "b85bf80deb4dbc58ae6103b0e50ce0d45c63b8e9f762f3671149de8da71e386a"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = {value:uint, ? next: root}"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-9-valid/cddl-validate",
+      "description": "cddl-9-valid",
+      "category": "roadmap",
+      "inputHex": "82016178",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "8bff58d1c4b4ef39af14d08b37ee910d9ad6304ca42c966c82df6e8e6845e292"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = [fields]\nfields = (x:uint, y:tstr)"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-9-invalid/cddl-validate",
+      "description": "cddl-9-invalid",
+      "category": "roadmap",
+      "inputHex": "82617801",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "0197bbe33421ccd179be55e7b22543cd2b7eee436bb17932c49de71e6abb49df"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = [fields]\nfields = (x:uint, y:tstr)"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-10-valid/cddl-validate",
+      "description": "cddl-10-valid",
+      "category": "roadmap",
+      "inputHex": "02",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = &choices\nchoices = (red:1, green:2, blue:3)"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-10-invalid/cddl-validate",
+      "description": "cddl-10-invalid",
+      "category": "roadmap",
+      "inputHex": "04",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "e52d9c508c502347344d8c07ad91cbd6068afc75ff6292f062a09ca381c89e71"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = &choices\nchoices = (red:1, green:2, blue:3)"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-11-valid/cddl-validate",
+      "description": "cddl-11-valid",
+      "category": "roadmap",
+      "inputHex": "7368747470733a2f2f6578616d706c652e6f7267",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "47d9c333786db1d7982a7747c7424e594cba2107cef0033a6424c60713c98ff7"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = ~tagged\ntagged = #6.32(tstr)"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-11-invalid/cddl-validate",
+      "description": "cddl-11-invalid",
+      "category": "roadmap",
+      "inputHex": "d8207368747470733a2f2f6578616d706c652e6f7267",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "7b9b0a4e5a3ecd3bcb34f4c7e90d67f3d07ad8ccdea9ce47bb8dea794fa48adb"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = ~tagged\ntagged = #6.32(tstr)"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-12-valid/cddl-validate",
+      "description": "cddl-12-valid",
+      "category": "roadmap",
+      "inputHex": "d87b8101",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "9838eb0201b51dd17922d686efaf65066805ebc9959164eee50eedb56c9e03de"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = #6.123([uint])"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-12-invalid/cddl-validate",
+      "description": "cddl-12-invalid",
+      "category": "roadmap",
+      "inputHex": "d87c8101",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "f5924ae5ef22530aabd4f4bb98b0dafffd166d3b95d61897783c22487ba053bf"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = #6.123([uint])"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-13-valid/cddl-validate",
+      "description": "cddl-13-valid",
+      "category": "roadmap",
+      "inputHex": "420102",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "06c39d2157eb9b844484f88dc7e7c22052f256f8f25c36def7b0296b8d7a387b"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = #2"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-13-invalid/cddl-validate",
+      "description": "cddl-13-invalid",
+      "category": "roadmap",
+      "inputHex": "626162",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "ecdd97405c79b408ee7791029d05d2b57893d9b06a1282531e0df729daefcef5"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = #2"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-14-valid/cddl-validate",
+      "description": "cddl-14-valid",
+      "category": "roadmap",
+      "inputHex": "18ff",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "fcaae93768b1722dcefc0a06729388acfe35a4d08cbdfc996309a15fad7e62af"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = uint .size 1"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-14-invalid/cddl-validate",
+      "description": "cddl-14-invalid",
+      "category": "roadmap",
+      "inputHex": "190100",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "70aa0275e34b1dd6f23f2e97a23ffaffa642ad71a935484e5e878d33c89f1e21"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = uint .size 1"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-15-valid/cddl-validate",
+      "description": "cddl-15-valid",
+      "category": "roadmap",
+      "inputHex": "43010203",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "2c7515ab864c27be8427cfe32d4ba890e1d7522584b48541f8adc38ff2035483"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = bstr .size (2..3)"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-15-invalid/cddl-validate",
+      "description": "cddl-15-invalid",
+      "category": "roadmap",
+      "inputHex": "4101",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "bbeb55371bfdbcccfb61d2314ef1649a1e31265d111f13e6fe7f82f67b203cdb"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = bstr .size (2..3)"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-16-valid/cddl-validate",
+      "description": "cddl-16-valid",
+      "category": "roadmap",
+      "inputHex": "63616263",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "a6d89baf01ac02637da09835b28485b2db68576834d01869fc15e36b124c617c"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = tstr .regexp \"[a-z]+\""
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-16-invalid/cddl-validate",
+      "description": "cddl-16-invalid",
+      "category": "roadmap",
+      "inputHex": "63414243",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "e612c0aed4999ec5052ec776fbbfd67e138c8f736a65617f33bb43d70c772f39"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = tstr .regexp \"[a-z]+\""
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-17-valid/cddl-validate",
+      "description": "cddl-17-valid",
+      "category": "roadmap",
+      "inputHex": "42182a",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "65ad341b2b3e203bc9b5ad0503d2d1ede5418a97c454056563ed14de7e4b0d6f"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = bstr .cbor uint"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-17-invalid/cddl-validate",
+      "description": "cddl-17-invalid",
+      "category": "roadmap",
+      "inputHex": "4120",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "7a7202fb1b53105f00a4308223160a22fd287678fcc8cf3681a36a57ee85e75a"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = bstr .cbor uint"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-18-valid/cddl-validate",
+      "description": "cddl-18-valid",
+      "category": "roadmap",
+      "inputHex": "43010203",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "2c7515ab864c27be8427cfe32d4ba890e1d7522584b48541f8adc38ff2035483"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = bstr .cborseq [* uint]"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-18-invalid/cddl-validate",
+      "description": "cddl-18-invalid",
+      "category": "roadmap",
+      "inputHex": "420120",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "cf4695b29a4f3014170948a86e836a316f4f8be54f0926d09e2509e19c5bd08e"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = bstr .cborseq [* uint]"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-19-valid/cddl-validate",
+      "description": "cddl-19-valid",
+      "category": "roadmap",
+      "inputHex": "05",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "e77b9a9ae9e30b0dbdb6f510a264ef9de781501d7b6b92ae89eb059c5ab743db"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = uint .bits flags\nflags = &(a:0,b:2)"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-19-invalid/cddl-validate",
+      "description": "cddl-19-invalid",
+      "category": "roadmap",
+      "inputHex": "02",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = uint .bits flags\nflags = &(a:0,b:2)"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-20-valid/cddl-validate",
+      "description": "cddl-20-valid",
+      "category": "roadmap",
+      "inputHex": "09",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "2b4c342f5433ebe591a1da77e013d1b72475562d48578dca8b84bac6651c3cb9"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = uint .lt 10"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-20-invalid/cddl-validate",
+      "description": "cddl-20-invalid",
+      "category": "roadmap",
+      "inputHex": "0a",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = uint .lt 10"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-21-valid/cddl-validate",
+      "description": "cddl-21-valid",
+      "category": "roadmap",
+      "inputHex": "0a",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = uint .le 10"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-21-invalid/cddl-validate",
+      "description": "cddl-21-invalid",
+      "category": "roadmap",
+      "inputHex": "0b",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "e7cf46a078fed4fafd0b5e3aff144802b853f8ae459a4f0c14add3314b7cc3a6"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = uint .le 10"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-22-valid/cddl-validate",
+      "description": "cddl-22-valid",
+      "category": "roadmap",
+      "inputHex": "0b",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "e7cf46a078fed4fafd0b5e3aff144802b853f8ae459a4f0c14add3314b7cc3a6"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = uint .gt 10"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-22-invalid/cddl-validate",
+      "description": "cddl-22-invalid",
+      "category": "roadmap",
+      "inputHex": "0a",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = uint .gt 10"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-23-valid/cddl-validate",
+      "description": "cddl-23-valid",
+      "category": "roadmap",
+      "inputHex": "0a",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = uint .ge 10"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-23-invalid/cddl-validate",
+      "description": "cddl-23-invalid",
+      "category": "roadmap",
+      "inputHex": "09",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "2b4c342f5433ebe591a1da77e013d1b72475562d48578dca8b84bac6651c3cb9"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = uint .ge 10"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-24-valid/cddl-validate",
+      "description": "cddl-24-valid",
+      "category": "roadmap",
+      "inputHex": "0a",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = uint .eq 10"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-24-invalid/cddl-validate",
+      "description": "cddl-24-invalid",
+      "category": "roadmap",
+      "inputHex": "09",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "2b4c342f5433ebe591a1da77e013d1b72475562d48578dca8b84bac6651c3cb9"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = uint .eq 10"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-25-valid/cddl-validate",
+      "description": "cddl-25-valid",
+      "category": "roadmap",
+      "inputHex": "09",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "2b4c342f5433ebe591a1da77e013d1b72475562d48578dca8b84bac6651c3cb9"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = uint .ne 10"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-25-invalid/cddl-validate",
+      "description": "cddl-25-invalid",
+      "category": "roadmap",
+      "inputHex": "0a",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = uint .ne 10"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-26-valid/cddl-validate",
+      "description": "cddl-26-valid",
+      "category": "roadmap",
+      "inputHex": "02",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = uint .and (1..3)"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-26-invalid/cddl-validate",
+      "description": "cddl-26-invalid",
+      "category": "roadmap",
+      "inputHex": "04",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "e52d9c508c502347344d8c07ad91cbd6068afc75ff6292f062a09ca381c89e71"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = uint .and (1..3)"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-27-valid/cddl-validate",
+      "description": "cddl-27-valid",
+      "category": "roadmap",
+      "inputHex": "02",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = uint .within (1..3)"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-27-invalid/cddl-validate",
+      "description": "cddl-27-invalid",
+      "category": "roadmap",
+      "inputHex": "04",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "e52d9c508c502347344d8c07ad91cbd6068afc75ff6292f062a09ca381c89e71"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = uint .within (1..3)"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-28-valid/cddl-validate",
+      "description": "cddl-28-valid",
+      "category": "roadmap",
+      "inputHex": "a0",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "c19a797fa1fd590cd2e5b42d1cf5f246e29b91684e2f87404b81dc345c7a56a0"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = {? count: uint .default 0}"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-28-invalid/cddl-validate",
+      "description": "cddl-28-invalid",
+      "category": "roadmap",
+      "inputHex": "a165636f756e7420",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "7dba9d69ddadbca2f947c2e0f0af35a04680a4fc1131690c0f8625b50269f9a6"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = {? count: uint .default 0}"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-29-valid/cddl-validate",
+      "description": "cddl-29-valid",
+      "category": "roadmap",
+      "inputHex": "6178",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "5e85370e555e95d27df68f93c0ccaa4edfc1da5e281b47a2ebba2649a13ea5f4"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = choice\nchoice = uint\nchoice /= tstr"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-29-invalid/cddl-validate",
+      "description": "cddl-29-invalid",
+      "category": "roadmap",
+      "inputHex": "f4",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "2017ff3461395672aa0aa4f64894fd2f95a4b120e2690e8951656d79adc2eed2"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = choice\nchoice = uint\nchoice /= tstr"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-30-valid/cddl-validate",
+      "description": "cddl-30-valid",
+      "category": "roadmap",
+      "inputHex": "816178",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "56f8aeba1d4fad136a99c58e3a6611e5010288ec4f525798ab8daf28f395c9e2"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = [group]\ngroup = (uint)\ngroup //= (tstr)"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-30-invalid/cddl-validate",
+      "description": "cddl-30-invalid",
+      "category": "roadmap",
+      "inputHex": "81f4",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "729b2a4e25b87556c002530dd3132821d83afb35d1ca0af8d858719e502616e2"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = [group]\ngroup = (uint)\ngroup //= (tstr)"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-31-valid/cddl-validate",
+      "description": "cddl-31-valid",
+      "category": "roadmap",
+      "inputHex": "8101",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "ac38783f6a3b2fe3b579718d6ba8493a456d800665b4433a0e7c823cff90a603"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = [$socket]\n$socket /= uint"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-31-invalid/cddl-validate",
+      "description": "cddl-31-invalid",
+      "category": "roadmap",
+      "inputHex": "81f4",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "729b2a4e25b87556c002530dd3132821d83afb35d1ca0af8d858719e502616e2"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = [$socket]\n$socket /= uint"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-32-valid/cddl-validate",
+      "description": "cddl-32-valid",
+      "category": "roadmap",
+      "inputHex": "82016178",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "8bff58d1c4b4ef39af14d08b37ee910d9ad6304ca42c966c82df6e8e6845e292"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = [$$socket]\n$$socket //= (uint,tstr)"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-32-invalid/cddl-validate",
+      "description": "cddl-32-invalid",
+      "category": "roadmap",
+      "inputHex": "81f4",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "729b2a4e25b87556c002530dd3132821d83afb35d1ca0af8d858719e502616e2"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = [$$socket]\n$$socket //= (uint,tstr)"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-33-valid/cddl-validate",
+      "description": "cddl-33-valid",
+      "category": "roadmap",
+      "inputHex": "a2646b696e640261796178",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "a9ad5bb399c36ae7bbadd5709d76262dbc084b8f7e708718ff80c9452d1e86ef"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = {\"kind\": 1, x:uint} / {\"kind\":2, y:tstr}"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-33-invalid/cddl-validate",
+      "description": "cddl-33-invalid",
+      "category": "roadmap",
+      "inputHex": "a2646b696e6402617801",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "c4786c311fab3174da8502fc9411e8821d6e36211c1cfcb55296a90e9967ed79"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = {\"kind\": 1, x:uint} / {\"kind\":2, y:tstr}"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-34-valid/cddl-validate",
+      "description": "cddl-34-valid",
+      "category": "roadmap",
+      "inputHex": "a261780101f4",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "2eb1caf2358fbd83568340b5167ea05e2727504c8d75e9f268acc87ae51f5bbe"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = {tstr ^ => uint, * any => any}"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-34-invalid/cddl-validate",
+      "description": "cddl-34-invalid",
+      "category": "roadmap",
+      "inputHex": "a16178f4",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "9905bcfc12b72ffe22975dde25bbceb7c5a66e4d8dcdb9747e062009e53676dd"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = {tstr ^ => uint, * any => any}"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-35-valid/cddl-validate",
+      "description": "cddl-35-valid",
+      "category": "roadmap",
+      "inputHex": "03",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "084fed08b978af4d7d196a7446a86b58009e636b611db16211b65a9aadff29c5"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = 1...4"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-35-invalid/cddl-validate",
+      "description": "cddl-35-invalid",
+      "category": "roadmap",
+      "inputHex": "04",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "e52d9c508c502347344d8c07ad91cbd6068afc75ff6292f062a09ca381c89e71"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = 1...4"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-36-valid/cddl-validate",
+      "description": "cddl-36-valid",
+      "category": "roadmap",
+      "inputHex": "f93e00",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "b68bb45ecab0329ab815daf44f5a02d2a11a8ab87fbbdf4b08bcae00cada0324"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = float16"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-36-invalid/cddl-validate",
+      "description": "cddl-36-invalid",
+      "category": "roadmap",
+      "inputHex": "01",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = float16"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-37-valid/cddl-validate",
+      "description": "cddl-37-valid",
+      "category": "roadmap",
+      "inputHex": "f97bff",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "f5c6aa1852f46bdb4ea6bf642388523d2395df848dd09133281818c2284a324c"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = float16"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-37-invalid/cddl-validate",
+      "description": "cddl-37-invalid",
+      "category": "roadmap",
+      "inputHex": "fa477fe100",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "351f022b90d30e8854235e0fc93bfdd031840c5efdfc5d0f541a9963aa7da998"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = float16"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-38-valid/cddl-validate",
+      "description": "cddl-38-valid",
+      "category": "roadmap",
+      "inputHex": "f93e00",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "b68bb45ecab0329ab815daf44f5a02d2a11a8ab87fbbdf4b08bcae00cada0324"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = float32"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-38-invalid/cddl-validate",
+      "description": "cddl-38-invalid",
+      "category": "roadmap",
+      "inputHex": "fb3ff199999999999a",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "a4228d39c4305d53065498d47e30300bda9106f41e8fc1a7a131bf1261d7ae1a"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = float32"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-39-valid/cddl-validate",
+      "description": "cddl-39-valid",
+      "category": "roadmap",
+      "inputHex": "f93e00",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "b68bb45ecab0329ab815daf44f5a02d2a11a8ab87fbbdf4b08bcae00cada0324"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = #7.25"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-39-invalid/cddl-validate",
+      "description": "cddl-39-invalid",
+      "category": "roadmap",
+      "inputHex": "fb3ff199999999999a",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "a4228d39c4305d53065498d47e30300bda9106f41e8fc1a7a131bf1261d7ae1a"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = #7.25"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-40-valid/cddl-validate",
+      "description": "cddl-40-valid",
+      "category": "roadmap",
+      "inputHex": "f7",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "50868f20258bbc9cce0da2719e8654c108733dd2f663b8737c574ec0ead93eb3"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = undefined"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-40-invalid/cddl-validate",
+      "description": "cddl-40-invalid",
+      "category": "roadmap",
+      "inputHex": "f6",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "b0b2988b6bbe724bacda5e9e524736de0bc7dae41c46b4213c50e1d35d4e5f13"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = undefined"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-41-valid/cddl-validate",
+      "description": "cddl-41-valid",
+      "category": "roadmap",
+      "inputHex": "f6",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "b0b2988b6bbe724bacda5e9e524736de0bc7dae41c46b4213c50e1d35d4e5f13"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = null"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-41-invalid/cddl-validate",
+      "description": "cddl-41-invalid",
+      "category": "roadmap",
+      "inputHex": "f7",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "50868f20258bbc9cce0da2719e8654c108733dd2f663b8737c574ec0ead93eb3"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = null"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-42-valid/cddl-validate",
+      "description": "cddl-42-valid",
+      "category": "roadmap",
+      "inputHex": "01",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = ~tagged<uint>\ntagged<T> = #6.32(T)"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-42-invalid/cddl-validate",
+      "description": "cddl-42-invalid",
+      "category": "roadmap",
+      "inputHex": "d82001",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "e6bede4ae6d678783befcb85dcc2251cd556a5d059c009b6ca84deccb2b7569c"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = ~tagged<uint>\ntagged<T> = #6.32(T)"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-43-valid/cddl-validate",
+      "description": "cddl-43-valid",
+      "category": "roadmap",
+      "inputHex": "83016178f5",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "3434d28ac91aef4f2afd2d6508b3d6404e5552c545b539457914552940ff0188"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = [~pair, bool]\npair = [uint,tstr]"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-43-invalid/cddl-validate",
+      "description": "cddl-43-invalid",
+      "category": "roadmap",
+      "inputHex": "82016178",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "8bff58d1c4b4ef39af14d08b37ee910d9ad6304ca42c966c82df6e8e6845e292"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = [~pair, bool]\npair = [uint,tstr]"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-44-valid/cddl-validate",
+      "description": "cddl-44-valid",
+      "category": "roadmap",
+      "inputHex": "4101",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "bbeb55371bfdbcccfb61d2314ef1649a1e31265d111f13e6fe7f82f67b203cdb"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = bstr .cbor uint"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-44-invalid/cddl-validate",
+      "description": "cddl-44-invalid",
+      "category": "roadmap",
+      "inputHex": "420102",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "06c39d2157eb9b844484f88dc7e7c22052f256f8f25c36def7b0296b8d7a387b"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = bstr .cbor uint"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-45-valid/cddl-validate",
+      "description": "cddl-45-valid",
+      "category": "roadmap",
+      "inputHex": "40",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "c3641f8544d7c02f3580b07c0f9887f0c6a27ff5ab1d4a3e29caf197cfc299ae"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = bstr .cborseq [* uint]"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-45-invalid/cddl-validate",
+      "description": "cddl-45-invalid",
+      "category": "roadmap",
+      "inputHex": "4118",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "3616cd0291fd10070e969e19f705a05d3b9e989b21342fceebd791f7c0c2980e"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = bstr .cborseq [* uint]"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-46-valid/cddl-validate",
+      "description": "cddl-46-valid",
+      "category": "roadmap",
+      "inputHex": "1bffffffffffffffff",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "2d7cb0927d162df726656d7155780f0486760e4327b537b54d0187e57209517c"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = 18446744073709551615"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-46-invalid/cddl-validate",
+      "description": "cddl-46-invalid",
+      "category": "roadmap",
+      "inputHex": "1bfffffffffffffffe",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "0a0836a9eaf8675199856752e18dbc1d5a1b98c7ae82721ffb88b38236300750"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = 18446744073709551615"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-47-valid/cddl-validate",
+      "description": "cddl-47-valid",
+      "category": "roadmap",
+      "inputHex": "3bffffffffffffffff",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "fe8908232e288502601792e108c3d65f2aa3b2b226090851b224aee4175f020c"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = -18446744073709551616"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-47-invalid/cddl-validate",
+      "description": "cddl-47-invalid",
+      "category": "roadmap",
+      "inputHex": "3bfffffffffffffffe",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "971aa28f2d3e77f49a1e15daf5bd8af65b37d42383566b4f4ac50e11fc2062db"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = -18446744073709551616"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-48-valid/cddl-validate",
+      "description": "cddl-48-valid",
+      "category": "roadmap",
+      "inputHex": "1bffffffffffffffff",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "2d7cb0927d162df726656d7155780f0486760e4327b537b54d0187e57209517c"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = -9223372036854775808..18446744073709551615"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-48-invalid/cddl-validate",
+      "description": "cddl-48-invalid",
+      "category": "roadmap",
+      "inputHex": "3b8000000000000000",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "8df933e785a0b518cf55b79b3f8507a6cf13a14464ab137ab644622d0abed50d"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = -9223372036854775808..18446744073709551615"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-49-valid/cddl-validate",
+      "description": "cddl-49-valid",
+      "category": "roadmap",
+      "inputHex": "a142010201",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "41ec7af377e46061ab5e75d653d89d1f5f364f891cf18ccdb6eaaef03e39986d"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = {* key => uint}\nkey = bytes .size 2"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-49-invalid/cddl-validate",
+      "description": "cddl-49-invalid",
+      "category": "roadmap",
+      "inputHex": "a1410101",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "1eaf3e29ee02c552f17610f5e8f2007e6152c87ceb2348a46b9d31ad449e2c03"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = {* key => uint}\nkey = bytes .size 2"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-50-valid/cddl-validate",
+      "description": "cddl-50-valid",
+      "category": "roadmap",
+      "inputHex": "a182024101a1824102008201f6",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "382cec7188f78a1224d0fa6c1e1fb46bd1dd3bf24e6622051f6c372a00a6fdca"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = {+ key => {+ action => [0..2,null]}}\nkey=[0..4,bstr]\naction=[bstr,uint]"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-50-invalid/cddl-validate",
+      "description": "cddl-50-invalid",
+      "category": "roadmap",
+      "inputHex": "a182024101a1824102008203f6",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "35ce644fd29435430b9165a1ff6b39c321442505110d444bdc4fafaa74d1f452"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = {+ key => {+ action => [0..2,null]}}\nkey=[0..4,bstr]\naction=[bstr,uint]"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-51-valid/cddl-validate",
+      "description": "cddl-51-valid",
+      "category": "roadmap",
+      "inputHex": "82a119ef64a101410080",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "dba76d828753c0ed47824b39ac8374a7edd14b68adb97c7d3f3c3f3aabe8f9d7"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = [metadata,[]]\nmetadata={* uint => datum}\ndatum={*datum=>datum}/[*datum]/uint/bstr"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-51-invalid/cddl-validate",
+      "description": "cddl-51-invalid",
+      "category": "roadmap",
+      "inputHex": "82a119ef64a101f580",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "7e940e0c0deb71a540f3fe0c1b0232c63baa0a87fcbd40e5dfa146fdef45353f"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = [metadata,[]]\nmetadata={* uint => datum}\ndatum={*datum=>datum}/[*datum]/uint/bstr"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-52-valid/cddl-validate",
+      "description": "cddl-52-valid",
+      "category": "roadmap",
+      "inputHex": "63757269",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "05ef6b5407ee547b36597f5cb6f34732bb33b2dcb2960159e37d55f89b4194d8"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = tstr"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-52-invalid/cddl-validate",
+      "description": "cddl-52-invalid",
+      "category": "roadmap",
+      "inputHex": "d82063757269",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "e9068fe8ff10a58c86296631ffcf7e94297dca47ec79e20bf43a8244e6ba8763"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = tstr"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-53-valid/cddl-validate",
+      "description": "cddl-53-valid",
+      "category": "roadmap",
+      "inputHex": "01",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = uint"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-53-invalid/cddl-validate",
+      "description": "cddl-53-invalid",
+      "category": "roadmap",
+      "inputHex": "d87b01",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "8af45dbfdf1a24bedc729c829ab534b591d06ea41b9c1531c20aabcf8bf86c6e"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = uint"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-54-valid/cddl-validate",
+      "description": "cddl-54-valid",
+      "category": "roadmap",
+      "inputHex": "01",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = uint"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-54-invalid/cddl-validate",
+      "description": "cddl-54-invalid",
+      "category": "roadmap",
+      "inputHex": "a101f5",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "93aa01564560af8f8342363476740734e97c7d523d17e1b4f8cf616b38ebe466"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = uint"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-55-valid/cddl-validate",
+      "description": "cddl-55-valid",
+      "category": "roadmap",
+      "inputHex": "6178",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "5e85370e555e95d27df68f93c0ccaa4edfc1da5e281b47a2ebba2649a13ea5f4"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = tstr"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-55-invalid/cddl-validate",
+      "description": "cddl-55-invalid",
+      "category": "roadmap",
+      "inputHex": "a16178f5",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "4fa661d75406af3a6afde553d8b058703c8e8c0e868f70481c1aba36f6c7c787"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = tstr"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-56-valid/cddl-validate",
+      "description": "cddl-56-valid",
+      "category": "roadmap",
+      "inputHex": "4100",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "e61c21ca716b3b1aefb7d1198f83679c4ca4d596e5792275dd6203b49216237d"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = bstr"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-56-invalid/cddl-validate",
+      "description": "cddl-56-invalid",
+      "category": "roadmap",
+      "inputHex": "a14100f5",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "b068da8b438f68741007a203776c52844fdf8617a1ead36055f0cffd5c690424"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = bstr"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-57-valid/cddl-validate",
+      "description": "cddl-57-valid",
+      "category": "roadmap",
+      "inputHex": "f5",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "27abdeddfe8503496adeb623466caa47da5f63abd2bc6fa19f6cfcb73ecfed70"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = bool"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-57-invalid/cddl-validate",
+      "description": "cddl-57-invalid",
+      "category": "roadmap",
+      "inputHex": "a1f5f5",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "cee30ea4ca51785e7204ee3cabc1a72f7f46bd90c81b2fc8ed7719fa3e4a254a"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = bool"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-58-valid/cddl-validate",
+      "description": "cddl-58-valid",
+      "category": "roadmap",
+      "inputHex": "f93e00",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "b68bb45ecab0329ab815daf44f5a02d2a11a8ab87fbbdf4b08bcae00cada0324"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = float"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-58-invalid/cddl-validate",
+      "description": "cddl-58-invalid",
+      "category": "roadmap",
+      "inputHex": "a1f93e00f5",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "f8573b38a13c3647603c131b4fbf0862b257a256f108239f4b54290d1ef8fb12"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = float"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-59-valid/cddl-validate",
+      "description": "cddl-59-valid",
+      "category": "roadmap",
+      "inputHex": "01",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = 1"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-59-invalid/cddl-validate",
+      "description": "cddl-59-invalid",
+      "category": "roadmap",
+      "inputHex": "a101f5",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "93aa01564560af8f8342363476740734e97c7d523d17e1b4f8cf616b38ebe466"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = 1"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-60-valid/cddl-validate",
+      "description": "cddl-60-valid",
+      "category": "roadmap",
+      "inputHex": "1b8000000000000000",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "5b6ca5517f06a7d844da3760ae2f2ac2e11f311b0e6443ffd4625a80c1f4b385"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = uint .bits flags\nflags = &(high:63)"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-60-invalid/cddl-validate",
+      "description": "cddl-60-invalid",
+      "category": "roadmap",
+      "inputHex": "00",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = uint .bits flags\nflags = &(high:63)"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-61-valid/cddl-validate",
+      "description": "cddl-61-valid",
+      "category": "roadmap",
+      "inputHex": "d8207368747470733a2f2f6578616d706c652e6f7267",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "7b9b0a4e5a3ecd3bcb34f4c7e90d67f3d07ad8ccdea9ce47bb8dea794fa48adb"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = uri"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-61-invalid/cddl-validate",
+      "description": "cddl-61-invalid",
+      "category": "roadmap",
+      "inputHex": "7368747470733a2f2f6578616d706c652e6f7267",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "47d9c333786db1d7982a7747c7424e594cba2107cef0033a6424c60713c98ff7"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = uri"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-62-valid/cddl-validate",
+      "description": "cddl-62-valid",
+      "category": "roadmap",
+      "inputHex": "c11bffffffffffffffff",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "0e807df9a4594f20b10fb9652dcd531d462d6ba4dc2fd092de250869f125195d"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "schema": "root = time"
+      },
+      "operation": "cddl-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cddl-62-invalid/cddl-validate",
+      "description": "cddl-62-invalid",
+      "category": "roadmap",
+      "inputHex": "00",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cddl.schema-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+        "bytesSha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "schema": "root = time"
+      },
+      "operation": "cddl-validate"
+    }
+  ]
+}

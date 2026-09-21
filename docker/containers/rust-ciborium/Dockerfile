@@ -6,18 +6,18 @@ WORKDIR /app
 RUN apk add --no-cache musl-dev
 
 # Copy Cargo files
-COPY Cargo.toml ./
+COPY Cargo.toml Cargo.lock build.rs ./
 
 # Create dummy src to cache dependencies
 RUN mkdir src && echo "fn main() {}" > src/main.rs
-RUN cargo build --release
+RUN cargo build --release --locked
 RUN rm -rf src
 
 # Copy actual source
 COPY src ./src
 
 # Build release binary
-RUN touch src/main.rs && cargo build --release
+RUN touch src/main.rs && cargo build --release --locked
 
 # Runtime stage
 FROM alpine:3.19

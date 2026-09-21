@@ -996,38 +996,12 @@ function generateLimitTests(): TestSuite {
 // ============================================================================
 
 async function generateEdgeCases() {
-  const testsDir = path.join(__dirname, '../../tests');
-  const edgeCasesDir = path.join(testsDir, 'edge_cases');
-
-  // Create directories
-  if (!fs.existsSync(testsDir)) fs.mkdirSync(testsDir, { recursive: true });
-  if (!fs.existsSync(edgeCasesDir)) fs.mkdirSync(edgeCasesDir, { recursive: true });
-
-  console.log('Generating edge case test suites...\n');
-
-  // Generate test suites
-  const suites = [
-    { file: 'malformed.json', generator: generateMalformedTests },
-    { file: 'canonical.json', generator: generateCanonicalTests },
-    { file: 'limits.json', generator: generateLimitTests }
-  ];
-
-  let totalTests = 0;
-
-  for (const { file, generator } of suites) {
-    const suite = generator();
-    const filePath = path.join(edgeCasesDir, file);
-    fs.writeFileSync(filePath, JSON.stringify(suite, null, 2));
-    console.log(`✓ Generated ${file}: ${suite.testCases.length} tests`);
-    totalTests += suite.testCases.length;
-  }
-
-  console.log(`\nTotal edge case tests generated: ${totalTests}`);
+  require('node:child_process').execFileSync(process.execPath, [require('node:path').resolve(__dirname, '../../scripts/generate-vectors.mjs')], { stdio: 'inherit' });
 }
 
 // Run if called directly
 if (require.main === module) {
-  generateEdgeCases().catch(console.error);
+  generateEdgeCases().catch(error => { console.error(error); process.exitCode = 1; });
 }
 
 export { generateEdgeCases };

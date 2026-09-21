@@ -3,7 +3,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     wget \
     && rm -rf /var/lib/apt/lists/*
-RUN cpan -T CBOR::XS JSON::XS Types::Serialiser
+RUN cpan -T MLEHMANN/CBOR-XS-1.87.tar.gz MLEHMANN/JSON-XS-4.03.tar.gz MLEHMANN/Types-Serialiser-1.01.tar.gz
 WORKDIR /app
 COPY server.pl ./
 RUN chmod +x server.pl

@@ -46,8 +46,7 @@ export class CBORTestRunner {
       const data = JSON.parse(content);
       return data.testCases || [];
     } catch (error) {
-      console.error(`Error loading test file ${filePath}:`, error);
-      return [];
+      throw new Error(`Cannot load fixture ${filePath}: ${(error as Error).message}`);
     }
   }
 
@@ -63,7 +62,8 @@ export class CBORTestRunner {
 
     const files = fs.readdirSync(dirPath);
     for (const file of files) {
-      if (file.endsWith('.json')) {
+      if (fs.statSync(path.join(dirPath, file)).isDirectory()) tests.push(...this.loadTestDirectory(path.join(dirPath, file)));
+      else if (file.endsWith('.json')) {
         const filePath = path.join(dirPath, file);
         tests.push(...this.loadTestFile(filePath));
       }
@@ -99,259 +99,27 @@ export class CBORTestRunner {
     return filtered;
   }
 
-  /**
-   * Convert hex string to Uint8Array
-   */
-  private hexToBytes(hex: string): Uint8Array {
-    if (hex.length === 0) {
-      return new Uint8Array(0);
-    }
-
-    // Remove spaces and validate
-    hex = hex.replace(/\s/g, '');
-    if (hex.length % 2 !== 0) {
-      throw new Error('Invalid hex string: odd length');
-    }
-
-    const bytes = new Uint8Array(hex.length / 2);
-    for (let i = 0; i < hex.length; i += 2) {
-      bytes[i / 2] = parseInt(hex.substr(i, 2), 16);
-    }
-    return bytes;
-  }
-
-  /**
-   * Convert Uint8Array to hex string
-   */
-  private bytesToHex(bytes: Uint8Array): string {
-    return Array.from(bytes)
-      .map(b => b.toString(16).padStart(2, '0'))
-      .join('');
-  }
-
-  /**
-   * Deep equality check for test results
-   */
-  private deepEqual(a: any, b: any): boolean {
-    // Handle special float markers from JSON (since JSON can't represent Infinity/NaN)
-    if (typeof a === 'string' && typeof b === 'number') {
-      if (a === '::INFINITY::' && b === Infinity) return true;
-      if (a === '::NEG_INFINITY::' && b === -Infinity) return true;
-      if (a === '::NAN::' && isNaN(b)) return true;
-    }
-    if (typeof b === 'string' && typeof a === 'number') {
-      if (b === '::INFINITY::' && a === Infinity) return true;
-      if (b === '::NEG_INFINITY::' && a === -Infinity) return true;
-      if (b === '::NAN::' && isNaN(a)) return true;
-    }
-
-    // Handle NaN
-    if (typeof a === 'number' && typeof b === 'number' && isNaN(a) && isNaN(b)) {
-      return true;
-    }
-
-    // Handle primitives
-    if (a === b) return true;
-    if (a == null || b == null) return false;
-    if (typeof a !== 'object' || typeof b !== 'object') return false;
-
-    // Handle Uint8Array and Buffer
-    if (a instanceof Uint8Array && b instanceof Uint8Array) {
-      if (a.length !== b.length) return false;
-      for (let i = 0; i < a.length; i++) {
-        if (a[i] !== b[i]) return false;
-      }
-      return true;
-    }
-
-    // Handle arrays
-    if (Array.isArray(a) && Array.isArray(b)) {
-      if (a.length !== b.length) return false;
-      for (let i = 0; i < a.length; i++) {
-        if (!this.deepEqual(a[i], b[i])) return false;
-      }
-      return true;
-    }
-
-    // Handle Maps
-    if (a instanceof Map && b instanceof Map) {
-      if (a.size !== b.size) return false;
-      for (const [key, value] of a) {
-        if (!b.has(key) || !this.deepEqual(value, b.get(key))) {
-          return false;
-        }
-      }
-      return true;
-    }
-
-    // Handle objects
-    const keysA = Object.keys(a);
-    const keysB = Object.keys(b);
-    if (keysA.length !== keysB.length) return false;
-
-    for (const key of keysA) {
-      if (!keysB.includes(key)) return false;
-      if (!this.deepEqual(a[key], b[key])) return false;
-    }
-
-    return true;
-  }
-
-  /**
-   * Safe JSON stringify that handles BigInt and other special values
-   */
-  private safeStringify(value: any): string {
-    return JSON.stringify(value, (key, val) => {
-      if (typeof val === 'bigint') {
-        return val.toString() + 'n';
-      }
-      if (val instanceof Uint8Array) {
-        return Array.from(val).map(b => b.toString(16).padStart(2, '0')).join('');
-      }
-      return val;
-    });
-  }
-
-  /**
-   * Run a single test case
-   */
+  /** The SDK uses the same operation scorer and protocol as Docker. */
   private async runTest(testCase: CBORTestCase): Promise<TestResult> {
-    const startTime = Date.now();
-    const result: TestResult = {
-      testId: testCase.id,
-      passed: false,
-      duration: 0
-    };
-
-    try {
-      // Convert hex to bytes
-      const inputBytes = this.hexToBytes(testCase.inputHex);
-
-      if (this.config.verbose) {
-        console.log(`\nRunning test: ${testCase.id}`);
-        console.log(`  Description: ${testCase.description}`);
-        console.log(`  Input hex: ${testCase.inputHex.slice(0, 40)}${testCase.inputHex.length > 40 ? '...' : ''}`);
-      }
-
-      // Decode the CBOR
-      let decoded: any;
-      let decodeError: Error | null = null;
-
-      try {
-        decoded = this.encoder.decode(inputBytes);
-      } catch (error) {
-        decodeError = error as Error;
-      }
-
-      // Check if test should succeed or fail
-      if (testCase.shouldSucceed) {
-        // Test should succeed
-        if (decodeError) {
-          result.passed = false;
-          result.error = {
-            type: 'unexpected-error',
-            message: `Expected success but got error: ${decodeError.message}`,
-            stack: decodeError.stack
-          };
-        } else {
-          // Compare decoded value with expected
-          result.actualOutput = decoded;
-          result.passed = this.deepEqual(decoded, testCase.expectedOutput);
-
-          if (!result.passed) {
-            result.error = {
-              type: 'value-mismatch',
-              message: `Expected ${this.safeStringify(testCase.expectedOutput)} but got ${this.safeStringify(decoded)}`
-            };
+    const { runTest } = require('../../docker/runner/runner.js');
+    const { toTyped, fromTyped, classifyError } = require('../../docker/shared/protocol.mjs');
+    let decoded: unknown;
+    const observed = await runTest({ name: this.encoder.name, host: 'in-process', port: 0, health: { protocolVersion: 3, profiles: this.encoder.profiles ?? ['permissive'] } }, testCase, {
+      request: async (_host: string, _port: number, _method: string, route: string, body: any) => {
+        try {
+          if (route === '/decode') {
+            decoded = this.encoder.decode(new Uint8Array(Buffer.from(body.hex, 'hex')), body.options);
+            return { status: 200, body: { success: true, protocolVersion: 3, result: toTyped(decoded) } };
           }
-
-          // Test round-trip if enabled and test passed
-          if (result.passed && this.config.testRoundTrip) {
-            try {
-              const reencoded = this.encoder.encode(decoded);
-              const redecoded = this.encoder.decode(reencoded);
-              result.roundTripSuccess = this.deepEqual(decoded, redecoded);
-
-              if (!result.roundTripSuccess) {
-                result.passed = false;
-                result.error = {
-                  type: 'round-trip-failed',
-                  message: 'Round-trip encoding/decoding produced different result'
-                };
-              }
-            } catch (error) {
-              result.roundTripSuccess = false;
-              result.error = {
-                type: 'round-trip-error',
-                message: `Round-trip failed: ${(error as Error).message}`
-              };
-            }
-          }
-
-          // Test canonical encoding if enabled
-          if (result.passed && this.config.testCanonical && this.encoder.encodeCanonical) {
-            try {
-              const canonical = this.encoder.encodeCanonical(decoded);
-              const canonicalHex = this.bytesToHex(canonical);
-              result.canonicalMatch = canonicalHex === testCase.inputHex;
-
-              // Only fail if test is marked as requiring canonical encoding
-              if (!result.canonicalMatch && !testCase.errorType) {
-                result.passed = false;
-                result.error = {
-                  type: 'non-canonical',
-                  message: `Input is not canonical encoding`
-                };
-              }
-            } catch (error) {
-              // Canonical encoding failed - may be expected for some tests
-            }
-          }
-        }
-      } else {
-        // Test should fail
-        if (decodeError) {
-          // Expected failure - check if error type matches
-          result.passed = true;
-          result.error = {
-            type: 'expected-error',
-            message: decodeError.message
-          };
-
-          if (testCase.errorType && this.config.verbose) {
-            console.log(`  Expected error type: ${testCase.errorType}`);
-            console.log(`  Actual error: ${decodeError.message}`);
-          }
-        } else {
-          // Should have failed but didn't
-          result.passed = false;
-          result.actualOutput = decoded;
-          result.error = {
-            type: 'unexpected-success',
-            message: `Expected error but decoding succeeded with value: ${this.safeStringify(decoded)}`
-          };
+          const input = testCase.operation === 'roundtrip' ? decoded : fromTyped(body.value);
+          const output = body.options?.canonical && this.encoder.encodeCanonical ? this.encoder.encodeCanonical(input) : this.encoder.encode(input);
+          return { status: 200, body: { success: true, hex: Buffer.from(output).toString('hex') } };
+        } catch (error) {
+          return { status: 200, body: { success: false, error: { code: classifyError(error), message: (error as Error).message } } };
         }
       }
-
-    } catch (error) {
-      result.passed = false;
-      result.error = {
-        type: 'test-error',
-        message: `Test execution failed: ${(error as Error).message}`,
-        stack: (error as Error).stack
-      };
-    }
-
-    result.duration = Date.now() - startTime;
-
-    if (this.config.verbose) {
-      console.log(`  Result: ${result.passed ? '✓ PASS' : '✗ FAIL'}`);
-      if (result.error) {
-        console.log(`  Error: ${result.error.message}`);
-      }
-    }
-
-    return result;
+    });
+    return { ...observed, error: observed.error ? { type: observed.category, message: typeof observed.error === 'string' ? observed.error : observed.error.message } : undefined };
   }
 
   /**
@@ -419,35 +187,13 @@ export class CBORTestRunner {
 
     const suites: TestSuiteResults[] = [];
 
-    // Load and run core tests
-    const coreDir = path.join(baseDir, 'core');
-    if (fs.existsSync(coreDir)) {
-      const coreTests = this.filterTests(this.loadTestDirectory(coreDir));
-      if (coreTests.length > 0) {
-        const coreResults = await this.runTestSuite('core', coreTests);
-        suites.push(coreResults);
-      }
+    if (!fs.existsSync(baseDir)) throw new Error(`Fixture directory does not exist: ${baseDir}`);
+    for (const entry of fs.readdirSync(baseDir, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const tests = this.filterTests(this.loadTestDirectory(path.join(baseDir, entry.name)));
+      if (tests.length) suites.push(await this.runTestSuite(entry.name, tests));
     }
-
-    // Load and run Cardano tests
-    const cardanoDir = path.join(baseDir, 'cardano');
-    if (fs.existsSync(cardanoDir)) {
-      const cardanoTests = this.filterTests(this.loadTestDirectory(cardanoDir));
-      if (cardanoTests.length > 0) {
-        const cardanoResults = await this.runTestSuite('cardano', cardanoTests);
-        suites.push(cardanoResults);
-      }
-    }
-
-    // Load and run edge case tests
-    const edgeCasesDir = path.join(baseDir, 'edge_cases');
-    if (fs.existsSync(edgeCasesDir)) {
-      const edgeTests = this.filterTests(this.loadTestDirectory(edgeCasesDir));
-      if (edgeTests.length > 0) {
-        const edgeResults = await this.runTestSuite('edge_cases', edgeTests);
-        suites.push(edgeResults);
-      }
-    }
+    if (!suites.length) throw new Error('No tests selected');
 
     // Calculate summary
     const totalTests = suites.reduce((sum, s) => sum + s.totalTests, 0);

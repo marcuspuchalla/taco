@@ -1,314 +1,1415 @@
 {
-  "category": "canonical",
-  "description": "Canonical Encoding Violation Tests",
-  "version": "1.0",
+  "schemaVersion": 3,
   "testCases": [
     {
-      "id": "canonical-uint-0-as-uint8",
+      "schemaVersion": 3,
+      "id": "canonical-uint-0-as-uint8/decode",
       "category": "canonical",
       "description": "Non-canonical: 0 encoded with 1 extra byte",
       "inputHex": "1800",
-      "expectedOutput": 0,
-      "diagnosticNotation": "0",
-      "shouldSucceed": true,
-      "errorType": "non-canonical",
-      "complexity": "simple",
-      "tags": [
-        "non-canonical",
-        "integer"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
       ],
-      "notes": "Should be 0x00, not 0x1800"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "78a23af8da46b1b37e8767921a2d3f528fdc8eca37cea8aea775fd2b283d3776",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "0"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "canonical-uint-23-as-uint8",
+      "schemaVersion": 3,
+      "id": "canonical-uint-0-as-uint8/roundtrip",
+      "category": "canonical",
+      "description": "Non-canonical: 0 encoded with 1 extra byte",
+      "inputHex": "1800",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "78a23af8da46b1b37e8767921a2d3f528fdc8eca37cea8aea775fd2b283d3776",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "0"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "canonical-uint-23-as-uint8/decode",
       "category": "canonical",
       "description": "Non-canonical: 23 encoded with 1 extra byte",
       "inputHex": "1817",
-      "expectedOutput": 23,
-      "diagnosticNotation": "23",
-      "shouldSucceed": true,
-      "errorType": "non-canonical",
-      "complexity": "simple",
-      "tags": [
-        "non-canonical",
-        "integer"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
       ],
-      "notes": "Should be 0x17, not 0x1817"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "39bf521a8d4b506198f78cfe94c16dd53d39d745ca35e38562bcdb85e43a71e7",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "23"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "canonical-uint-24-as-uint16",
+      "schemaVersion": 3,
+      "id": "canonical-uint-23-as-uint8/roundtrip",
+      "category": "canonical",
+      "description": "Non-canonical: 23 encoded with 1 extra byte",
+      "inputHex": "1817",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "39bf521a8d4b506198f78cfe94c16dd53d39d745ca35e38562bcdb85e43a71e7",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "23"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "canonical-uint-24-as-uint16/decode",
       "category": "canonical",
       "description": "Non-canonical: 24 encoded with 2 extra bytes",
       "inputHex": "190018",
-      "expectedOutput": 24,
-      "diagnosticNotation": "24",
-      "shouldSucceed": true,
-      "errorType": "non-canonical",
-      "complexity": "simple",
-      "tags": [
-        "non-canonical",
-        "integer"
-      ]
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "703e0541f8d4a7b9f62351bdf47a9beefac015f63401b17b1e9b291af0a9bb45",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "24"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "canonical-uint-255-as-uint16",
+      "schemaVersion": 3,
+      "id": "canonical-uint-24-as-uint16/roundtrip",
+      "category": "canonical",
+      "description": "Non-canonical: 24 encoded with 2 extra bytes",
+      "inputHex": "190018",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "703e0541f8d4a7b9f62351bdf47a9beefac015f63401b17b1e9b291af0a9bb45",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "24"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "canonical-uint-255-as-uint16/decode",
       "category": "canonical",
       "description": "Non-canonical: 255 encoded with 2 extra bytes",
       "inputHex": "1900ff",
-      "expectedOutput": 255,
-      "diagnosticNotation": "255",
-      "shouldSucceed": true,
-      "errorType": "non-canonical",
-      "complexity": "simple",
-      "tags": [
-        "non-canonical",
-        "integer"
-      ]
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "e7e51d67336e10a79c84b7134ad0f235c3b76794113f127ce42c73827b8b0fca",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "255"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "canonical-uint-256-as-uint32",
+      "schemaVersion": 3,
+      "id": "canonical-uint-255-as-uint16/roundtrip",
+      "category": "canonical",
+      "description": "Non-canonical: 255 encoded with 2 extra bytes",
+      "inputHex": "1900ff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "e7e51d67336e10a79c84b7134ad0f235c3b76794113f127ce42c73827b8b0fca",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "255"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "canonical-uint-256-as-uint32/decode",
       "category": "canonical",
       "description": "Non-canonical: 256 encoded with 4 extra bytes",
       "inputHex": "1a00000100",
-      "expectedOutput": 256,
-      "diagnosticNotation": "256",
-      "shouldSucceed": true,
-      "errorType": "non-canonical",
-      "complexity": "simple",
-      "tags": [
-        "non-canonical",
-        "integer"
-      ]
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "6c8e840a1e739137a989136c5b808a5476901bd0f3510ab7d318313f50babf8a",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "256"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "canonical-nint-minus1-as-int8",
+      "schemaVersion": 3,
+      "id": "canonical-uint-256-as-uint32/roundtrip",
+      "category": "canonical",
+      "description": "Non-canonical: 256 encoded with 4 extra bytes",
+      "inputHex": "1a00000100",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "6c8e840a1e739137a989136c5b808a5476901bd0f3510ab7d318313f50babf8a",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "256"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "canonical-nint-minus1-as-int8/decode",
       "category": "canonical",
       "description": "Non-canonical: -1 encoded with 1 extra byte",
       "inputHex": "3800",
-      "expectedOutput": -1,
-      "diagnosticNotation": "-1",
-      "shouldSucceed": true,
-      "errorType": "non-canonical",
-      "complexity": "simple",
-      "tags": [
-        "non-canonical",
-        "integer",
-        "negative"
-      ]
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "0c59629d81806b2b169bcd633f8a9cb7da43a8d692dbc95bc201d0f5cf5e08d5",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "-1"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "canonical-indefinite-bytes",
+      "schemaVersion": 3,
+      "id": "canonical-nint-minus1-as-int8/roundtrip",
+      "category": "canonical",
+      "description": "Non-canonical: -1 encoded with 1 extra byte",
+      "inputHex": "3800",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "0c59629d81806b2b169bcd633f8a9cb7da43a8d692dbc95bc201d0f5cf5e08d5",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "-1"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "canonical-indefinite-bytes/decode",
       "category": "canonical",
       "description": "Non-canonical: Indefinite-length byte string",
       "inputHex": "5f42010243030405ff",
-      "expectedOutput": "0102030405",
-      "diagnosticNotation": "(_ h'0102', h'030405')",
-      "shouldSucceed": true,
-      "errorType": "non-canonical",
-      "complexity": "moderate",
-      "tags": [
-        "non-canonical",
-        "indefinite",
-        "bytes"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
       ],
-      "cardanoRelevance": "Cardano requires definite-length encoding"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "9e6bb12cd61c1cecf4f0ae39f47b75a69a48b08cc066164de5626aef9fa13a6e",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "0102030405"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "canonical-indefinite-text",
+      "schemaVersion": 3,
+      "id": "canonical-indefinite-bytes/roundtrip",
+      "category": "canonical",
+      "description": "Non-canonical: Indefinite-length byte string",
+      "inputHex": "5f42010243030405ff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "9e6bb12cd61c1cecf4f0ae39f47b75a69a48b08cc066164de5626aef9fa13a6e",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "0102030405"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "canonical-indefinite-text/decode",
       "category": "canonical",
       "description": "Non-canonical: Indefinite-length text string",
-      "inputHex": "7f6548656c6c6f61206566576f726c64ff",
-      "expectedOutput": "Hello World",
-      "diagnosticNotation": "(_ \"Hello\", \" \", \"World\")",
-      "shouldSucceed": true,
-      "errorType": "non-canonical",
-      "complexity": "moderate",
-      "tags": [
-        "non-canonical",
-        "indefinite",
-        "text"
-      ]
+      "inputHex": "7f6548656c6c6f612065576f726c64ff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "c139e6073ba121bc1f72b93461cb2143189a7a94b57fae368c7fcf3b9da1919a",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "Hello World"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "canonical-indefinite-array",
+      "schemaVersion": 3,
+      "id": "canonical-indefinite-text/roundtrip",
+      "category": "canonical",
+      "description": "Non-canonical: Indefinite-length text string",
+      "inputHex": "7f6548656c6c6f612065576f726c64ff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "c139e6073ba121bc1f72b93461cb2143189a7a94b57fae368c7fcf3b9da1919a",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "Hello World"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "canonical-indefinite-array/decode",
       "category": "canonical",
       "description": "Non-canonical: Indefinite-length array",
       "inputHex": "9f010203ff",
-      "expectedOutput": [
-        1,
-        2,
-        3
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
       ],
-      "diagnosticNotation": "[_ 1, 2, 3]",
-      "shouldSucceed": true,
-      "errorType": "non-canonical",
-      "complexity": "moderate",
-      "tags": [
-        "non-canonical",
-        "indefinite",
-        "array"
-      ]
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "97448c1760e1c715fae3615da7b98e4c66a7ba6c0a74075142a5b9fccca73b02",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "1"
+            },
+            {
+              "type": "integer",
+              "value": "2"
+            },
+            {
+              "type": "integer",
+              "value": "3"
+            }
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "canonical-indefinite-map",
+      "schemaVersion": 3,
+      "id": "canonical-indefinite-array/roundtrip",
+      "category": "canonical",
+      "description": "Non-canonical: Indefinite-length array",
+      "inputHex": "9f010203ff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "97448c1760e1c715fae3615da7b98e4c66a7ba6c0a74075142a5b9fccca73b02",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "1"
+            },
+            {
+              "type": "integer",
+              "value": "2"
+            },
+            {
+              "type": "integer",
+              "value": "3"
+            }
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "canonical-indefinite-map/decode",
       "category": "canonical",
       "description": "Non-canonical: Indefinite-length map",
       "inputHex": "bf616101616202ff",
-      "expectedOutput": {
-        "a": 1,
-        "b": 2
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "660ba431f648e013477911f9d9b2c29583620e3d93782e670f69bbb38744ad55",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
       },
-      "diagnosticNotation": "{_ \"a\": 1, \"b\": 2}",
-      "shouldSucceed": true,
-      "errorType": "non-canonical",
-      "complexity": "moderate",
-      "tags": [
-        "non-canonical",
-        "indefinite",
-        "map"
-      ]
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "a"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "b"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "canonical-map-unsorted-text",
+      "schemaVersion": 3,
+      "id": "canonical-indefinite-map/roundtrip",
+      "category": "canonical",
+      "description": "Non-canonical: Indefinite-length map",
+      "inputHex": "bf616101616202ff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "660ba431f648e013477911f9d9b2c29583620e3d93782e670f69bbb38744ad55",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "a"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "b"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "canonical-map-unsorted-text/decode",
       "category": "canonical",
       "description": "Non-canonical: Map with unsorted text keys",
       "inputHex": "a262626201616102",
-      "expectedOutput": {
-        "bb": 1,
-        "a": 2
-      },
-      "diagnosticNotation": "{\"bb\": 1, \"a\": 2}",
-      "shouldSucceed": true,
-      "errorType": "unsorted-keys",
-      "complexity": "moderate",
-      "tags": [
-        "non-canonical",
-        "map",
-        "unsorted"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
       ],
-      "notes": "Keys should be sorted by length first (a < bb)"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "ee5a53d272afb3794134c745d01fe6a53f3a7b374eb052fde0495b7c37f64b3d",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "bb"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "a"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "canonical-map-unsorted-length",
+      "schemaVersion": 3,
+      "id": "canonical-map-unsorted-text/roundtrip",
+      "category": "canonical",
+      "description": "Non-canonical: Map with unsorted text keys",
+      "inputHex": "a262626201616102",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "ee5a53d272afb3794134c745d01fe6a53f3a7b374eb052fde0495b7c37f64b3d",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "bb"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "a"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "canonical-map-unsorted-length/decode",
       "category": "canonical",
       "description": "Non-canonical: Map keys not sorted by length",
       "inputHex": "a26361616102676161616161616101",
-      "expectedOutput": {
-        "aaa": 2,
-        "aaaaaaa": 1
-      },
-      "diagnosticNotation": "{\"aaa\": 2, \"aaaaaaa\": 1}",
-      "shouldSucceed": true,
-      "errorType": "unsorted-keys",
-      "complexity": "moderate",
-      "tags": [
-        "non-canonical",
-        "map",
-        "unsorted"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
       ],
-      "notes": "Shorter keys must come first"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "5dc36be5b44ee96665ea44e3403f7901ecfe7998b827a092a85fb67a5c6120f0",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "aaa"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "aaaaaaa"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "canonical-map-unsorted-lexicographic",
+      "schemaVersion": 3,
+      "id": "canonical-map-unsorted-length/roundtrip",
+      "category": "canonical",
+      "description": "Non-canonical: Map keys not sorted by length",
+      "inputHex": "a26361616102676161616161616101",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "5dc36be5b44ee96665ea44e3403f7901ecfe7998b827a092a85fb67a5c6120f0",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "aaa"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "aaaaaaa"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "canonical-map-unsorted-lexicographic/decode",
       "category": "canonical",
       "description": "Non-canonical: Same-length keys not in lexicographic order",
       "inputHex": "a2616201616102",
-      "expectedOutput": {
-        "b": 1,
-        "a": 2
-      },
-      "diagnosticNotation": "{\"b\": 1, \"a\": 2}",
-      "shouldSucceed": true,
-      "errorType": "unsorted-keys",
-      "complexity": "moderate",
-      "tags": [
-        "non-canonical",
-        "map",
-        "unsorted"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
       ],
-      "notes": "Same-length keys must be lexicographically sorted"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "3684f197ac4514ab69c11b98761f2c8c1bebb568f897b4beb562e74fa6fa1727",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "b"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "a"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "canonical-map-duplicate-text-keys",
+      "schemaVersion": 3,
+      "id": "canonical-map-unsorted-lexicographic/roundtrip",
+      "category": "canonical",
+      "description": "Non-canonical: Same-length keys not in lexicographic order",
+      "inputHex": "a2616201616102",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "3684f197ac4514ab69c11b98761f2c8c1bebb568f897b4beb562e74fa6fa1727",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "b"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "a"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "canonical-map-duplicate-text-keys/decode",
       "category": "canonical",
       "description": "Non-canonical: Map with duplicate keys",
       "inputHex": "a3616101616102616103",
-      "expectedOutput": {
-        "a": 3
-      },
-      "diagnosticNotation": "{\"a\": 1, \"a\": 2, \"a\": 3}",
-      "shouldSucceed": true,
-      "errorType": "duplicate-keys",
-      "complexity": "moderate",
-      "tags": [
-        "non-canonical",
-        "map",
-        "duplicate"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
       ],
-      "notes": "Last value wins, but duplicates not allowed in canonical"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "f7db31a7a0cd89bb6bd00d0eec4e2d7064acfbf63feb53c9389e12ea71c09871",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "a"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "a"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "a"
+              },
+              {
+                "type": "integer",
+                "value": "3"
+              }
+            ]
+          ]
+        }
+      },
+      "anyOf": [
+        {
+          "success": true,
+          "value": {
+            "type": "map",
+            "value": [
+              [
+                {
+                  "type": "text",
+                  "value": "a"
+                },
+                {
+                  "type": "integer",
+                  "value": "1"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "value": "a"
+                },
+                {
+                  "type": "integer",
+                  "value": "2"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "value": "a"
+                },
+                {
+                  "type": "integer",
+                  "value": "3"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "success": false,
+          "errorCodes": [
+            "malformed",
+            "invalid",
+            "rejected"
+          ]
+        }
+      ],
+      "operation": "decode"
     },
     {
-      "id": "canonical-map-duplicate-int-keys",
+      "schemaVersion": 3,
+      "id": "canonical-map-duplicate-int-keys/decode",
       "category": "canonical",
       "description": "Non-canonical: Map with duplicate integer keys",
       "inputHex": "a40001010201020302",
-      "expectedOutput": {
-        "0": 1,
-        "1": 2,
-        "3": 2
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "0c75505cffad0fba308bf039a72c0c107e84f92b8809750586528d7d15673661",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
       },
-      "diagnosticNotation": "{0: 1, 1: 2, 1: 2}",
-      "shouldSucceed": true,
-      "errorType": "duplicate-keys",
-      "complexity": "moderate",
-      "tags": [
-        "non-canonical",
-        "map",
-        "duplicate",
-        "integer-key"
-      ]
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "3"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "canonical-map-correct-sorting",
+      "schemaVersion": 3,
+      "id": "canonical-map-duplicate-int-keys/roundtrip",
+      "category": "canonical",
+      "description": "Non-canonical: Map with duplicate integer keys",
+      "inputHex": "a40001010201020302",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "0c75505cffad0fba308bf039a72c0c107e84f92b8809750586528d7d15673661",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "3"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "canonical-map-correct-sorting/decode",
       "category": "canonical",
       "description": "Canonical: Correctly sorted map keys",
       "inputHex": "a3616101626262026363636303",
-      "expectedOutput": {
-        "a": 1,
-        "bb": 2,
-        "ccc": 3
-      },
-      "diagnosticNotation": "{\"a\": 1, \"bb\": 2, \"ccc\": 3}",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "canonical",
-        "map",
-        "sorted"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
       ],
-      "notes": "Keys sorted by length, then lexicographic - this is correct"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "c452b89329f46cc07fde1853fff2d821442ed1cd057fd4556e233307f5673d57",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "a"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "bb"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "ccc"
+              },
+              {
+                "type": "integer",
+                "value": "3"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "canonical-map-int-keys-sorted",
+      "schemaVersion": 3,
+      "id": "canonical-map-correct-sorting/roundtrip",
+      "category": "canonical",
+      "description": "Canonical: Correctly sorted map keys",
+      "inputHex": "a3616101626262026363636303",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "c452b89329f46cc07fde1853fff2d821442ed1cd057fd4556e233307f5673d57",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "a"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "bb"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "ccc"
+              },
+              {
+                "type": "integer",
+                "value": "3"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "canonical-map-int-keys-sorted/decode",
       "category": "canonical",
       "description": "Canonical: Integer keys in ascending order",
-      "inputHex": "a5000101020203040305",
-      "expectedOutput": {
-        "0": 0,
-        "1": 1,
-        "2": 2,
-        "3": 3,
-        "4": 4
-      },
-      "diagnosticNotation": "{0: 0, 1: 1, 2: 2, 3: 3, 4: 4}",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "canonical",
-        "map",
-        "integer-key"
+      "inputHex": "a500000101020203030404",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
       ],
-      "notes": "Integer keys sorted numerically"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "b1f1d7f13e7646604773f54e3ccd8536b5c4d328a3d53403b0f34ebed8ba8de0",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "3"
+              },
+              {
+                "type": "integer",
+                "value": "3"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "4"
+              },
+              {
+                "type": "integer",
+                "value": "4"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "canonical-map-int-keys-sorted/roundtrip",
+      "category": "canonical",
+      "description": "Canonical: Integer keys in ascending order",
+      "inputHex": "a500000101020203030404",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.canonical"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "b1f1d7f13e7646604773f54e3ccd8536b5c4d328a3d53403b0f34ebed8ba8de0",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "3"
+              },
+              {
+                "type": "integer",
+                "value": "3"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "4"
+              },
+              {
+                "type": "integer",
+                "value": "4"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
     }
   ]
 }

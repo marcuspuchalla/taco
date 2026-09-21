@@ -1,0 +1,278 @@
+[
+  {
+    "id": "cardano.addresses",
+    "source": "https://github.com/IntersectMBO/cardano-ledger",
+    "layer": "cardano-structure",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "cardano.certificates",
+    "source": "https://github.com/IntersectMBO/cardano-ledger",
+    "layer": "cardano-structure",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "cardano.cip21-validation",
+    "source": "https://cips.cardano.org/cip/CIP-0021",
+    "layer": "extension",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "cardano.metadata",
+    "source": "https://github.com/IntersectMBO/cardano-ledger",
+    "layer": "cardano-structure",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "cardano.plutus-data",
+    "source": "https://github.com/IntersectMBO/cardano-ledger",
+    "layer": "cardano-structure",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "cardano.plutus-recursive",
+    "source": "https://www.rfc-editor.org/rfc/rfc8949.html",
+    "layer": "cardano-structure",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "cardano.primitives",
+    "source": "https://github.com/IntersectMBO/cardano-ledger",
+    "layer": "cardano-structure",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "cardano.public-transactions",
+    "source": "https://cardano-preprod.blockfrost.io/api/v0/txs/35f8e66454deedec0304cbf4014798c407c4e0dbf942e75ec3f9cdcac05f512f/cbor",
+    "layer": "cardano-structure",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "cardano.transactions",
+    "source": "https://github.com/IntersectMBO/cardano-ledger",
+    "layer": "cardano-structure",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "cardano.tx-body-fields",
+    "source": "https://github.com/IntersectMBO/cardano-ledger",
+    "layer": "cardano-structure",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "cardano.witnesses",
+    "source": "https://github.com/IntersectMBO/cardano-ledger",
+    "layer": "cardano-structure",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "cddl.schema-validation",
+    "source": "https://www.rfc-editor.org/rfc/rfc8610.html",
+    "layer": "extension",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "cose.signature-verification",
+    "source": "https://www.rfc-editor.org/rfc/rfc9052.html",
+    "layer": "extension",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "cose.structural-preservation",
+    "source": "https://raw.githubusercontent.com/cose-wg/Examples/53c9d634333bb4f529d78f5980fffa2667ee2c12/RFC8152/Appendix_C_3_1.json",
+    "layer": "extension",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "extensions.registered-validation",
+    "source": "https://www.rfc-editor.org/rfc/rfc8949.html",
+    "layer": "core",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "resource.bounded-decoding",
+    "source": "https://www.rfc-editor.org/rfc/rfc8949.html",
+    "layer": "robustness",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "rfc8742.incremental-streaming",
+    "source": "https://www.rfc-editor.org/rfc/rfc8742.html",
+    "layer": "extension",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "rfc8949.appendix-a",
+    "source": "https://raw.githubusercontent.com/cbor/test-vectors/aba89b653e484bc8573c22f3ff35641d79dfd8c1/appendix_a.json",
+    "layer": "core",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "rfc8949.arrays",
+    "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+    "layer": "core",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "rfc8949.bom",
+    "source": "https://www.rfc-editor.org/rfc/rfc8949.html",
+    "layer": "core",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "rfc8949.byte-strings",
+    "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+    "layer": "core",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "rfc8949.canonical",
+    "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2",
+    "layer": "core",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "rfc8949.deterministic-encoding",
+    "source": "https://www.rfc-editor.org/rfc/rfc8949.html",
+    "layer": "core",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "rfc8949.deterministic-validation",
+    "source": "https://www.rfc-editor.org/rfc/rfc8949.html",
+    "layer": "core",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "rfc8949.empty-chunks",
+    "source": "https://www.rfc-editor.org/rfc/rfc8949.html",
+    "layer": "core",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "rfc8949.indefinite-termination",
+    "source": "https://www.rfc-editor.org/rfc/rfc8949.html",
+    "layer": "core",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "rfc8949.independent-encoding",
+    "source": "https://www.rfc-editor.org/rfc/rfc8949.html",
+    "layer": "core",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "rfc8949.initial-byte-families",
+    "source": "https://www.rfc-editor.org/rfc/rfc8949.html",
+    "layer": "core",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "rfc8949.integral-float",
+    "source": "https://www.rfc-editor.org/rfc/rfc8949.html",
+    "layer": "core",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "rfc8949.limits",
+    "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-10",
+    "layer": "core",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "rfc8949.malformed",
+    "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-F.1",
+    "layer": "core",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "rfc8949.maps",
+    "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-5.6.1",
+    "layer": "core",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "rfc8949.nan-sign-keys",
+    "source": "https://www.rfc-editor.org/rfc/rfc8949.html",
+    "layer": "core",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "rfc8949.negative-integers",
+    "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+    "layer": "core",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "rfc8949.nested-map-keys",
+    "source": "https://www.rfc-editor.org/rfc/rfc8949.html",
+    "layer": "core",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "rfc8949.simple-42",
+    "source": "https://www.rfc-editor.org/rfc/rfc8949.html",
+    "layer": "core",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "rfc8949.simple-floats",
+    "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+    "layer": "core",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "rfc8949.tag-semantics",
+    "source": "https://www.rfc-editor.org/rfc/rfc8949.html",
+    "layer": "core",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "rfc8949.tags",
+    "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4",
+    "layer": "core",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "rfc8949.text-strings",
+    "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+    "layer": "core",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "rfc8949.truncation",
+    "source": "https://www.rfc-editor.org/rfc/rfc8949.html",
+    "layer": "core",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "rfc8949.typed-map-keys",
+    "source": "https://www.rfc-editor.org/rfc/rfc8949.html",
+    "layer": "core",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "rfc8949.uint64-tag",
+    "source": "https://www.rfc-editor.org/rfc/rfc8949.html",
+    "layer": "core",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "rfc8949.unsigned-integers",
+    "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+    "layer": "core",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "rfc9164.ip-addresses",
+    "source": "https://www.rfc-editor.org/rfc/rfc9164.html",
+    "layer": "extension",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "rfc9581.extended-time",
+    "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+    "layer": "extension",
+    "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  }
+]

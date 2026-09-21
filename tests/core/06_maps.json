@@ -1,353 +1,3224 @@
 {
-  "category": "maps",
-  "description": "RFC 8949 Major Type 5: Map Tests",
-  "version": "1.0",
+  "schemaVersion": 3,
   "testCases": [
     {
-      "id": "map-000",
+      "schemaVersion": 3,
+      "id": "map-000/decode",
       "category": "maps",
       "description": "Empty map",
       "inputHex": "a0",
-      "expectedOutput": {},
-      "diagnosticNotation": "{}",
-      "shouldSucceed": true,
-      "complexity": "trivial",
-      "tags": [
-        "empty",
-        "boundary"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.maps"
       ],
-      "cardanoRelevance": "Empty metadata maps, empty Plutus Data maps"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-5.6.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "c19a797fa1fd590cd2e5b42d1cf5f246e29b91684e2f87404b81dc345c7a56a0",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": []
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "map-single-int-key",
+      "schemaVersion": 3,
+      "id": "map-000/roundtrip",
+      "category": "maps",
+      "description": "Empty map",
+      "inputHex": "a0",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.maps"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-5.6.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "c19a797fa1fd590cd2e5b42d1cf5f246e29b91684e2f87404b81dc345c7a56a0",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": []
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "map-single-int-key/decode",
       "category": "maps",
       "description": "Single entry with integer key: {1: 2}",
       "inputHex": "a10102",
-      "expectedOutput": {
-        "1": 2
-      },
-      "diagnosticNotation": "{1: 2}",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "basic",
-        "integer-key"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.maps"
       ],
-      "notes": "JSON represents keys as strings"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-5.6.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "e8b11aaf3cb969b8987fcb10fdb473a6f0969c7b0b2bf166b47988f135cd2b4e",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "map-simple-text-keys",
+      "schemaVersion": 3,
+      "id": "map-single-int-key/roundtrip",
+      "category": "maps",
+      "description": "Single entry with integer key: {1: 2}",
+      "inputHex": "a10102",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.maps"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-5.6.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "e8b11aaf3cb969b8987fcb10fdb473a6f0969c7b0b2bf166b47988f135cd2b4e",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "map-simple-text-keys/decode",
       "category": "maps",
       "description": "Text keys: {\"a\": 1, \"b\": 2}",
-      "inputHex": "a26161016162 02",
-      "expectedOutput": {
-        "a": 1,
-        "b": 2
+      "inputHex": "a2616101616202",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.maps"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-5.6.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "a0d3af9e86e5517f729bad0657e2c6f3b7d03899894c8d6b33759074c893b5e3",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
       },
-      "diagnosticNotation": "{\"a\": 1, \"b\": 2}",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "basic",
-        "text-key"
-      ]
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "a"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "b"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "map-integer-keys",
+      "schemaVersion": 3,
+      "id": "map-simple-text-keys/roundtrip",
+      "category": "maps",
+      "description": "Text keys: {\"a\": 1, \"b\": 2}",
+      "inputHex": "a2616101616202",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.maps"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-5.6.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "a0d3af9e86e5517f729bad0657e2c6f3b7d03899894c8d6b33759074c893b5e3",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "a"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "b"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "map-integer-keys/decode",
       "category": "maps",
       "description": "Multiple integer keys: {0: \"a\", 1: \"b\", 2: \"c\"}",
       "inputHex": "a3006161016162026163",
-      "expectedOutput": {
-        "0": "a",
-        "1": "b",
-        "2": "c"
-      },
-      "diagnosticNotation": "{0: \"a\", 1: \"b\", 2: \"c\"}",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "integer-key",
-        "text-value"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.maps"
       ],
-      "cardanoRelevance": "Transaction body uses integer keys"
-    },
-    {
-      "id": "map-mixed-key-types",
-      "category": "maps",
-      "description": "Mixed key types: {1: \"a\", \"b\": 2}",
-      "inputHex": "a201616161620 2",
-      "expectedOutput": {
-        "1": "a",
-        "b": 2
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-5.6.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "57e9a414da60ea6e5beb7c711da46d0b4e3ba556c868ef5f70479fb72c7eba2e",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
       },
-      "diagnosticNotation": "{1: \"a\", \"b\": 2}",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "mixed-keys",
-        "heterogeneous"
-      ]
-    },
-    {
-      "id": "map-nested",
-      "category": "maps",
-      "description": "Nested map: {\"a\": {\"b\": 1}}",
-      "inputHex": "a16161a161620 1",
-      "expectedOutput": {
-        "a": {
-          "b": 1
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "text",
+                "value": "a"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "text",
+                "value": "b"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "text",
+                "value": "c"
+              }
+            ]
+          ]
         }
       },
-      "diagnosticNotation": "{\"a\": {\"b\": 1}}",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "nested"
-      ]
+      "operation": "decode"
     },
     {
-      "id": "map-multi-asset",
+      "schemaVersion": 3,
+      "id": "map-integer-keys/roundtrip",
+      "category": "maps",
+      "description": "Multiple integer keys: {0: \"a\", 1: \"b\", 2: \"c\"}",
+      "inputHex": "a3006161016162026163",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.maps"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-5.6.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "57e9a414da60ea6e5beb7c711da46d0b4e3ba556c868ef5f70479fb72c7eba2e",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "text",
+                "value": "a"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "text",
+                "value": "b"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "text",
+                "value": "c"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "map-mixed-key-types/decode",
+      "category": "maps",
+      "description": "Mixed key types: {1: \"a\", \"b\": 2}",
+      "inputHex": "a2016161616202",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.maps"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-5.6.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "95e1f47c3cb12e986c4e07093afc9449eabc129eff19fcf11774a6061c36152a",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "text",
+                "value": "a"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "b"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "map-mixed-key-types/roundtrip",
+      "category": "maps",
+      "description": "Mixed key types: {1: \"a\", \"b\": 2}",
+      "inputHex": "a2016161616202",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.maps"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-5.6.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "95e1f47c3cb12e986c4e07093afc9449eabc129eff19fcf11774a6061c36152a",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "text",
+                "value": "a"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "b"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "map-nested/decode",
+      "category": "maps",
+      "description": "Nested map: {\"a\": {\"b\": 1}}",
+      "inputHex": "a16161a1616201",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.maps"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-5.6.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "2e240d72adede947c1674bb3493bb46f52c89d28943e5721e7bd619a9f17943d",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "a"
+              },
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "text",
+                      "value": "b"
+                    },
+                    {
+                      "type": "integer",
+                      "value": "1"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "map-nested/roundtrip",
+      "category": "maps",
+      "description": "Nested map: {\"a\": {\"b\": 1}}",
+      "inputHex": "a16161a1616201",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.maps"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-5.6.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "2e240d72adede947c1674bb3493bb46f52c89d28943e5721e7bd619a9f17943d",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "a"
+              },
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "text",
+                      "value": "b"
+                    },
+                    {
+                      "type": "integer",
+                      "value": "1"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "map-multi-asset/decode",
       "category": "maps",
       "description": "Multi-asset structure (nested maps)",
       "inputHex": "a1581caaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa145546f6b656e1864",
-      "expectedOutput": {
-        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
-          "546f6b656e": 100
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.maps"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-5.6.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "eea247b6374badeb47c402eca598218b94cb17ff5f4abd74d49db403ecf651b8",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "bytes",
+                "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "bytes",
+                      "value": "546f6b656e"
+                    },
+                    {
+                      "type": "integer",
+                      "value": "100"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
         }
       },
-      "diagnosticNotation": "{h'AA...': {h'Token': 100}}",
-      "shouldSucceed": true,
-      "complexity": "complex",
-      "tags": [
-        "cardano",
-        "multi-asset",
-        "nested"
-      ],
-      "cardanoRelevance": "Multi-asset value encoding: policy -> asset -> amount"
+      "operation": "decode"
     },
     {
-      "id": "map-tx-body-minimal",
+      "schemaVersion": 3,
+      "id": "map-multi-asset/roundtrip",
+      "category": "maps",
+      "description": "Multi-asset structure (nested maps)",
+      "inputHex": "a1581caaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa145546f6b656e1864",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.maps"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-5.6.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "eea247b6374badeb47c402eca598218b94cb17ff5f4abd74d49db403ecf651b8",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "bytes",
+                "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "bytes",
+                      "value": "546f6b656e"
+                    },
+                    {
+                      "type": "integer",
+                      "value": "100"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "map-tx-body-minimal/decode",
       "category": "maps",
       "description": "Minimal transaction body: {0: inputs, 1: outputs, 2: fee}",
       "inputHex": "a300800180021a000f4240",
-      "expectedOutput": {
-        "0": [],
-        "1": [],
-        "2": 1000000
-      },
-      "diagnosticNotation": "{0: [], 1: [], 2: 1000000}",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "cardano",
-        "transaction",
-        "tx-body"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.maps"
       ],
-      "cardanoRelevance": "Transaction body structure with integer keys"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-5.6.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "b714c3e82f6d471728695f874b33ea69102bf5a9db442db06db7129731063333",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "1000000"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "map-canonical-sorted",
+      "schemaVersion": 3,
+      "id": "map-tx-body-minimal/roundtrip",
       "category": "maps",
-      "description": "Canonically sorted keys: {\"aa\": 1, \"b\": 2}",
-      "inputHex": "a2616201626161 01",
-      "expectedOutput": {
-        "b": 2,
-        "aa": 1
-      },
-      "diagnosticNotation": "{\"b\": 2, \"aa\": 1}",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "canonical",
-        "sorted"
+      "description": "Minimal transaction body: {0: inputs, 1: outputs, 2: fee}",
+      "inputHex": "a300800180021a000f4240",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.maps"
       ],
-      "notes": "Keys sorted by length first (1-byte \"b\" before 2-byte \"aa\"), then lexicographic"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-5.6.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "b714c3e82f6d471728695f874b33ea69102bf5a9db442db06db7129731063333",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "1000000"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
     },
     {
-      "id": "map-non-canonical-unsorted",
+      "schemaVersion": 3,
+      "id": "map-canonical-sorted/decode",
+      "category": "maps",
+      "description": "Canonically sorted keys: {\"b\": 1, \"aa\": 1}",
+      "inputHex": "a261620162616101",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.maps"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-5.6.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "517b5b2e8956aebf93ba3e339e26f3cbbd9ff546f6b1624faa22d961d75922d5",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "b"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "aa"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "map-canonical-sorted/roundtrip",
+      "category": "maps",
+      "description": "Canonically sorted keys: {\"b\": 1, \"aa\": 1}",
+      "inputHex": "a261620162616101",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.maps"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-5.6.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "517b5b2e8956aebf93ba3e339e26f3cbbd9ff546f6b1624faa22d961d75922d5",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "b"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "aa"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "map-non-canonical-unsorted/decode",
       "category": "maps",
       "description": "Non-canonical: Unsorted keys",
-      "inputHex": "a2626161016162 02",
-      "expectedOutput": {
-        "aa": 1,
-        "b": 2
-      },
-      "diagnosticNotation": "{\"aa\": 1, \"b\": 2}",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "non-canonical",
-        "unsorted",
-        "negative-test"
+      "inputHex": "a262616101616202",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.maps"
       ],
-      "errorType": "unsorted-keys",
-      "notes": "Valid CBOR but not canonical - keys should be sorted"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-5.6.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "ecf7184d13413ab71bbe3846ce232525b3507ab6638394fdd6074f5fa93570c6",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "aa"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "b"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "map-duplicate-keys",
+      "schemaVersion": 3,
+      "id": "map-non-canonical-unsorted/roundtrip",
+      "category": "maps",
+      "description": "Non-canonical: Unsorted keys",
+      "inputHex": "a262616101616202",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.maps"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-5.6.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "ecf7184d13413ab71bbe3846ce232525b3507ab6638394fdd6074f5fa93570c6",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "aa"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "b"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "map-duplicate-keys/decode",
       "category": "maps",
       "description": "Duplicate keys: {\"a\": 1, \"a\": 2}",
       "inputHex": "a2616101616102",
-      "expectedOutput": {
-        "a": 2
-      },
-      "diagnosticNotation": "{\"a\": 1, \"a\": 2}",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "duplicate-keys",
-        "negative-test"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.maps"
       ],
-      "errorType": "duplicate-keys",
-      "notes": "Last value wins, but not allowed in canonical encoding"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-5.6.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "a1ba48ece6f0b8d1f923c6877447b05e05b8fbba65be9f1ee2e9817af34a0526",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "a"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "a"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "map-indefinite",
+      "schemaVersion": 3,
+      "id": "map-duplicate-keys/roundtrip",
+      "category": "maps",
+      "description": "Duplicate keys: {\"a\": 1, \"a\": 2}",
+      "inputHex": "a2616101616102",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.maps"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-5.6.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "a1ba48ece6f0b8d1f923c6877447b05e05b8fbba65be9f1ee2e9817af34a0526",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "a"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "a"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "map-indefinite/decode",
       "category": "maps",
       "description": "Indefinite-length: {_ \"a\": 1, \"b\": 2}",
       "inputHex": "bf616101616202ff",
-      "expectedOutput": {
-        "a": 1,
-        "b": 2
-      },
-      "diagnosticNotation": "{_ \"a\": 1, \"b\": 2}",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "indefinite"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.maps"
       ],
-      "notes": "Not allowed in canonical encoding"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-5.6.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "660ba431f648e013477911f9d9b2c29583620e3d93782e670f69bbb38744ad55",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "a"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "b"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "map-truncated-odd-elements",
+      "schemaVersion": 3,
+      "id": "map-indefinite/roundtrip",
+      "category": "maps",
+      "description": "Indefinite-length: {_ \"a\": 1, \"b\": 2}",
+      "inputHex": "bf616101616202ff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.maps"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-5.6.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "660ba431f648e013477911f9d9b2c29583620e3d93782e670f69bbb38744ad55",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "a"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "b"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "map-truncated-odd-elements/decode",
       "category": "maps",
       "description": "Malformed: Odd number of elements (key without value)",
-      "inputHex": "a1616 1",
-      "expectedOutput": null,
-      "diagnosticNotation": "<malformed>",
-      "shouldSucceed": false,
-      "errorType": "odd-length-map",
-      "complexity": "simple",
-      "tags": [
-        "malformed",
-        "negative-test",
-        "truncated"
-      ]
+      "inputHex": "a16161",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.maps"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-5.6.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "dd6bc896e35467ea6ec29f79457edf1bab24d38055900b02c309c4c9b3cc7110",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operation": "decode"
     },
     {
-      "id": "map-100-entries",
+      "schemaVersion": 3,
+      "id": "map-100-entries/decode",
       "category": "maps",
       "description": "100 entries: {0: 0, 1: 1, ..., 99: 99}",
       "inputHex": "b86400000101020203030404050506060707080809090a0a0b0b0c0c0d0d0e0e0f0f101011111212131314141515161617171818181818191819181a181a181b181b181c181c181d181d181e181e181f181f18201820182118211822182218231823182418241825182518261826182718271828182818291829182a182a182b182b182c182c182d182d182e182e182f182f18301830183118311832183218331833183418341835183518361836183718371838183818391839183a183a183b183b183c183c183d183d183e183e183f183f18401840184118411842184218431843184418441845184518461846184718471848184818491849184a184a184b184b184c184c184d184d184e184e184f184f18501850185118511852185218531853185418541855185518561856185718571858185818591859185a185a185b185b185c185c185d185d185e185e185f185f18601860186118611862186218631863",
-      "expectedOutput": {
-        "0": 0,
-        "1": 1,
-        "2": 2,
-        "3": 3,
-        "4": 4,
-        "5": 5,
-        "6": 6,
-        "7": 7,
-        "8": 8,
-        "9": 9,
-        "10": 10,
-        "11": 11,
-        "12": 12,
-        "13": 13,
-        "14": 14,
-        "15": 15,
-        "16": 16,
-        "17": 17,
-        "18": 18,
-        "19": 19,
-        "20": 20,
-        "21": 21,
-        "22": 22,
-        "23": 23,
-        "24": 24,
-        "25": 25,
-        "26": 26,
-        "27": 27,
-        "28": 28,
-        "29": 29,
-        "30": 30,
-        "31": 31,
-        "32": 32,
-        "33": 33,
-        "34": 34,
-        "35": 35,
-        "36": 36,
-        "37": 37,
-        "38": 38,
-        "39": 39,
-        "40": 40,
-        "41": 41,
-        "42": 42,
-        "43": 43,
-        "44": 44,
-        "45": 45,
-        "46": 46,
-        "47": 47,
-        "48": 48,
-        "49": 49,
-        "50": 50,
-        "51": 51,
-        "52": 52,
-        "53": 53,
-        "54": 54,
-        "55": 55,
-        "56": 56,
-        "57": 57,
-        "58": 58,
-        "59": 59,
-        "60": 60,
-        "61": 61,
-        "62": 62,
-        "63": 63,
-        "64": 64,
-        "65": 65,
-        "66": 66,
-        "67": 67,
-        "68": 68,
-        "69": 69,
-        "70": 70,
-        "71": 71,
-        "72": 72,
-        "73": 73,
-        "74": 74,
-        "75": 75,
-        "76": 76,
-        "77": 77,
-        "78": 78,
-        "79": 79,
-        "80": 80,
-        "81": 81,
-        "82": 82,
-        "83": 83,
-        "84": 84,
-        "85": 85,
-        "86": 86,
-        "87": 87,
-        "88": 88,
-        "89": 89,
-        "90": 90,
-        "91": 91,
-        "92": 92,
-        "93": 93,
-        "94": 94,
-        "95": 95,
-        "96": 96,
-        "97": 97,
-        "98": 98,
-        "99": 99
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.maps"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-5.6.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "f99ea2d3ccf3a77b1b324a7fbd4ae2dfc14cadb418118946d08f738e6e41eca3",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
       },
-      "diagnosticNotation": "{0: 0, 1: 1, ..., 99: 99}",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "large",
-        "performance"
-      ]
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "3"
+              },
+              {
+                "type": "integer",
+                "value": "3"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "4"
+              },
+              {
+                "type": "integer",
+                "value": "4"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "5"
+              },
+              {
+                "type": "integer",
+                "value": "5"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "6"
+              },
+              {
+                "type": "integer",
+                "value": "6"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "7"
+              },
+              {
+                "type": "integer",
+                "value": "7"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "8"
+              },
+              {
+                "type": "integer",
+                "value": "8"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "9"
+              },
+              {
+                "type": "integer",
+                "value": "9"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "10"
+              },
+              {
+                "type": "integer",
+                "value": "10"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "11"
+              },
+              {
+                "type": "integer",
+                "value": "11"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "12"
+              },
+              {
+                "type": "integer",
+                "value": "12"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "13"
+              },
+              {
+                "type": "integer",
+                "value": "13"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "14"
+              },
+              {
+                "type": "integer",
+                "value": "14"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "15"
+              },
+              {
+                "type": "integer",
+                "value": "15"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "16"
+              },
+              {
+                "type": "integer",
+                "value": "16"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "17"
+              },
+              {
+                "type": "integer",
+                "value": "17"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "18"
+              },
+              {
+                "type": "integer",
+                "value": "18"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "19"
+              },
+              {
+                "type": "integer",
+                "value": "19"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "20"
+              },
+              {
+                "type": "integer",
+                "value": "20"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "21"
+              },
+              {
+                "type": "integer",
+                "value": "21"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "22"
+              },
+              {
+                "type": "integer",
+                "value": "22"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "23"
+              },
+              {
+                "type": "integer",
+                "value": "23"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "24"
+              },
+              {
+                "type": "integer",
+                "value": "24"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "25"
+              },
+              {
+                "type": "integer",
+                "value": "25"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "26"
+              },
+              {
+                "type": "integer",
+                "value": "26"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "27"
+              },
+              {
+                "type": "integer",
+                "value": "27"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "28"
+              },
+              {
+                "type": "integer",
+                "value": "28"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "29"
+              },
+              {
+                "type": "integer",
+                "value": "29"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "30"
+              },
+              {
+                "type": "integer",
+                "value": "30"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "31"
+              },
+              {
+                "type": "integer",
+                "value": "31"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "32"
+              },
+              {
+                "type": "integer",
+                "value": "32"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "33"
+              },
+              {
+                "type": "integer",
+                "value": "33"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "34"
+              },
+              {
+                "type": "integer",
+                "value": "34"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "35"
+              },
+              {
+                "type": "integer",
+                "value": "35"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "36"
+              },
+              {
+                "type": "integer",
+                "value": "36"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "37"
+              },
+              {
+                "type": "integer",
+                "value": "37"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "38"
+              },
+              {
+                "type": "integer",
+                "value": "38"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "39"
+              },
+              {
+                "type": "integer",
+                "value": "39"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "40"
+              },
+              {
+                "type": "integer",
+                "value": "40"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "41"
+              },
+              {
+                "type": "integer",
+                "value": "41"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "42"
+              },
+              {
+                "type": "integer",
+                "value": "42"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "43"
+              },
+              {
+                "type": "integer",
+                "value": "43"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "44"
+              },
+              {
+                "type": "integer",
+                "value": "44"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "45"
+              },
+              {
+                "type": "integer",
+                "value": "45"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "46"
+              },
+              {
+                "type": "integer",
+                "value": "46"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "47"
+              },
+              {
+                "type": "integer",
+                "value": "47"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "48"
+              },
+              {
+                "type": "integer",
+                "value": "48"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "49"
+              },
+              {
+                "type": "integer",
+                "value": "49"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "50"
+              },
+              {
+                "type": "integer",
+                "value": "50"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "51"
+              },
+              {
+                "type": "integer",
+                "value": "51"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "52"
+              },
+              {
+                "type": "integer",
+                "value": "52"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "53"
+              },
+              {
+                "type": "integer",
+                "value": "53"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "54"
+              },
+              {
+                "type": "integer",
+                "value": "54"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "55"
+              },
+              {
+                "type": "integer",
+                "value": "55"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "56"
+              },
+              {
+                "type": "integer",
+                "value": "56"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "57"
+              },
+              {
+                "type": "integer",
+                "value": "57"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "58"
+              },
+              {
+                "type": "integer",
+                "value": "58"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "59"
+              },
+              {
+                "type": "integer",
+                "value": "59"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "60"
+              },
+              {
+                "type": "integer",
+                "value": "60"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "61"
+              },
+              {
+                "type": "integer",
+                "value": "61"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "62"
+              },
+              {
+                "type": "integer",
+                "value": "62"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "63"
+              },
+              {
+                "type": "integer",
+                "value": "63"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "64"
+              },
+              {
+                "type": "integer",
+                "value": "64"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "65"
+              },
+              {
+                "type": "integer",
+                "value": "65"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "66"
+              },
+              {
+                "type": "integer",
+                "value": "66"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "67"
+              },
+              {
+                "type": "integer",
+                "value": "67"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "68"
+              },
+              {
+                "type": "integer",
+                "value": "68"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "69"
+              },
+              {
+                "type": "integer",
+                "value": "69"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "70"
+              },
+              {
+                "type": "integer",
+                "value": "70"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "71"
+              },
+              {
+                "type": "integer",
+                "value": "71"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "72"
+              },
+              {
+                "type": "integer",
+                "value": "72"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "73"
+              },
+              {
+                "type": "integer",
+                "value": "73"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "74"
+              },
+              {
+                "type": "integer",
+                "value": "74"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "75"
+              },
+              {
+                "type": "integer",
+                "value": "75"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "76"
+              },
+              {
+                "type": "integer",
+                "value": "76"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "77"
+              },
+              {
+                "type": "integer",
+                "value": "77"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "78"
+              },
+              {
+                "type": "integer",
+                "value": "78"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "79"
+              },
+              {
+                "type": "integer",
+                "value": "79"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "80"
+              },
+              {
+                "type": "integer",
+                "value": "80"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "81"
+              },
+              {
+                "type": "integer",
+                "value": "81"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "82"
+              },
+              {
+                "type": "integer",
+                "value": "82"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "83"
+              },
+              {
+                "type": "integer",
+                "value": "83"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "84"
+              },
+              {
+                "type": "integer",
+                "value": "84"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "85"
+              },
+              {
+                "type": "integer",
+                "value": "85"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "86"
+              },
+              {
+                "type": "integer",
+                "value": "86"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "87"
+              },
+              {
+                "type": "integer",
+                "value": "87"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "88"
+              },
+              {
+                "type": "integer",
+                "value": "88"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "89"
+              },
+              {
+                "type": "integer",
+                "value": "89"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "90"
+              },
+              {
+                "type": "integer",
+                "value": "90"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "91"
+              },
+              {
+                "type": "integer",
+                "value": "91"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "92"
+              },
+              {
+                "type": "integer",
+                "value": "92"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "93"
+              },
+              {
+                "type": "integer",
+                "value": "93"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "94"
+              },
+              {
+                "type": "integer",
+                "value": "94"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "95"
+              },
+              {
+                "type": "integer",
+                "value": "95"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "96"
+              },
+              {
+                "type": "integer",
+                "value": "96"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "97"
+              },
+              {
+                "type": "integer",
+                "value": "97"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "98"
+              },
+              {
+                "type": "integer",
+                "value": "98"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "99"
+              },
+              {
+                "type": "integer",
+                "value": "99"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "map-100-entries/roundtrip",
+      "category": "maps",
+      "description": "100 entries: {0: 0, 1: 1, ..., 99: 99}",
+      "inputHex": "b86400000101020203030404050506060707080809090a0a0b0b0c0c0d0d0e0e0f0f101011111212131314141515161617171818181818191819181a181a181b181b181c181c181d181d181e181e181f181f18201820182118211822182218231823182418241825182518261826182718271828182818291829182a182a182b182b182c182c182d182d182e182e182f182f18301830183118311832183218331833183418341835183518361836183718371838183818391839183a183a183b183b183c183c183d183d183e183e183f183f18401840184118411842184218431843184418441845184518461846184718471848184818491849184a184a184b184b184c184c184d184d184e184e184f184f18501850185118511852185218531853185418541855185518561856185718571858185818591859185a185a185b185b185c185c185d185d185e185e185f185f18601860186118611862186218631863",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.maps"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-5.6.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "f99ea2d3ccf3a77b1b324a7fbd4ae2dfc14cadb418118946d08f738e6e41eca3",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "3"
+              },
+              {
+                "type": "integer",
+                "value": "3"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "4"
+              },
+              {
+                "type": "integer",
+                "value": "4"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "5"
+              },
+              {
+                "type": "integer",
+                "value": "5"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "6"
+              },
+              {
+                "type": "integer",
+                "value": "6"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "7"
+              },
+              {
+                "type": "integer",
+                "value": "7"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "8"
+              },
+              {
+                "type": "integer",
+                "value": "8"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "9"
+              },
+              {
+                "type": "integer",
+                "value": "9"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "10"
+              },
+              {
+                "type": "integer",
+                "value": "10"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "11"
+              },
+              {
+                "type": "integer",
+                "value": "11"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "12"
+              },
+              {
+                "type": "integer",
+                "value": "12"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "13"
+              },
+              {
+                "type": "integer",
+                "value": "13"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "14"
+              },
+              {
+                "type": "integer",
+                "value": "14"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "15"
+              },
+              {
+                "type": "integer",
+                "value": "15"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "16"
+              },
+              {
+                "type": "integer",
+                "value": "16"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "17"
+              },
+              {
+                "type": "integer",
+                "value": "17"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "18"
+              },
+              {
+                "type": "integer",
+                "value": "18"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "19"
+              },
+              {
+                "type": "integer",
+                "value": "19"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "20"
+              },
+              {
+                "type": "integer",
+                "value": "20"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "21"
+              },
+              {
+                "type": "integer",
+                "value": "21"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "22"
+              },
+              {
+                "type": "integer",
+                "value": "22"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "23"
+              },
+              {
+                "type": "integer",
+                "value": "23"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "24"
+              },
+              {
+                "type": "integer",
+                "value": "24"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "25"
+              },
+              {
+                "type": "integer",
+                "value": "25"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "26"
+              },
+              {
+                "type": "integer",
+                "value": "26"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "27"
+              },
+              {
+                "type": "integer",
+                "value": "27"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "28"
+              },
+              {
+                "type": "integer",
+                "value": "28"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "29"
+              },
+              {
+                "type": "integer",
+                "value": "29"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "30"
+              },
+              {
+                "type": "integer",
+                "value": "30"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "31"
+              },
+              {
+                "type": "integer",
+                "value": "31"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "32"
+              },
+              {
+                "type": "integer",
+                "value": "32"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "33"
+              },
+              {
+                "type": "integer",
+                "value": "33"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "34"
+              },
+              {
+                "type": "integer",
+                "value": "34"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "35"
+              },
+              {
+                "type": "integer",
+                "value": "35"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "36"
+              },
+              {
+                "type": "integer",
+                "value": "36"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "37"
+              },
+              {
+                "type": "integer",
+                "value": "37"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "38"
+              },
+              {
+                "type": "integer",
+                "value": "38"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "39"
+              },
+              {
+                "type": "integer",
+                "value": "39"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "40"
+              },
+              {
+                "type": "integer",
+                "value": "40"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "41"
+              },
+              {
+                "type": "integer",
+                "value": "41"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "42"
+              },
+              {
+                "type": "integer",
+                "value": "42"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "43"
+              },
+              {
+                "type": "integer",
+                "value": "43"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "44"
+              },
+              {
+                "type": "integer",
+                "value": "44"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "45"
+              },
+              {
+                "type": "integer",
+                "value": "45"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "46"
+              },
+              {
+                "type": "integer",
+                "value": "46"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "47"
+              },
+              {
+                "type": "integer",
+                "value": "47"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "48"
+              },
+              {
+                "type": "integer",
+                "value": "48"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "49"
+              },
+              {
+                "type": "integer",
+                "value": "49"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "50"
+              },
+              {
+                "type": "integer",
+                "value": "50"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "51"
+              },
+              {
+                "type": "integer",
+                "value": "51"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "52"
+              },
+              {
+                "type": "integer",
+                "value": "52"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "53"
+              },
+              {
+                "type": "integer",
+                "value": "53"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "54"
+              },
+              {
+                "type": "integer",
+                "value": "54"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "55"
+              },
+              {
+                "type": "integer",
+                "value": "55"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "56"
+              },
+              {
+                "type": "integer",
+                "value": "56"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "57"
+              },
+              {
+                "type": "integer",
+                "value": "57"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "58"
+              },
+              {
+                "type": "integer",
+                "value": "58"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "59"
+              },
+              {
+                "type": "integer",
+                "value": "59"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "60"
+              },
+              {
+                "type": "integer",
+                "value": "60"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "61"
+              },
+              {
+                "type": "integer",
+                "value": "61"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "62"
+              },
+              {
+                "type": "integer",
+                "value": "62"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "63"
+              },
+              {
+                "type": "integer",
+                "value": "63"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "64"
+              },
+              {
+                "type": "integer",
+                "value": "64"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "65"
+              },
+              {
+                "type": "integer",
+                "value": "65"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "66"
+              },
+              {
+                "type": "integer",
+                "value": "66"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "67"
+              },
+              {
+                "type": "integer",
+                "value": "67"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "68"
+              },
+              {
+                "type": "integer",
+                "value": "68"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "69"
+              },
+              {
+                "type": "integer",
+                "value": "69"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "70"
+              },
+              {
+                "type": "integer",
+                "value": "70"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "71"
+              },
+              {
+                "type": "integer",
+                "value": "71"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "72"
+              },
+              {
+                "type": "integer",
+                "value": "72"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "73"
+              },
+              {
+                "type": "integer",
+                "value": "73"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "74"
+              },
+              {
+                "type": "integer",
+                "value": "74"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "75"
+              },
+              {
+                "type": "integer",
+                "value": "75"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "76"
+              },
+              {
+                "type": "integer",
+                "value": "76"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "77"
+              },
+              {
+                "type": "integer",
+                "value": "77"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "78"
+              },
+              {
+                "type": "integer",
+                "value": "78"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "79"
+              },
+              {
+                "type": "integer",
+                "value": "79"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "80"
+              },
+              {
+                "type": "integer",
+                "value": "80"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "81"
+              },
+              {
+                "type": "integer",
+                "value": "81"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "82"
+              },
+              {
+                "type": "integer",
+                "value": "82"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "83"
+              },
+              {
+                "type": "integer",
+                "value": "83"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "84"
+              },
+              {
+                "type": "integer",
+                "value": "84"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "85"
+              },
+              {
+                "type": "integer",
+                "value": "85"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "86"
+              },
+              {
+                "type": "integer",
+                "value": "86"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "87"
+              },
+              {
+                "type": "integer",
+                "value": "87"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "88"
+              },
+              {
+                "type": "integer",
+                "value": "88"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "89"
+              },
+              {
+                "type": "integer",
+                "value": "89"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "90"
+              },
+              {
+                "type": "integer",
+                "value": "90"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "91"
+              },
+              {
+                "type": "integer",
+                "value": "91"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "92"
+              },
+              {
+                "type": "integer",
+                "value": "92"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "93"
+              },
+              {
+                "type": "integer",
+                "value": "93"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "94"
+              },
+              {
+                "type": "integer",
+                "value": "94"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "95"
+              },
+              {
+                "type": "integer",
+                "value": "95"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "96"
+              },
+              {
+                "type": "integer",
+                "value": "96"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "97"
+              },
+              {
+                "type": "integer",
+                "value": "97"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "98"
+              },
+              {
+                "type": "integer",
+                "value": "98"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "99"
+              },
+              {
+                "type": "integer",
+                "value": "99"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
     }
   ]
 }

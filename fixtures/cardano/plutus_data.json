@@ -1,0 +1,1201 @@
+{
+  "schemaVersion": 3,
+  "testCases": [
+    {
+      "schemaVersion": 3,
+      "id": "plutus-constructor-0-empty",
+      "category": "plutus-data",
+      "description": "Constructor 0 with no fields",
+      "inputHex": "d87980",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.plutus-data"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "2cdb268baecefad822e5712f9e690e1787f186f5c84c343ffdc060b21f0241e0",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "121",
+          "value": {
+            "type": "array",
+            "value": []
+          }
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "plutus-constructor-0-single-field",
+      "category": "plutus-data",
+      "description": "Constructor 0 with single integer field",
+      "inputHex": "d87981182a",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.plutus-data"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "9d6fc66c80e640e591d87c16f447ef2684f8b10f3aaf5236b55206bb870a37a5",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "121",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "integer",
+                "value": "42"
+              }
+            ]
+          }
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "plutus-constructor-0-multiple-fields",
+      "category": "plutus-data",
+      "description": "Constructor 0 with multiple fields: [1, 2, 3]",
+      "inputHex": "d87983010203",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.plutus-data"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "641d8ae51a48f61d14d050d08ebd3d2f851c69e0e1fd8bb4dfb35d1c00957da4",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "121",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "3"
+              }
+            ]
+          }
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "plutus-constructor-1",
+      "category": "plutus-data",
+      "description": "Constructor 1 with fields",
+      "inputHex": "d87a810a",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.plutus-data"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "b273a7fe6f0f559b4d3ab4a3c0f25a00dc262e88eb09003a1f256529ed40b490",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "122",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "integer",
+                "value": "10"
+              }
+            ]
+          }
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "plutus-constructor-2",
+      "category": "plutus-data",
+      "description": "Constructor 2 with fields",
+      "inputHex": "d87b8114",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.plutus-data"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "47584558a17bf252e8872981a28807e32fa471dab37acba63654abc965c372f3",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "123",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "integer",
+                "value": "20"
+              }
+            ]
+          }
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "plutus-constructor-3",
+      "category": "plutus-data",
+      "description": "Constructor 3 with fields",
+      "inputHex": "d87c81181e",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.plutus-data"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "64f1bca079f70c4e23f57eb8cc8d03b56dd0c76576857bad8e4f7872d0f39e7a",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "124",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "integer",
+                "value": "30"
+              }
+            ]
+          }
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "plutus-constructor-4",
+      "category": "plutus-data",
+      "description": "Constructor 4 with fields",
+      "inputHex": "d87d811828",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.plutus-data"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "e2636ab12961e718cdeacd8925d89fa437e016ba477b0c6aa99c3a48d86a9346",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "125",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "integer",
+                "value": "40"
+              }
+            ]
+          }
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "plutus-constructor-5",
+      "category": "plutus-data",
+      "description": "Constructor 5 with fields",
+      "inputHex": "d87e811832",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.plutus-data"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "cd0a5788376ec4998d9b66ae1ce808e668518e4684bc578a96b94925cadb337d",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "126",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "integer",
+                "value": "50"
+              }
+            ]
+          }
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "plutus-constructor-6",
+      "category": "plutus-data",
+      "description": "Constructor 6 with fields",
+      "inputHex": "d87f81183c",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.plutus-data"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "50f7108d955ec9c290b4bd4aa770070ed5f3bc71a3a2932151966e2338257515",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "127",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "integer",
+                "value": "60"
+              }
+            ]
+          }
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "plutus-constructor-7-general",
+      "category": "plutus-data",
+      "description": "Constructor 7 using general form (tag 102)",
+      "inputHex": "d8668207811864",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.plutus-data"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "3733bbc0e9944944af106d86b83b4b51b012c4250cec5d62e9413f5270dbdd94",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "102",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "integer",
+                "value": "7"
+              },
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "integer",
+                    "value": "100"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "plutus-constructor-100-general",
+      "category": "plutus-data",
+      "description": "Constructor 100 using general form",
+      "inputHex": "d866821864820102",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.plutus-data"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "ef788be3216bdb3a495b8bd835c9952ba2877f6532e080190c7ac2b44f725638",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "102",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "integer",
+                "value": "100"
+              },
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "integer",
+                    "value": "1"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "2"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "plutus-list-empty",
+      "category": "plutus-data",
+      "description": "Plutus Data list: []",
+      "inputHex": "80",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.plutus-data"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "76be8b528d0075f7aae98d6fa57a6d3c83ae480a8469e668d7b0af968995ac71",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": []
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "plutus-list-integers",
+      "category": "plutus-data",
+      "description": "Plutus Data list of integers: [1, 2, 3, 4, 5]",
+      "inputHex": "850102030405",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.plutus-data"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "88f1a02e4d223d697a2309aca4e2a323ad33a602e966d2e764e0a88136b7f96f",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "1"
+            },
+            {
+              "type": "integer",
+              "value": "2"
+            },
+            {
+              "type": "integer",
+              "value": "3"
+            },
+            {
+              "type": "integer",
+              "value": "4"
+            },
+            {
+              "type": "integer",
+              "value": "5"
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "plutus-list-nested",
+      "category": "plutus-data",
+      "description": "Plutus Data nested list: [[1, 2], [3, 4]]",
+      "inputHex": "82820102820304",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.plutus-data"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "f2599aa0036d984c704bd608afa2b08964c6417900bddbfecd783b3a9c779144",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "1"
+                },
+                {
+                  "type": "integer",
+                  "value": "2"
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "3"
+                },
+                {
+                  "type": "integer",
+                  "value": "4"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "plutus-map-empty",
+      "category": "plutus-data",
+      "description": "Plutus Data map: {}",
+      "inputHex": "a0",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.plutus-data"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "c19a797fa1fd590cd2e5b42d1cf5f246e29b91684e2f87404b81dc345c7a56a0",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": []
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "plutus-map-int-keys",
+      "category": "plutus-data",
+      "description": "Plutus Data map with integer keys: {0: 1, 1: 2}",
+      "inputHex": "a200010102",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.plutus-data"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "927bd42389a5da92a0e996dd2ebdf4c0ecee05b97b70d4d48c76460a9c33e4e6",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ]
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "plutus-map-bytes-keys",
+      "category": "plutus-data",
+      "description": "Plutus Data map with byte string keys",
+      "inputHex": "a2420001186441ff18c8",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.plutus-data"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "be7466dac96acb4bd516953789b51d60b76bfea8d468093035df9be03ce0f6c1",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "bytes",
+                "value": "0001"
+              },
+              {
+                "type": "integer",
+                "value": "100"
+              }
+            ],
+            [
+              {
+                "type": "bytes",
+                "value": "ff"
+              },
+              {
+                "type": "integer",
+                "value": "200"
+              }
+            ]
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "plutus-integer-small",
+      "category": "plutus-data",
+      "description": "Plutus Data integer: 42",
+      "inputHex": "182a",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.plutus-data"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "7f83f7bda2d63959d34767689f06d47576683d378d9eb8d09386c9a020395c53",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "42"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "plutus-integer-bignum-positive",
+      "category": "plutus-data",
+      "description": "Plutus Data positive bignum: 2^64",
+      "inputHex": "c249010000000000000000",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.plutus-data"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "140308c2b6fefc2dab159b96a16190a016ac4a30f6130591e33a01b741a6538a",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "2",
+          "value": {
+            "type": "bytes",
+            "value": "010000000000000000"
+          }
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "plutus-integer-bignum-negative",
+      "category": "plutus-data",
+      "description": "Plutus Data negative bignum: -2^64 - 1",
+      "inputHex": "c349010000000000000000",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.plutus-data"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "ea7a19842e8e0bb0bb6f8b6c4d9e9a762e99d2bd9c961aa294da66913fc99615",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "3",
+          "value": {
+            "type": "bytes",
+            "value": "010000000000000000"
+          }
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "plutus-bytes-empty",
+      "category": "plutus-data",
+      "description": "Plutus Data bounded bytes: empty",
+      "inputHex": "40",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.plutus-data"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "c3641f8544d7c02f3580b07c0f9887f0c6a27ff5ab1d4a3e29caf197cfc299ae",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": ""
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "plutus-bytes-32",
+      "category": "plutus-data",
+      "description": "Plutus Data bounded bytes: 32 bytes (hash)",
+      "inputHex": "5820abababababababababababababababababababababababababababababababab",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.plutus-data"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "a5e21319ad00c01d4fe00e5889b531b0316e622351d3036a017f1939b758457c",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "abababababababababababababababababababababababababababababababab"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "plutus-bytes-64-max",
+      "category": "plutus-data",
+      "description": "Plutus Data bounded bytes: 64 bytes (maximum)",
+      "inputHex": "5840ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.plutus-data"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "7af0d77e09d6c0d51d5d08f772b7afcfea68e6eadaaaf9ca491b610732483555",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "plutus-bytes-over-64-invalid",
+      "category": "plutus-data",
+      "description": "Plutus Data layer: bytes exceeding 64 bytes (valid generic CBOR)",
+      "inputHex": "58410000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.plutus-data"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "afe244e193ad01a577c2ec6e1fcc822c6ad0d1669ba1ecd38f8ad57ea70fd22f",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "anyOf": [
+        {
+          "success": true,
+          "value": {
+            "type": "bytes",
+            "value": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          }
+        },
+        {
+          "success": false,
+          "errorCodes": [
+            "malformed",
+            "invalid",
+            "rejected"
+          ]
+        }
+      ],
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "plutus-nested-constructor-in-list",
+      "category": "plutus-data",
+      "description": "Nested: List containing constructors",
+      "inputHex": "83d8798101d87a8102d87b8103",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.plutus-data"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "915ad5a467cc5860fb8ebff4597dce21e8ca91743f1ca04b6c5f4d5ac7ba2ed1",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "tag",
+              "tag": "121",
+              "value": {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "integer",
+                    "value": "1"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "tag",
+              "tag": "122",
+              "value": {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "integer",
+                    "value": "2"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "tag",
+              "tag": "123",
+              "value": {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "integer",
+                    "value": "3"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "plutus-nested-constructor-fields",
+      "category": "plutus-data",
+      "description": "Constructor with nested constructor fields",
+      "inputHex": "d87982d87a81182a1864",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.plutus-data"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "24907e7c854c4347f3e33c2e8eac15ef4510b1f237c9cd51f53286d43e24aff3",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "121",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "tag",
+                "tag": "122",
+                "value": {
+                  "type": "array",
+                  "value": [
+                    {
+                      "type": "integer",
+                      "value": "42"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "integer",
+                "value": "100"
+              }
+            ]
+          }
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "plutus-datum-vesting",
+      "category": "plutus-data",
+      "description": "Vesting contract datum: beneficiary + deadline",
+      "inputHex": "d87982581caaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1a653afd80",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.plutus-data"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "eb1845da9af42ae9c80011982bf895bfe896d29017860c5463982dbedbf38ec2",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "121",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "bytes",
+                "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              {
+                "type": "integer",
+                "value": "1698364800"
+              }
+            ]
+          }
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "plutus-redeemer-spend",
+      "category": "plutus-data",
+      "description": "Spend redeemer: signature provided",
+      "inputHex": "d879815840bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.plutus-data"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "7e5119ac51e74594715c3052ee9719ef9e6b7bef12480aa026713ce84ac6420e",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "121",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "bytes",
+                "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              }
+            ]
+          }
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "plutus-cbor-in-cbor",
+      "category": "plutus-data",
+      "description": "Tag 24: Embedded Plutus Data",
+      "inputHex": "d81845d879820102",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.plutus-data"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "7cb532642fce8eaf1125c5ff8b3752c7b394f666ee849b830ea164c7c8b9f798",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "24",
+          "value": {
+            "type": "bytes",
+            "value": "d879820102"
+          }
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    }
+  ]
+}

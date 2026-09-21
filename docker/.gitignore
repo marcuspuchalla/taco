@@ -1,5 +1,5 @@
 # Reports directory (generated, except key files)
-reports/*.json
+reports/**
 
 # Keep these report files in git
 !reports/TEST_RESULTS.md

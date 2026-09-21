@@ -1,0 +1,1238 @@
+{
+  "schemaVersion": 3,
+  "testCases": [
+    {
+      "schemaVersion": 3,
+      "id": "cert-stake-registration-keyhash",
+      "category": "certificates",
+      "description": "Stake registration certificate with key hash",
+      "inputHex": "82008200581c11111111111111111111111111111111111111111111111111111111",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.certificates"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "28f102dedf448a4e37541d3b601e712d2ff7b7a2eb2c0cf37250e2d04b15787b",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "0"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "0"
+                },
+                {
+                  "type": "bytes",
+                  "value": "11111111111111111111111111111111111111111111111111111111"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cert-stake-registration-scripthash",
+      "category": "certificates",
+      "description": "Stake registration certificate with script hash",
+      "inputHex": "82008201581c22222222222222222222222222222222222222222222222222222222",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.certificates"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "cb62cfec1d88da87f263bb30bc2031238310a41b0876bf1f7906bb274818c021",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "0"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "1"
+                },
+                {
+                  "type": "bytes",
+                  "value": "22222222222222222222222222222222222222222222222222222222"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cert-stake-deregistration-keyhash",
+      "category": "certificates",
+      "description": "Stake deregistration certificate with key hash",
+      "inputHex": "82018200581c33333333333333333333333333333333333333333333333333333333",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.certificates"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "f00fe0e9b18539ac2ae43ac0127482c2d0d24c2224c0f9fb8567a1af758b5079",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "1"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "0"
+                },
+                {
+                  "type": "bytes",
+                  "value": "33333333333333333333333333333333333333333333333333333333"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cert-stake-delegation",
+      "category": "certificates",
+      "description": "Stake delegation certificate",
+      "inputHex": "83028200581c44444444444444444444444444444444444444444444444444444444581caaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.certificates"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "83dfa5ad67eb7492c76a288b58552fccbf8510f7a084e50c46887697f50f3a7a",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "2"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "0"
+                },
+                {
+                  "type": "bytes",
+                  "value": "44444444444444444444444444444444444444444444444444444444"
+                }
+              ]
+            },
+            {
+              "type": "bytes",
+              "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cert-pool-registration-simple",
+      "category": "certificates",
+      "description": "Pool registration certificate (simplified)",
+      "inputHex": "8a03581caaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa5820bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1a3b9aca001a1443fd0082011864581ee1cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc81581cdddddddddddddddddddddddddddddddddddddddddddddddddddddddd80f6",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.certificates"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "ed7aa9dbdcfc0d6847eb3d47d979c980801b07e963a464aaf1256f009e35c2ee",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "3"
+            },
+            {
+              "type": "bytes",
+              "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "type": "bytes",
+              "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            {
+              "type": "integer",
+              "value": "1000000000"
+            },
+            {
+              "type": "integer",
+              "value": "340000000"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "1"
+                },
+                {
+                  "type": "integer",
+                  "value": "100"
+                }
+              ]
+            },
+            {
+              "type": "bytes",
+              "value": "e1cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "bytes",
+                  "value": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "value": []
+            },
+            {
+              "type": "simple",
+              "value": 22
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cert-pool-retirement",
+      "category": "certificates",
+      "description": "Pool retirement certificate",
+      "inputHex": "8304581caaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1901f4",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.certificates"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "92ae3c2b5adc07272a27a5d85dcf64860a4d5091e8d57689551bfffa9da52ed6",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "4"
+            },
+            {
+              "type": "bytes",
+              "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "type": "integer",
+              "value": "500"
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cert-genesis-key-delegation",
+      "category": "certificates",
+      "description": "Genesis key delegation certificate",
+      "inputHex": "8405581c11111111111111111111111111111111111111111111111111111111581c2222222222222222222222222222222222222222222222222222222258203333333333333333333333333333333333333333333333333333333333333333",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.certificates"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "e0f5a0ec4399419e26c5d4d4c8f65559998f23cb0d051a428b128f9823ab0faf",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "5"
+            },
+            {
+              "type": "bytes",
+              "value": "11111111111111111111111111111111111111111111111111111111"
+            },
+            {
+              "type": "bytes",
+              "value": "22222222222222222222222222222222222222222222222222222222"
+            },
+            {
+              "type": "bytes",
+              "value": "3333333333333333333333333333333333333333333333333333333333333333"
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cert-mir-to-stake-creds",
+      "category": "certificates",
+      "description": "MIR certificate to stake credentials",
+      "inputHex": "830600a1581de1111111111111111111111111111111111111111111111111111111111a000f4240",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.certificates"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "85939bb8666fcb692ee28e261b207a9c90e6c59251f42616778c04297114fed8",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "6"
+            },
+            {
+              "type": "integer",
+              "value": "0"
+            },
+            {
+              "type": "map",
+              "value": [
+                [
+                  {
+                    "type": "bytes",
+                    "value": "e111111111111111111111111111111111111111111111111111111111"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "1000000"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cert-stake-reg-deposit-conway",
+      "category": "certificates",
+      "description": "Stake registration with deposit (Conway)",
+      "inputHex": "83078200581c555555555555555555555555555555555555555555555555555555551a001e8480",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.certificates"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "5bd8ce901880772372adff2151fc6d943b0e3c1e9b82781267815252f869eef4",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "7"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "0"
+                },
+                {
+                  "type": "bytes",
+                  "value": "55555555555555555555555555555555555555555555555555555555"
+                }
+              ]
+            },
+            {
+              "type": "integer",
+              "value": "2000000"
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cert-stake-dereg-deposit-conway",
+      "category": "certificates",
+      "description": "Stake deregistration with deposit refund (Conway)",
+      "inputHex": "83088200581c666666666666666666666666666666666666666666666666666666661a001e8480",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.certificates"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "d9a5a381c17bb56f39348225710568a31a269a23a6b4961330e18a086de6e9dc",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "8"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "0"
+                },
+                {
+                  "type": "bytes",
+                  "value": "66666666666666666666666666666666666666666666666666666666"
+                }
+              ]
+            },
+            {
+              "type": "integer",
+              "value": "2000000"
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cert-vote-delegation",
+      "category": "certificates",
+      "description": "Vote delegation certificate (Conway)",
+      "inputHex": "83098200581c777777777777777777777777777777777777777777777777777777778200581c88888888888888888888888888888888888888888888888888888888",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.certificates"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "6e2524957af108534a9f99c2c3d4350f93699d28976cd27714ed010045491f80",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "9"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "0"
+                },
+                {
+                  "type": "bytes",
+                  "value": "77777777777777777777777777777777777777777777777777777777"
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "0"
+                },
+                {
+                  "type": "bytes",
+                  "value": "88888888888888888888888888888888888888888888888888888888"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cert-stake-vote-delegation",
+      "category": "certificates",
+      "description": "Combined stake and vote delegation (Conway)",
+      "inputHex": "840a8200581c99999999999999999999999999999999999999999999999999999999581caaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa8200581cbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.certificates"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "b80caec05053e3085603fbcb3c91dfdae079c629e30fc2ca323256a3eb358c52",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "10"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "0"
+                },
+                {
+                  "type": "bytes",
+                  "value": "99999999999999999999999999999999999999999999999999999999"
+                }
+              ]
+            },
+            {
+              "type": "bytes",
+              "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "0"
+                },
+                {
+                  "type": "bytes",
+                  "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cert-drep-registration",
+      "category": "certificates",
+      "description": "DRep registration certificate (Conway)",
+      "inputHex": "840b8200581ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc1a1dcd6500f6",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.certificates"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "10fe98c77b2d4d8b27ebc9556a36f4ffdbed98edde69be04a21ba9ee8b6066f8",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "11"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "0"
+                },
+                {
+                  "type": "bytes",
+                  "value": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+                }
+              ]
+            },
+            {
+              "type": "integer",
+              "value": "500000000"
+            },
+            {
+              "type": "simple",
+              "value": 22
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cert-drep-deregistration",
+      "category": "certificates",
+      "description": "DRep deregistration certificate (Conway)",
+      "inputHex": "830c8200581cdddddddddddddddddddddddddddddddddddddddddddddddddddddddd1a1dcd6500",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.certificates"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "9d4014a64e2c5f4f384c54a934f1c2c939686e4f5b17086434441e80ce4fc428",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "12"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "0"
+                },
+                {
+                  "type": "bytes",
+                  "value": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+                }
+              ]
+            },
+            {
+              "type": "integer",
+              "value": "500000000"
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cert-drep-update",
+      "category": "certificates",
+      "description": "DRep update certificate (Conway)",
+      "inputHex": "830d8200581cffffffffffffffffffffffffffffffffffffffffffffffffffffffff82782668747470733a2f2f647265702e6578616d706c652e636f6d2f6d657461646174612e6a736f6e5820eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.certificates"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "f923bc70200f1b5a71d8db8e781d58c8e9ba52377095736b90ae6231b23b628b",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "13"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "0"
+                },
+                {
+                  "type": "bytes",
+                  "value": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "text",
+                  "value": "https://drep.example.com/metadata.json"
+                },
+                {
+                  "type": "bytes",
+                  "value": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cert-committee-hot-auth",
+      "category": "certificates",
+      "description": "Constitutional committee hot key authorization (Conway)",
+      "inputHex": "830e8200581caaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa8200581cbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.certificates"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "f569b04d6c05b3b1272c0bd855aa2a2d841cd98835fef208f8b8f01368160e20",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "14"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "0"
+                },
+                {
+                  "type": "bytes",
+                  "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "0"
+                },
+                {
+                  "type": "bytes",
+                  "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cert-committee-resignation",
+      "category": "certificates",
+      "description": "Constitutional committee member resignation (Conway)",
+      "inputHex": "830f8200581cccccccccccccccccccccccccccccccccccccccccccccccccccccccccf6",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.certificates"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "f41f67b022f2965fadb1d3e04ded18ba68eecd2cbd555fba964106e953a370c2",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "15"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "0"
+                },
+                {
+                  "type": "bytes",
+                  "value": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+                }
+              ]
+            },
+            {
+              "type": "simple",
+              "value": 22
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cert-stake-pool-params",
+      "category": "certificates",
+      "description": "Complete pool registration with full parameters",
+      "inputHex": "8a03581caaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa5820bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb82011864581fe1e1cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc1a3b9aca001b000000e8d4a5100081581c6666666666666666666666666666666666666666666666666666666681820170706f6f6c2e6578616d706c652e636f6d826f68747470733a2f2f706f6f6c2e696f58207777777777777777777777777777777777777777777777777777777777777777",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.certificates"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "0d791ed6c31b9b3238e7ca2aa49bb6186b04b16de6fb57ad59497a83c3358ad6",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "3"
+            },
+            {
+              "type": "bytes",
+              "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "type": "bytes",
+              "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "1"
+                },
+                {
+                  "type": "integer",
+                  "value": "100"
+                }
+              ]
+            },
+            {
+              "type": "bytes",
+              "value": "e1e1cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            {
+              "type": "integer",
+              "value": "1000000000"
+            },
+            {
+              "type": "integer",
+              "value": "1000000000000"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "bytes",
+                  "value": "66666666666666666666666666666666666666666666666666666666"
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "array",
+                  "value": [
+                    {
+                      "type": "integer",
+                      "value": "1"
+                    },
+                    {
+                      "type": "text",
+                      "value": "pool.example.com"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "text",
+                  "value": "https://pool.io"
+                },
+                {
+                  "type": "bytes",
+                  "value": "7777777777777777777777777777777777777777777777777777777777777777"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cert-stake-reg-and-delegation",
+      "category": "certificates",
+      "description": "Stake registration followed by delegation (common pattern)",
+      "inputHex": "8282008200581c1111111111111111111111111111111111111111111111111111111183028200581c11111111111111111111111111111111111111111111111111111111581caaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.certificates"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "5780dc159cf9d661153996587cbb3b366384d7925b8c928d93e42568d3952628",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "0"
+                },
+                {
+                  "type": "array",
+                  "value": [
+                    {
+                      "type": "integer",
+                      "value": "0"
+                    },
+                    {
+                      "type": "bytes",
+                      "value": "11111111111111111111111111111111111111111111111111111111"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "2"
+                },
+                {
+                  "type": "array",
+                  "value": [
+                    {
+                      "type": "integer",
+                      "value": "0"
+                    },
+                    {
+                      "type": "bytes",
+                      "value": "11111111111111111111111111111111111111111111111111111111"
+                    }
+                  ]
+                },
+                {
+                  "type": "bytes",
+                  "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cert-multiple-pool-delegations",
+      "category": "certificates",
+      "description": "Multiple stake delegations (multi-account wallet)",
+      "inputHex": "8383028200581c11111111111111111111111111111111111111111111111111111111581caaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa83028200581c22222222222222222222222222222222222222222222222222222222581cbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb83028200581c33333333333333333333333333333333333333333333333333333333581ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.certificates"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "19c859a1aa90d040e2f6718edc0ce4831cb2946844d1bbbf6c9b153a33589e18",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "2"
+                },
+                {
+                  "type": "array",
+                  "value": [
+                    {
+                      "type": "integer",
+                      "value": "0"
+                    },
+                    {
+                      "type": "bytes",
+                      "value": "11111111111111111111111111111111111111111111111111111111"
+                    }
+                  ]
+                },
+                {
+                  "type": "bytes",
+                  "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "2"
+                },
+                {
+                  "type": "array",
+                  "value": [
+                    {
+                      "type": "integer",
+                      "value": "0"
+                    },
+                    {
+                      "type": "bytes",
+                      "value": "22222222222222222222222222222222222222222222222222222222"
+                    }
+                  ]
+                },
+                {
+                  "type": "bytes",
+                  "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "2"
+                },
+                {
+                  "type": "array",
+                  "value": [
+                    {
+                      "type": "integer",
+                      "value": "0"
+                    },
+                    {
+                      "type": "bytes",
+                      "value": "33333333333333333333333333333333333333333333333333333333"
+                    }
+                  ]
+                },
+                {
+                  "type": "bytes",
+                  "value": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 3,
+  "testCases": [
+    {
+      "schemaVersion": 3,
+      "id": "bytes-000",
+      "category": "byte-strings",
+      "description": "Empty byte string",
+      "inputHex": "40",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.byte-strings"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "c3641f8544d7c02f3580b07c0f9887f0c6a27ff5ab1d4a3e29caf197cfc299ae",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": ""
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "bytes-001",
+      "category": "byte-strings",
+      "description": "Single byte: 0x00",
+      "inputHex": "4100",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.byte-strings"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "e61c21ca716b3b1aefb7d1198f83679c4ca4d596e5792275dd6203b49216237d",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "00"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "bytes-002",
+      "category": "byte-strings",
+      "description": "Single byte: 0xFF",
+      "inputHex": "41ff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.byte-strings"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "f3c43500fa3e97e6f10f2e580a90102a3e2075a27f278727430c9a50e101b422",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "ff"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "bytes-004",
+      "category": "byte-strings",
+      "description": "4 bytes: 0x01020304",
+      "inputHex": "4401020304",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.byte-strings"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "6e13c579b2d74a80a017dc7ec52c23fa8be41b88b7d4322c4cdcaa65658acac1",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "01020304"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "bytes-032-ed25519-pubkey",
+      "category": "byte-strings",
+      "description": "Ed25519 public key (32 bytes)",
+      "inputHex": "5820000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.byte-strings"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "6f62bd2ced1dca4bb9c6ed47be0fe0d66f517a9e849f78349dad7816bd763415",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "bytes-064-ed25519-signature",
+      "category": "byte-strings",
+      "description": "Ed25519 signature (64 bytes)",
+      "inputHex": "5840000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.byte-strings"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "e4e6f15479729579677a2d36c05e430d5e27d512dd9d0eccde3840411e5584b7",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "bytes-032-tx-hash",
+      "category": "byte-strings",
+      "description": "Transaction hash (32 bytes)",
+      "inputHex": "5820abababababababababababababababababababababababababababababababab",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.byte-strings"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "a5e21319ad00c01d4fe00e5889b531b0316e622351d3036a017f1939b758457c",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "abababababababababababababababababababababababababababababababab"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "bytes-028-policy-id",
+      "category": "byte-strings",
+      "description": "Policy ID (28 bytes)",
+      "inputHex": "581ccdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.byte-strings"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "ef3b53c7fd7866499179dcdc777e6b32dc741df1aca861d2dfbfb1123e22c207",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "bytes-032-asset-name-max",
+      "category": "byte-strings",
+      "description": "Asset name at max length (32 bytes)",
+      "inputHex": "58204141414141414141414141414141414141414141414141414141414141414141",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.byte-strings"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "b16c722ac92d72bba4d0d68cb18cec78d1d98e939d0610233da0554187059aaa",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "4141414141414141414141414141414141414141414141414141414141414141"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "bytes-255",
+      "category": "byte-strings",
+      "description": "255 bytes (maximum for 1-byte length)",
+      "inputHex": "58ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.byte-strings"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "2bca4048e89d19e9f57a15288daf611963f72eeb9983c47c277630b0edc52fcf",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "bytes-256",
+      "category": "byte-strings",
+      "description": "256 bytes (minimum for 2-byte length)",
+      "inputHex": "59010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.byte-strings"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "0f0f1d6cc0921ee8ac7b3352cf7e962f5f52dff08173c8e545cdfe2a972d81d8",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "bytes-indefinite-simple",
+      "category": "byte-strings",
+      "description": "Indefinite-length byte string with 2 chunks",
+      "inputHex": "5f42010243030405ff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.byte-strings"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "9e6bb12cd61c1cecf4f0ae39f47b75a69a48b08cc066164de5626aef9fa13a6e",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "0102030405"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "bytes-truncated",
+      "category": "byte-strings",
+      "description": "Truncated: Length 4 but only 2 bytes provided",
+      "inputHex": "440102",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.byte-strings"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "f2db57d50599cc76a078bc76e707dad0e4c271d77143a0e26dba041368c1f993",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "bytes-nested-indefinite",
+      "category": "byte-strings",
+      "description": "Invalid: Nested indefinite byte strings",
+      "inputHex": "5f5f4101ff420203ff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.byte-strings"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "2598d1c19fe7bfa36335254a8912de0f783989edec1febfa8f1c010125db27ef",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    }
+  ]
+}

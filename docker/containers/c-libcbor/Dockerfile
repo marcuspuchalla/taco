@@ -1,5 +1,5 @@
 FROM alpine:3.19 AS builder
-RUN apk add --no-cache gcc g++ musl-dev cmake make git
+RUN apk add --no-cache gcc g++ musl-dev cmake make git json-c-dev
 
 # Build libcbor
 WORKDIR /build
@@ -12,10 +12,10 @@ RUN cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr . && \
 # Build server
 WORKDIR /app
 COPY server.c ./
-RUN gcc -O2 -o server server.c -lcbor -I/usr/include -L/usr/lib
+RUN gcc -O2 -o server server.c -lcbor -ljson-c -lm -I/usr/include -L/usr/lib
 
 FROM alpine:3.19
-RUN apk add --no-cache libgcc
+RUN apk add --no-cache libgcc json-c
 COPY --from=builder /usr/lib/libcbor* /usr/lib/
 COPY --from=builder /app/server /app/server
 WORKDIR /app

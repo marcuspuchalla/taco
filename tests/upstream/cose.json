@@ -1,0 +1,1319 @@
+{
+  "schemaVersion": 3,
+  "testCases": [
+    {
+      "schemaVersion": 3,
+      "id": "upstream-cose-CWT-A_3/decode",
+      "description": "upstream-cose-CWT-A_3",
+      "category": "upstream",
+      "inputHex": "d28443a10126a05850a70175636f61703a2f2f61732e6578616d706c652e636f6d02656572696b77037818636f61703a2f2f6c696768742e6578616d706c652e636f6d041a5612aeb0051a5610d9f0061a5610d9f007420b7158405427c1ff28d23fbad1f29c4c7c6a555e601d6fa29f9179bc3d7438bacaca5acd08c8d4d4f96131680c429a01f85951ecee743a52b9b63632c57209120e1c9e30",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.structural-preservation"
+      ],
+      "origin": {
+        "kind": "upstream-protocol-fixture",
+        "source": "https://raw.githubusercontent.com/cose-wg/Examples/53c9d634333bb4f529d78f5980fffa2667ee2c12/CWT/A_3.json",
+        "revision": "53c9d634333bb4f529d78f5980fffa2667ee2c12",
+        "sourceSha256": "9145d0458c7b2bbc733de4f5e3b258d6b1a86c3c3d6b35fe29bf75f95e6b4ec3",
+        "license": "Unlicense",
+        "claim": "Structural preservation only; no signature verification",
+        "bytesSha256": "22040c2580831e3392379443f9be6823863ef674ce2b733f72f22bcd95b9975a"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "18",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "bytes",
+                "value": "a10126"
+              },
+              {
+                "type": "map",
+                "value": []
+              },
+              {
+                "type": "bytes",
+                "value": "a70175636f61703a2f2f61732e6578616d706c652e636f6d02656572696b77037818636f61703a2f2f6c696768742e6578616d706c652e636f6d041a5612aeb0051a5610d9f0061a5610d9f007420b71"
+              },
+              {
+                "type": "bytes",
+                "value": "5427c1ff28d23fbad1f29c4c7c6a555e601d6fa29f9179bc3d7438bacaca5acd08c8d4d4f96131680c429a01f85951ecee743a52b9b63632c57209120e1c9e30"
+              }
+            ]
+          }
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-cose-CWT-A_3/roundtrip",
+      "description": "upstream-cose-CWT-A_3",
+      "category": "upstream",
+      "inputHex": "d28443a10126a05850a70175636f61703a2f2f61732e6578616d706c652e636f6d02656572696b77037818636f61703a2f2f6c696768742e6578616d706c652e636f6d041a5612aeb0051a5610d9f0061a5610d9f007420b7158405427c1ff28d23fbad1f29c4c7c6a555e601d6fa29f9179bc3d7438bacaca5acd08c8d4d4f96131680c429a01f85951ecee743a52b9b63632c57209120e1c9e30",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.structural-preservation"
+      ],
+      "origin": {
+        "kind": "upstream-protocol-fixture",
+        "source": "https://raw.githubusercontent.com/cose-wg/Examples/53c9d634333bb4f529d78f5980fffa2667ee2c12/CWT/A_3.json",
+        "revision": "53c9d634333bb4f529d78f5980fffa2667ee2c12",
+        "sourceSha256": "9145d0458c7b2bbc733de4f5e3b258d6b1a86c3c3d6b35fe29bf75f95e6b4ec3",
+        "license": "Unlicense",
+        "claim": "Structural preservation only; no signature verification",
+        "bytesSha256": "22040c2580831e3392379443f9be6823863ef674ce2b733f72f22bcd95b9975a"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "18",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "bytes",
+                "value": "a10126"
+              },
+              {
+                "type": "map",
+                "value": []
+              },
+              {
+                "type": "bytes",
+                "value": "a70175636f61703a2f2f61732e6578616d706c652e636f6d02656572696b77037818636f61703a2f2f6c696768742e6578616d706c652e636f6d041a5612aeb0051a5610d9f0061a5610d9f007420b71"
+              },
+              {
+                "type": "bytes",
+                "value": "5427c1ff28d23fbad1f29c4c7c6a555e601d6fa29f9179bc3d7438bacaca5acd08c8d4d4f96131680c429a01f85951ecee743a52b9b63632c57209120e1c9e30"
+              }
+            ]
+          }
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-cose-CWT-A_3/byte-roundtrip",
+      "description": "upstream-cose-CWT-A_3",
+      "category": "upstream",
+      "inputHex": "d28443a10126a05850a70175636f61703a2f2f61732e6578616d706c652e636f6d02656572696b77037818636f61703a2f2f6c696768742e6578616d706c652e636f6d041a5612aeb0051a5610d9f0061a5610d9f007420b7158405427c1ff28d23fbad1f29c4c7c6a555e601d6fa29f9179bc3d7438bacaca5acd08c8d4d4f96131680c429a01f85951ecee743a52b9b63632c57209120e1c9e30",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.structural-preservation"
+      ],
+      "origin": {
+        "kind": "upstream-protocol-fixture",
+        "source": "https://raw.githubusercontent.com/cose-wg/Examples/53c9d634333bb4f529d78f5980fffa2667ee2c12/CWT/A_3.json",
+        "revision": "53c9d634333bb4f529d78f5980fffa2667ee2c12",
+        "sourceSha256": "9145d0458c7b2bbc733de4f5e3b258d6b1a86c3c3d6b35fe29bf75f95e6b4ec3",
+        "license": "Unlicense",
+        "claim": "Structural preservation only; no signature verification",
+        "bytesSha256": "22040c2580831e3392379443f9be6823863ef674ce2b733f72f22bcd95b9975a"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "18",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "bytes",
+                "value": "a10126"
+              },
+              {
+                "type": "map",
+                "value": []
+              },
+              {
+                "type": "bytes",
+                "value": "a70175636f61703a2f2f61732e6578616d706c652e636f6d02656572696b77037818636f61703a2f2f6c696768742e6578616d706c652e636f6d041a5612aeb0051a5610d9f0061a5610d9f007420b71"
+              },
+              {
+                "type": "bytes",
+                "value": "5427c1ff28d23fbad1f29c4c7c6a555e601d6fa29f9179bc3d7438bacaca5acd08c8d4d4f96131680c429a01f85951ecee743a52b9b63632c57209120e1c9e30"
+              }
+            ]
+          }
+        }
+      },
+      "operation": "byte-roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-cose-CWT-A_4/decode",
+      "description": "upstream-cose-CWT-A_4",
+      "category": "upstream",
+      "inputHex": "d18443a10104a05850a70175636f61703a2f2f61732e6578616d706c652e636f6d02656572696b77037818636f61703a2f2f6c696768742e6578616d706c652e636f6d041a5612aeb0051a5610d9f0061a5610d9f007420b7148093101ef6d789200",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.structural-preservation"
+      ],
+      "origin": {
+        "kind": "upstream-protocol-fixture",
+        "source": "https://raw.githubusercontent.com/cose-wg/Examples/53c9d634333bb4f529d78f5980fffa2667ee2c12/CWT/A_4.json",
+        "revision": "53c9d634333bb4f529d78f5980fffa2667ee2c12",
+        "sourceSha256": "e20328e589e6379134279d85bd379d228376cc8ddbae94dc32e9a0e40f24c73b",
+        "license": "Unlicense",
+        "claim": "Structural preservation only; no signature verification",
+        "bytesSha256": "80078f120f3af0019af52866aea1cfb9059a6c214ec7964561a0282a90e8a0be"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "17",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "bytes",
+                "value": "a10104"
+              },
+              {
+                "type": "map",
+                "value": []
+              },
+              {
+                "type": "bytes",
+                "value": "a70175636f61703a2f2f61732e6578616d706c652e636f6d02656572696b77037818636f61703a2f2f6c696768742e6578616d706c652e636f6d041a5612aeb0051a5610d9f0061a5610d9f007420b71"
+              },
+              {
+                "type": "bytes",
+                "value": "093101ef6d789200"
+              }
+            ]
+          }
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-cose-CWT-A_4/roundtrip",
+      "description": "upstream-cose-CWT-A_4",
+      "category": "upstream",
+      "inputHex": "d18443a10104a05850a70175636f61703a2f2f61732e6578616d706c652e636f6d02656572696b77037818636f61703a2f2f6c696768742e6578616d706c652e636f6d041a5612aeb0051a5610d9f0061a5610d9f007420b7148093101ef6d789200",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.structural-preservation"
+      ],
+      "origin": {
+        "kind": "upstream-protocol-fixture",
+        "source": "https://raw.githubusercontent.com/cose-wg/Examples/53c9d634333bb4f529d78f5980fffa2667ee2c12/CWT/A_4.json",
+        "revision": "53c9d634333bb4f529d78f5980fffa2667ee2c12",
+        "sourceSha256": "e20328e589e6379134279d85bd379d228376cc8ddbae94dc32e9a0e40f24c73b",
+        "license": "Unlicense",
+        "claim": "Structural preservation only; no signature verification",
+        "bytesSha256": "80078f120f3af0019af52866aea1cfb9059a6c214ec7964561a0282a90e8a0be"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "17",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "bytes",
+                "value": "a10104"
+              },
+              {
+                "type": "map",
+                "value": []
+              },
+              {
+                "type": "bytes",
+                "value": "a70175636f61703a2f2f61732e6578616d706c652e636f6d02656572696b77037818636f61703a2f2f6c696768742e6578616d706c652e636f6d041a5612aeb0051a5610d9f0061a5610d9f007420b71"
+              },
+              {
+                "type": "bytes",
+                "value": "093101ef6d789200"
+              }
+            ]
+          }
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-cose-CWT-A_4/byte-roundtrip",
+      "description": "upstream-cose-CWT-A_4",
+      "category": "upstream",
+      "inputHex": "d18443a10104a05850a70175636f61703a2f2f61732e6578616d706c652e636f6d02656572696b77037818636f61703a2f2f6c696768742e6578616d706c652e636f6d041a5612aeb0051a5610d9f0061a5610d9f007420b7148093101ef6d789200",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.structural-preservation"
+      ],
+      "origin": {
+        "kind": "upstream-protocol-fixture",
+        "source": "https://raw.githubusercontent.com/cose-wg/Examples/53c9d634333bb4f529d78f5980fffa2667ee2c12/CWT/A_4.json",
+        "revision": "53c9d634333bb4f529d78f5980fffa2667ee2c12",
+        "sourceSha256": "e20328e589e6379134279d85bd379d228376cc8ddbae94dc32e9a0e40f24c73b",
+        "license": "Unlicense",
+        "claim": "Structural preservation only; no signature verification",
+        "bytesSha256": "80078f120f3af0019af52866aea1cfb9059a6c214ec7964561a0282a90e8a0be"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "17",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "bytes",
+                "value": "a10104"
+              },
+              {
+                "type": "map",
+                "value": []
+              },
+              {
+                "type": "bytes",
+                "value": "a70175636f61703a2f2f61732e6578616d706c652e636f6d02656572696b77037818636f61703a2f2f6c696768742e6578616d706c652e636f6d041a5612aeb0051a5610d9f0061a5610d9f007420b71"
+              },
+              {
+                "type": "bytes",
+                "value": "093101ef6d789200"
+              }
+            ]
+          }
+        }
+      },
+      "operation": "byte-roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-cose-CWT-A_5/decode",
+      "description": "upstream-cose-CWT-A_5",
+      "category": "upstream",
+      "inputHex": "d08343a1010aa1054d99a0d7846e762c49ffe8a63e0b5858b918a11fd81e438b7f973d9e2e119bcb22424ba0f38a80f27562f400ee1d0d6c0fdb559c02421fd384fc2ebe22d7071378b0ea7428fff157444d45f7e6afcda1aae5f6495830c58627087fc5b4974f319a8707a635dd643b",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.structural-preservation"
+      ],
+      "origin": {
+        "kind": "upstream-protocol-fixture",
+        "source": "https://raw.githubusercontent.com/cose-wg/Examples/53c9d634333bb4f529d78f5980fffa2667ee2c12/CWT/A_5.json",
+        "revision": "53c9d634333bb4f529d78f5980fffa2667ee2c12",
+        "sourceSha256": "3bfbfc6b08af94be8948bea5f64ae3aef650aca99859863e48a7dd7c9540b4f4",
+        "license": "Unlicense",
+        "claim": "Structural preservation only; no signature verification",
+        "bytesSha256": "dab7bd72b328b6742e2cb696020d585d5aa21025021fd46264be9f02e3fb81fc"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "16",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "bytes",
+                "value": "a1010a"
+              },
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "integer",
+                      "value": "5"
+                    },
+                    {
+                      "type": "bytes",
+                      "value": "99a0d7846e762c49ffe8a63e0b"
+                    }
+                  ]
+                ]
+              },
+              {
+                "type": "bytes",
+                "value": "b918a11fd81e438b7f973d9e2e119bcb22424ba0f38a80f27562f400ee1d0d6c0fdb559c02421fd384fc2ebe22d7071378b0ea7428fff157444d45f7e6afcda1aae5f6495830c58627087fc5b4974f319a8707a635dd643b"
+              }
+            ]
+          }
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-cose-CWT-A_5/roundtrip",
+      "description": "upstream-cose-CWT-A_5",
+      "category": "upstream",
+      "inputHex": "d08343a1010aa1054d99a0d7846e762c49ffe8a63e0b5858b918a11fd81e438b7f973d9e2e119bcb22424ba0f38a80f27562f400ee1d0d6c0fdb559c02421fd384fc2ebe22d7071378b0ea7428fff157444d45f7e6afcda1aae5f6495830c58627087fc5b4974f319a8707a635dd643b",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.structural-preservation"
+      ],
+      "origin": {
+        "kind": "upstream-protocol-fixture",
+        "source": "https://raw.githubusercontent.com/cose-wg/Examples/53c9d634333bb4f529d78f5980fffa2667ee2c12/CWT/A_5.json",
+        "revision": "53c9d634333bb4f529d78f5980fffa2667ee2c12",
+        "sourceSha256": "3bfbfc6b08af94be8948bea5f64ae3aef650aca99859863e48a7dd7c9540b4f4",
+        "license": "Unlicense",
+        "claim": "Structural preservation only; no signature verification",
+        "bytesSha256": "dab7bd72b328b6742e2cb696020d585d5aa21025021fd46264be9f02e3fb81fc"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "16",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "bytes",
+                "value": "a1010a"
+              },
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "integer",
+                      "value": "5"
+                    },
+                    {
+                      "type": "bytes",
+                      "value": "99a0d7846e762c49ffe8a63e0b"
+                    }
+                  ]
+                ]
+              },
+              {
+                "type": "bytes",
+                "value": "b918a11fd81e438b7f973d9e2e119bcb22424ba0f38a80f27562f400ee1d0d6c0fdb559c02421fd384fc2ebe22d7071378b0ea7428fff157444d45f7e6afcda1aae5f6495830c58627087fc5b4974f319a8707a635dd643b"
+              }
+            ]
+          }
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-cose-CWT-A_5/byte-roundtrip",
+      "description": "upstream-cose-CWT-A_5",
+      "category": "upstream",
+      "inputHex": "d08343a1010aa1054d99a0d7846e762c49ffe8a63e0b5858b918a11fd81e438b7f973d9e2e119bcb22424ba0f38a80f27562f400ee1d0d6c0fdb559c02421fd384fc2ebe22d7071378b0ea7428fff157444d45f7e6afcda1aae5f6495830c58627087fc5b4974f319a8707a635dd643b",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.structural-preservation"
+      ],
+      "origin": {
+        "kind": "upstream-protocol-fixture",
+        "source": "https://raw.githubusercontent.com/cose-wg/Examples/53c9d634333bb4f529d78f5980fffa2667ee2c12/CWT/A_5.json",
+        "revision": "53c9d634333bb4f529d78f5980fffa2667ee2c12",
+        "sourceSha256": "3bfbfc6b08af94be8948bea5f64ae3aef650aca99859863e48a7dd7c9540b4f4",
+        "license": "Unlicense",
+        "claim": "Structural preservation only; no signature verification",
+        "bytesSha256": "dab7bd72b328b6742e2cb696020d585d5aa21025021fd46264be9f02e3fb81fc"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "16",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "bytes",
+                "value": "a1010a"
+              },
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "integer",
+                      "value": "5"
+                    },
+                    {
+                      "type": "bytes",
+                      "value": "99a0d7846e762c49ffe8a63e0b"
+                    }
+                  ]
+                ]
+              },
+              {
+                "type": "bytes",
+                "value": "b918a11fd81e438b7f973d9e2e119bcb22424ba0f38a80f27562f400ee1d0d6c0fdb559c02421fd384fc2ebe22d7071378b0ea7428fff157444d45f7e6afcda1aae5f6495830c58627087fc5b4974f319a8707a635dd643b"
+              }
+            ]
+          }
+        }
+      },
+      "operation": "byte-roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-cose-RFC8152-Appendix_C_1_1/decode",
+      "description": "upstream-cose-RFC8152-Appendix_C_1_1",
+      "category": "upstream",
+      "inputHex": "d8628440a054546869732069732074686520636f6e74656e742e818343a10126a1044231315840e2aeafd40d69d19dfe6e52077c5d7ff4e408282cbefb5d06cbf414af2e19d982ac45ac98b8544c908b4507de1e90b717c3d34816fe926a2b98f53afd2fa0f30a",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.structural-preservation"
+      ],
+      "origin": {
+        "kind": "upstream-protocol-fixture",
+        "source": "https://raw.githubusercontent.com/cose-wg/Examples/53c9d634333bb4f529d78f5980fffa2667ee2c12/RFC8152/Appendix_C_1_1.json",
+        "revision": "53c9d634333bb4f529d78f5980fffa2667ee2c12",
+        "sourceSha256": "b0ae2e0119b9945b9ff1296a4a076fb5e2b1e2ff9771242662821cfeb1fa669b",
+        "license": "Unlicense",
+        "claim": "Structural preservation only; no signature verification",
+        "bytesSha256": "5827776605fff971ac18f6dd100e241f7a0dbf82e681b24a2f53b515e708e16b"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "98",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "bytes",
+                "value": ""
+              },
+              {
+                "type": "map",
+                "value": []
+              },
+              {
+                "type": "bytes",
+                "value": "546869732069732074686520636f6e74656e742e"
+              },
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "bytes",
+                        "value": "a10126"
+                      },
+                      {
+                        "type": "map",
+                        "value": [
+                          [
+                            {
+                              "type": "integer",
+                              "value": "4"
+                            },
+                            {
+                              "type": "bytes",
+                              "value": "3131"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "type": "bytes",
+                        "value": "e2aeafd40d69d19dfe6e52077c5d7ff4e408282cbefb5d06cbf414af2e19d982ac45ac98b8544c908b4507de1e90b717c3d34816fe926a2b98f53afd2fa0f30a"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-cose-RFC8152-Appendix_C_1_1/roundtrip",
+      "description": "upstream-cose-RFC8152-Appendix_C_1_1",
+      "category": "upstream",
+      "inputHex": "d8628440a054546869732069732074686520636f6e74656e742e818343a10126a1044231315840e2aeafd40d69d19dfe6e52077c5d7ff4e408282cbefb5d06cbf414af2e19d982ac45ac98b8544c908b4507de1e90b717c3d34816fe926a2b98f53afd2fa0f30a",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.structural-preservation"
+      ],
+      "origin": {
+        "kind": "upstream-protocol-fixture",
+        "source": "https://raw.githubusercontent.com/cose-wg/Examples/53c9d634333bb4f529d78f5980fffa2667ee2c12/RFC8152/Appendix_C_1_1.json",
+        "revision": "53c9d634333bb4f529d78f5980fffa2667ee2c12",
+        "sourceSha256": "b0ae2e0119b9945b9ff1296a4a076fb5e2b1e2ff9771242662821cfeb1fa669b",
+        "license": "Unlicense",
+        "claim": "Structural preservation only; no signature verification",
+        "bytesSha256": "5827776605fff971ac18f6dd100e241f7a0dbf82e681b24a2f53b515e708e16b"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "98",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "bytes",
+                "value": ""
+              },
+              {
+                "type": "map",
+                "value": []
+              },
+              {
+                "type": "bytes",
+                "value": "546869732069732074686520636f6e74656e742e"
+              },
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "bytes",
+                        "value": "a10126"
+                      },
+                      {
+                        "type": "map",
+                        "value": [
+                          [
+                            {
+                              "type": "integer",
+                              "value": "4"
+                            },
+                            {
+                              "type": "bytes",
+                              "value": "3131"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "type": "bytes",
+                        "value": "e2aeafd40d69d19dfe6e52077c5d7ff4e408282cbefb5d06cbf414af2e19d982ac45ac98b8544c908b4507de1e90b717c3d34816fe926a2b98f53afd2fa0f30a"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-cose-RFC8152-Appendix_C_1_1/byte-roundtrip",
+      "description": "upstream-cose-RFC8152-Appendix_C_1_1",
+      "category": "upstream",
+      "inputHex": "d8628440a054546869732069732074686520636f6e74656e742e818343a10126a1044231315840e2aeafd40d69d19dfe6e52077c5d7ff4e408282cbefb5d06cbf414af2e19d982ac45ac98b8544c908b4507de1e90b717c3d34816fe926a2b98f53afd2fa0f30a",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.structural-preservation"
+      ],
+      "origin": {
+        "kind": "upstream-protocol-fixture",
+        "source": "https://raw.githubusercontent.com/cose-wg/Examples/53c9d634333bb4f529d78f5980fffa2667ee2c12/RFC8152/Appendix_C_1_1.json",
+        "revision": "53c9d634333bb4f529d78f5980fffa2667ee2c12",
+        "sourceSha256": "b0ae2e0119b9945b9ff1296a4a076fb5e2b1e2ff9771242662821cfeb1fa669b",
+        "license": "Unlicense",
+        "claim": "Structural preservation only; no signature verification",
+        "bytesSha256": "5827776605fff971ac18f6dd100e241f7a0dbf82e681b24a2f53b515e708e16b"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "98",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "bytes",
+                "value": ""
+              },
+              {
+                "type": "map",
+                "value": []
+              },
+              {
+                "type": "bytes",
+                "value": "546869732069732074686520636f6e74656e742e"
+              },
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "bytes",
+                        "value": "a10126"
+                      },
+                      {
+                        "type": "map",
+                        "value": [
+                          [
+                            {
+                              "type": "integer",
+                              "value": "4"
+                            },
+                            {
+                              "type": "bytes",
+                              "value": "3131"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "type": "bytes",
+                        "value": "e2aeafd40d69d19dfe6e52077c5d7ff4e408282cbefb5d06cbf414af2e19d982ac45ac98b8544c908b4507de1e90b717c3d34816fe926a2b98f53afd2fa0f30a"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "operation": "byte-roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-cose-RFC8152-Appendix_C_2_1/decode",
+      "description": "upstream-cose-RFC8152-Appendix_C_2_1",
+      "category": "upstream",
+      "inputHex": "d28443a10126a10442313154546869732069732074686520636f6e74656e742e58408eb33e4ca31d1c465ab05aac34cc6b23d58fef5c083106c4d25a91aef0b0117e2af9a291aa32e14ab834dc56ed2a223444547e01f11d3b0916e5a4c345cacb36",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.structural-preservation"
+      ],
+      "origin": {
+        "kind": "upstream-protocol-fixture",
+        "source": "https://raw.githubusercontent.com/cose-wg/Examples/53c9d634333bb4f529d78f5980fffa2667ee2c12/RFC8152/Appendix_C_2_1.json",
+        "revision": "53c9d634333bb4f529d78f5980fffa2667ee2c12",
+        "sourceSha256": "756b3e8f8dc53d42f2ffb69640757246cf3ec83e492c277a43a57fe11b6cc0fa",
+        "license": "Unlicense",
+        "claim": "Structural preservation only; no signature verification",
+        "bytesSha256": "920c13214303b154113606a5f2b7d310a1177b23960af0af1803a73d85a467b8"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "18",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "bytes",
+                "value": "a10126"
+              },
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "integer",
+                      "value": "4"
+                    },
+                    {
+                      "type": "bytes",
+                      "value": "3131"
+                    }
+                  ]
+                ]
+              },
+              {
+                "type": "bytes",
+                "value": "546869732069732074686520636f6e74656e742e"
+              },
+              {
+                "type": "bytes",
+                "value": "8eb33e4ca31d1c465ab05aac34cc6b23d58fef5c083106c4d25a91aef0b0117e2af9a291aa32e14ab834dc56ed2a223444547e01f11d3b0916e5a4c345cacb36"
+              }
+            ]
+          }
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-cose-RFC8152-Appendix_C_2_1/roundtrip",
+      "description": "upstream-cose-RFC8152-Appendix_C_2_1",
+      "category": "upstream",
+      "inputHex": "d28443a10126a10442313154546869732069732074686520636f6e74656e742e58408eb33e4ca31d1c465ab05aac34cc6b23d58fef5c083106c4d25a91aef0b0117e2af9a291aa32e14ab834dc56ed2a223444547e01f11d3b0916e5a4c345cacb36",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.structural-preservation"
+      ],
+      "origin": {
+        "kind": "upstream-protocol-fixture",
+        "source": "https://raw.githubusercontent.com/cose-wg/Examples/53c9d634333bb4f529d78f5980fffa2667ee2c12/RFC8152/Appendix_C_2_1.json",
+        "revision": "53c9d634333bb4f529d78f5980fffa2667ee2c12",
+        "sourceSha256": "756b3e8f8dc53d42f2ffb69640757246cf3ec83e492c277a43a57fe11b6cc0fa",
+        "license": "Unlicense",
+        "claim": "Structural preservation only; no signature verification",
+        "bytesSha256": "920c13214303b154113606a5f2b7d310a1177b23960af0af1803a73d85a467b8"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "18",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "bytes",
+                "value": "a10126"
+              },
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "integer",
+                      "value": "4"
+                    },
+                    {
+                      "type": "bytes",
+                      "value": "3131"
+                    }
+                  ]
+                ]
+              },
+              {
+                "type": "bytes",
+                "value": "546869732069732074686520636f6e74656e742e"
+              },
+              {
+                "type": "bytes",
+                "value": "8eb33e4ca31d1c465ab05aac34cc6b23d58fef5c083106c4d25a91aef0b0117e2af9a291aa32e14ab834dc56ed2a223444547e01f11d3b0916e5a4c345cacb36"
+              }
+            ]
+          }
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-cose-RFC8152-Appendix_C_2_1/byte-roundtrip",
+      "description": "upstream-cose-RFC8152-Appendix_C_2_1",
+      "category": "upstream",
+      "inputHex": "d28443a10126a10442313154546869732069732074686520636f6e74656e742e58408eb33e4ca31d1c465ab05aac34cc6b23d58fef5c083106c4d25a91aef0b0117e2af9a291aa32e14ab834dc56ed2a223444547e01f11d3b0916e5a4c345cacb36",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.structural-preservation"
+      ],
+      "origin": {
+        "kind": "upstream-protocol-fixture",
+        "source": "https://raw.githubusercontent.com/cose-wg/Examples/53c9d634333bb4f529d78f5980fffa2667ee2c12/RFC8152/Appendix_C_2_1.json",
+        "revision": "53c9d634333bb4f529d78f5980fffa2667ee2c12",
+        "sourceSha256": "756b3e8f8dc53d42f2ffb69640757246cf3ec83e492c277a43a57fe11b6cc0fa",
+        "license": "Unlicense",
+        "claim": "Structural preservation only; no signature verification",
+        "bytesSha256": "920c13214303b154113606a5f2b7d310a1177b23960af0af1803a73d85a467b8"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "18",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "bytes",
+                "value": "a10126"
+              },
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "integer",
+                      "value": "4"
+                    },
+                    {
+                      "type": "bytes",
+                      "value": "3131"
+                    }
+                  ]
+                ]
+              },
+              {
+                "type": "bytes",
+                "value": "546869732069732074686520636f6e74656e742e"
+              },
+              {
+                "type": "bytes",
+                "value": "8eb33e4ca31d1c465ab05aac34cc6b23d58fef5c083106c4d25a91aef0b0117e2af9a291aa32e14ab834dc56ed2a223444547e01f11d3b0916e5a4c345cacb36"
+              }
+            ]
+          }
+        }
+      },
+      "operation": "byte-roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-cose-RFC8152-Appendix_C_3_1/decode",
+      "description": "upstream-cose-RFC8152-Appendix_C_3_1",
+      "category": "upstream",
+      "inputHex": "d8608443a10101a1054cc9cf4df2fe6c632bf788641358247adbe2709ca818fb415f1e5df66f4e1a51053ba6d65a1a0c52a357da7a644b8070a151b0818344a1013818a220a40102200121582098f50a4ff6c05861c8860d13a638ea56c3f5ad7590bbfbf054e1c7b4d91d628022f50458246d65726961646f632e6272616e64796275636b406275636b6c616e642e6578616d706c6540",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.structural-preservation"
+      ],
+      "origin": {
+        "kind": "upstream-protocol-fixture",
+        "source": "https://raw.githubusercontent.com/cose-wg/Examples/53c9d634333bb4f529d78f5980fffa2667ee2c12/RFC8152/Appendix_C_3_1.json",
+        "revision": "53c9d634333bb4f529d78f5980fffa2667ee2c12",
+        "sourceSha256": "2f4c2c5fbad3374c8fc9cc6b5714fca6a8601aa7bb6b83d0a178ea6402b20d31",
+        "license": "Unlicense",
+        "claim": "Structural preservation only; no signature verification",
+        "bytesSha256": "794069ab811bc145d46f4224b20a2f28155cd37433c286fbe5c1432b96e4f118"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "96",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "bytes",
+                "value": "a10101"
+              },
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "integer",
+                      "value": "5"
+                    },
+                    {
+                      "type": "bytes",
+                      "value": "c9cf4df2fe6c632bf7886413"
+                    }
+                  ]
+                ]
+              },
+              {
+                "type": "bytes",
+                "value": "7adbe2709ca818fb415f1e5df66f4e1a51053ba6d65a1a0c52a357da7a644b8070a151b0"
+              },
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "bytes",
+                        "value": "a1013818"
+                      },
+                      {
+                        "type": "map",
+                        "value": [
+                          [
+                            {
+                              "type": "integer",
+                              "value": "-1"
+                            },
+                            {
+                              "type": "map",
+                              "value": [
+                                [
+                                  {
+                                    "type": "integer",
+                                    "value": "1"
+                                  },
+                                  {
+                                    "type": "integer",
+                                    "value": "2"
+                                  }
+                                ],
+                                [
+                                  {
+                                    "type": "integer",
+                                    "value": "-1"
+                                  },
+                                  {
+                                    "type": "integer",
+                                    "value": "1"
+                                  }
+                                ],
+                                [
+                                  {
+                                    "type": "integer",
+                                    "value": "-2"
+                                  },
+                                  {
+                                    "type": "bytes",
+                                    "value": "98f50a4ff6c05861c8860d13a638ea56c3f5ad7590bbfbf054e1c7b4d91d6280"
+                                  }
+                                ],
+                                [
+                                  {
+                                    "type": "integer",
+                                    "value": "-3"
+                                  },
+                                  {
+                                    "type": "simple",
+                                    "value": 21
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            {
+                              "type": "integer",
+                              "value": "4"
+                            },
+                            {
+                              "type": "bytes",
+                              "value": "6d65726961646f632e6272616e64796275636b406275636b6c616e642e6578616d706c65"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "type": "bytes",
+                        "value": ""
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-cose-RFC8152-Appendix_C_3_1/roundtrip",
+      "description": "upstream-cose-RFC8152-Appendix_C_3_1",
+      "category": "upstream",
+      "inputHex": "d8608443a10101a1054cc9cf4df2fe6c632bf788641358247adbe2709ca818fb415f1e5df66f4e1a51053ba6d65a1a0c52a357da7a644b8070a151b0818344a1013818a220a40102200121582098f50a4ff6c05861c8860d13a638ea56c3f5ad7590bbfbf054e1c7b4d91d628022f50458246d65726961646f632e6272616e64796275636b406275636b6c616e642e6578616d706c6540",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.structural-preservation"
+      ],
+      "origin": {
+        "kind": "upstream-protocol-fixture",
+        "source": "https://raw.githubusercontent.com/cose-wg/Examples/53c9d634333bb4f529d78f5980fffa2667ee2c12/RFC8152/Appendix_C_3_1.json",
+        "revision": "53c9d634333bb4f529d78f5980fffa2667ee2c12",
+        "sourceSha256": "2f4c2c5fbad3374c8fc9cc6b5714fca6a8601aa7bb6b83d0a178ea6402b20d31",
+        "license": "Unlicense",
+        "claim": "Structural preservation only; no signature verification",
+        "bytesSha256": "794069ab811bc145d46f4224b20a2f28155cd37433c286fbe5c1432b96e4f118"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "96",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "bytes",
+                "value": "a10101"
+              },
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "integer",
+                      "value": "5"
+                    },
+                    {
+                      "type": "bytes",
+                      "value": "c9cf4df2fe6c632bf7886413"
+                    }
+                  ]
+                ]
+              },
+              {
+                "type": "bytes",
+                "value": "7adbe2709ca818fb415f1e5df66f4e1a51053ba6d65a1a0c52a357da7a644b8070a151b0"
+              },
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "bytes",
+                        "value": "a1013818"
+                      },
+                      {
+                        "type": "map",
+                        "value": [
+                          [
+                            {
+                              "type": "integer",
+                              "value": "-1"
+                            },
+                            {
+                              "type": "map",
+                              "value": [
+                                [
+                                  {
+                                    "type": "integer",
+                                    "value": "1"
+                                  },
+                                  {
+                                    "type": "integer",
+                                    "value": "2"
+                                  }
+                                ],
+                                [
+                                  {
+                                    "type": "integer",
+                                    "value": "-1"
+                                  },
+                                  {
+                                    "type": "integer",
+                                    "value": "1"
+                                  }
+                                ],
+                                [
+                                  {
+                                    "type": "integer",
+                                    "value": "-2"
+                                  },
+                                  {
+                                    "type": "bytes",
+                                    "value": "98f50a4ff6c05861c8860d13a638ea56c3f5ad7590bbfbf054e1c7b4d91d6280"
+                                  }
+                                ],
+                                [
+                                  {
+                                    "type": "integer",
+                                    "value": "-3"
+                                  },
+                                  {
+                                    "type": "simple",
+                                    "value": 21
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            {
+                              "type": "integer",
+                              "value": "4"
+                            },
+                            {
+                              "type": "bytes",
+                              "value": "6d65726961646f632e6272616e64796275636b406275636b6c616e642e6578616d706c65"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "type": "bytes",
+                        "value": ""
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "upstream-cose-RFC8152-Appendix_C_3_1/byte-roundtrip",
+      "description": "upstream-cose-RFC8152-Appendix_C_3_1",
+      "category": "upstream",
+      "inputHex": "d8608443a10101a1054cc9cf4df2fe6c632bf788641358247adbe2709ca818fb415f1e5df66f4e1a51053ba6d65a1a0c52a357da7a644b8070a151b0818344a1013818a220a40102200121582098f50a4ff6c05861c8860d13a638ea56c3f5ad7590bbfbf054e1c7b4d91d628022f50458246d65726961646f632e6272616e64796275636b406275636b6c616e642e6578616d706c6540",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cose.structural-preservation"
+      ],
+      "origin": {
+        "kind": "upstream-protocol-fixture",
+        "source": "https://raw.githubusercontent.com/cose-wg/Examples/53c9d634333bb4f529d78f5980fffa2667ee2c12/RFC8152/Appendix_C_3_1.json",
+        "revision": "53c9d634333bb4f529d78f5980fffa2667ee2c12",
+        "sourceSha256": "2f4c2c5fbad3374c8fc9cc6b5714fca6a8601aa7bb6b83d0a178ea6402b20d31",
+        "license": "Unlicense",
+        "claim": "Structural preservation only; no signature verification",
+        "bytesSha256": "794069ab811bc145d46f4224b20a2f28155cd37433c286fbe5c1432b96e4f118"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "96",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "bytes",
+                "value": "a10101"
+              },
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "integer",
+                      "value": "5"
+                    },
+                    {
+                      "type": "bytes",
+                      "value": "c9cf4df2fe6c632bf7886413"
+                    }
+                  ]
+                ]
+              },
+              {
+                "type": "bytes",
+                "value": "7adbe2709ca818fb415f1e5df66f4e1a51053ba6d65a1a0c52a357da7a644b8070a151b0"
+              },
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "bytes",
+                        "value": "a1013818"
+                      },
+                      {
+                        "type": "map",
+                        "value": [
+                          [
+                            {
+                              "type": "integer",
+                              "value": "-1"
+                            },
+                            {
+                              "type": "map",
+                              "value": [
+                                [
+                                  {
+                                    "type": "integer",
+                                    "value": "1"
+                                  },
+                                  {
+                                    "type": "integer",
+                                    "value": "2"
+                                  }
+                                ],
+                                [
+                                  {
+                                    "type": "integer",
+                                    "value": "-1"
+                                  },
+                                  {
+                                    "type": "integer",
+                                    "value": "1"
+                                  }
+                                ],
+                                [
+                                  {
+                                    "type": "integer",
+                                    "value": "-2"
+                                  },
+                                  {
+                                    "type": "bytes",
+                                    "value": "98f50a4ff6c05861c8860d13a638ea56c3f5ad7590bbfbf054e1c7b4d91d6280"
+                                  }
+                                ],
+                                [
+                                  {
+                                    "type": "integer",
+                                    "value": "-3"
+                                  },
+                                  {
+                                    "type": "simple",
+                                    "value": 21
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            {
+                              "type": "integer",
+                              "value": "4"
+                            },
+                            {
+                              "type": "bytes",
+                              "value": "6d65726961646f632e6272616e64796275636b406275636b6c616e642e6578616d706c65"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "type": "bytes",
+                        "value": ""
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "operation": "byte-roundtrip"
+    }
+  ]
+}

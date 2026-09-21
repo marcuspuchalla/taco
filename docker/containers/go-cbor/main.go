@@ -4,291 +4,237 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"github.com/fxamacker/cbor/v2"
 	"log"
 	"math"
 	"math/big"
 	"net/http"
+	"os"
 	"reflect"
-	"time"
-
-	"github.com/fxamacker/cbor/v2"
+	"runtime"
+	"runtime/debug"
+	"strconv"
+	"strings"
 )
 
-const (
-	PORT            = ":8080"
-	LIBRARY_NAME    = "fxamacker-cbor"
-	LIBRARY_VERSION = "2.7.0"
-	MAX_BODY_SIZE   = 10 * 1024 * 1024 // 10MB limit
-)
+type item = map[string]interface{}
 
-// toJsonSafe converts Go values to JSON-safe representations
-func toJsonSafe(value interface{}) interface{} {
-	if value == nil {
-		return nil
+func typed(v interface{}) item {
+	if v == nil {
+		return item{"type": "simple", "value": 22}
 	}
-
-	v := reflect.ValueOf(value)
-	switch v.Kind() {
-	case reflect.Slice:
-		if v.Type().Elem().Kind() == reflect.Uint8 {
-			// Byte slice -> hex string
-			bytes := value.([]byte)
-			return map[string]interface{}{"__cbor_bytes__": hex.EncodeToString(bytes)}
+	switch x := v.(type) {
+	case cbor.Tag:
+		return item{"type": "tag", "tag": strconv.FormatUint(x.Number, 10), "value": typed(x.Content)}
+	case cbor.SimpleValue:
+		return item{"type": "simple", "value": uint8(x)}
+	case cbor.ByteString:
+		return item{"type": "bytes", "value": hex.EncodeToString([]byte(x))}
+	case big.Int:
+		return item{"type": "integer", "value": x.String()}
+	case *big.Int:
+		return item{"type": "integer", "value": x.String()}
+	case bool:
+		if x {
+			return item{"type": "simple", "value": 21}
 		}
-		// Regular slice -> array
-		result := make([]interface{}, v.Len())
-		for i := 0; i < v.Len(); i++ {
-			result[i] = toJsonSafe(v.Index(i).Interface())
+		return item{"type": "simple", "value": 20}
+	case string:
+		return item{"type": "text", "value": x}
+	case []byte:
+		return item{"type": "bytes", "value": hex.EncodeToString(x)}
+	case float64:
+		s := strconv.FormatFloat(x, 'g', -1, 64)
+		if math.IsNaN(x) {
+			bits := math.Float64bits(x)
+			payload := new(big.Int).SetUint64(bits & ((1 << 52) - 1))
+			payload.Lsh(payload, 12)
+			s = fmt.Sprintf("nan:%d:%s", bits>>63, payload.String())
+		} else if math.IsInf(x, 1) {
+			s = "Infinity"
+		} else if math.IsInf(x, -1) {
+			s = "-Infinity"
 		}
-		return result
-
+		return item{"type": "float", "value": s}
+	}
+	r := reflect.ValueOf(v)
+	switch r.Kind() {
+	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
+		return item{"type": "integer", "value": strconv.FormatInt(r.Int(), 10)}
+	case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:
+		return item{"type": "integer", "value": strconv.FormatUint(r.Uint(), 10)}
+	case reflect.Slice, reflect.Array:
+		a := make([]item, r.Len())
+		for i := range a {
+			a[i] = typed(r.Index(i).Interface())
+		}
+		return item{"type": "array", "value": a}
 	case reflect.Map:
-		result := make(map[string]interface{})
-		for _, key := range v.MapKeys() {
-			k := key.Interface()
-			var keyStr string
-			switch kt := k.(type) {
-			case string:
-				keyStr = kt
-			default:
-				keyBytes, _ := json.Marshal(toJsonSafe(k))
-				keyStr = string(keyBytes)
-			}
-			result[keyStr] = toJsonSafe(v.MapIndex(key).Interface())
+		a := make([][]item, 0, r.Len())
+		for _, k := range r.MapKeys() {
+			a = append(a, []item{typed(k.Interface()), typed(r.MapIndex(k).Interface())})
 		}
-		return result
-
-	case reflect.Float32, reflect.Float64:
-		f := v.Float()
-		if math.IsNaN(f) {
-			return map[string]interface{}{"__cbor_float__": "NaN"}
-		}
-		if math.IsInf(f, 1) {
-			return map[string]interface{}{"__cbor_float__": "Infinity"}
-		}
-		if math.IsInf(f, -1) {
-			return map[string]interface{}{"__cbor_float__": "-Infinity"}
-		}
-		return f
-
-	case reflect.Ptr:
-		if v.IsNil() {
-			return nil
-		}
-		return toJsonSafe(v.Elem().Interface())
-
-	case reflect.Interface:
-		if v.IsNil() {
-			return nil
-		}
-		return toJsonSafe(v.Elem().Interface())
+		return item{"type": "map", "value": a}
 	}
-
-	// Handle big.Int
-	if bigInt, ok := value.(*big.Int); ok {
-		// Check if it fits in safe integer range
-		if bigInt.IsInt64() {
-			i := bigInt.Int64()
-			if i >= -9007199254740991 && i <= 9007199254740991 {
-				return i
-			}
-		}
-		return bigInt.String()
-	}
-
-	// Handle cbor.Tag
-	if tag, ok := value.(cbor.Tag); ok {
-		return map[string]interface{}{
-			"__cbor_tag__":   tag.Number,
-			"__cbor_value__": toJsonSafe(tag.Content),
-		}
-	}
-
-	return value
+	panic(fmt.Sprintf("adapter_limitation: native %T cannot retain its original CBOR type", v))
 }
-
-// fromJsonSafe converts JSON-safe representations back to Go values
-func fromJsonSafe(value interface{}) interface{} {
-	if value == nil {
-		return nil
+func native(v interface{}) (interface{}, error) {
+	x, ok := v.(map[string]interface{})
+	if !ok {
+		return nil, fmt.Errorf("expected typed value")
 	}
-
-	switch v := value.(type) {
-	case map[string]interface{}:
-		if hexStr, ok := v["__cbor_bytes__"].(string); ok {
-			bytes, _ := hex.DecodeString(hexStr)
-			return bytes
+	s, _ := x["value"].(string)
+	switch x["type"] {
+	case "integer":
+		n, ok := new(big.Int).SetString(s, 10)
+		if !ok {
+			return nil, fmt.Errorf("invalid integer")
 		}
-		if floatStr, ok := v["__cbor_float__"].(string); ok {
-			switch floatStr {
-			case "NaN":
-				return math.NaN()
-			case "Infinity":
-				return math.Inf(1)
-			case "-Infinity":
-				return math.Inf(-1)
+		if n.IsInt64() {
+			return n.Int64(), nil
+		}
+		if n.IsUint64() {
+			return n.Uint64(), nil
+		}
+		return *n, nil
+	case "float":
+		if strings.HasPrefix(s, "nan:") {
+			p := strings.Split(s, ":")
+			sign, _ := strconv.ParseUint(p[1], 10, 64)
+			payload, ok := new(big.Int).SetString(p[2], 10)
+			if !ok {
+				return nil, fmt.Errorf("invalid NaN")
+			}
+			return math.Float64frombits((sign << 63) | (2047 << 52) | payload.Rsh(payload, 12).Uint64()), nil
+		}
+		return strconv.ParseFloat(s, 64)
+	case "bytes":
+		return hex.DecodeString(s)
+	case "text":
+		return s, nil
+	case "simple":
+		return cbor.SimpleValue(uint8(x["value"].(float64))), nil
+	case "tag":
+		n, e := strconv.ParseUint(x["tag"].(string), 10, 64)
+		if e != nil {
+			return nil, e
+		}
+		v, e := native(x["value"])
+		return cbor.Tag{Number: n, Content: v}, e
+	case "array":
+		a := x["value"].([]interface{})
+		r := make([]interface{}, len(a))
+		for i, v := range a {
+			var e error
+			r[i], e = native(v)
+			if e != nil {
+				return nil, e
 			}
 		}
-		if _, ok := v["__cbor_undefined__"]; ok {
-			return nil // Go doesn't have undefined, use nil
+		return r, nil
+	case "map":
+		r := map[interface{}]interface{}{}
+		for _, p := range x["value"].([]interface{}) {
+			pair := p.([]interface{})
+			k, e := native(pair[0])
+			if e != nil {
+				return nil, e
+			}
+			if b, ok := k.([]byte); ok {
+				k = cbor.ByteString(b)
+			}
+			if k != nil && !reflect.TypeOf(k).Comparable() {
+				return nil, fmt.Errorf("adapter_limitation: non-comparable native map key")
+			}
+			v, e := native(pair[1])
+			if e != nil {
+				return nil, e
+			}
+			r[k] = v
 		}
-
-		result := make(map[string]interface{})
-		for k, val := range v {
-			result[k] = fromJsonSafe(val)
-		}
-		return result
-
-	case []interface{}:
-		result := make([]interface{}, len(v))
-		for i, val := range v {
-			result[i] = fromJsonSafe(val)
-		}
-		return result
+		return r, nil
 	}
-
-	return value
+	return nil, fmt.Errorf("unsupported protocol type")
 }
-
-type HealthResponse struct {
-	Status   string `json:"status"`
-	Library  string `json:"library"`
-	Version  string `json:"version"`
-	Language string `json:"language"`
-}
-
-type DecodeRequest struct {
-	Hex string `json:"hex"`
-}
-
-type DecodeResponse struct {
-	Success    bool        `json:"success"`
-	Result     interface{} `json:"result,omitempty"`
-	Error      string      `json:"error,omitempty"`
-	DurationMs float64     `json:"duration_ms,omitempty"`
-}
-
-type EncodeRequest struct {
-	Value interface{} `json:"value"`
-}
-
-type EncodeResponse struct {
-	Success    bool    `json:"success"`
-	Hex        string  `json:"hex,omitempty"`
-	Error      string  `json:"error,omitempty"`
-	DurationMs float64 `json:"duration_ms,omitempty"`
-}
-
-func healthHandler(w http.ResponseWriter, r *http.Request) {
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(HealthResponse{
-		Status:   "ok",
-		Library:  LIBRARY_NAME,
-		Version:  LIBRARY_VERSION,
-		Language: "go",
-	})
-}
-
-func decodeHandler(w http.ResponseWriter, r *http.Request) {
-	w.Header().Set("Content-Type", "application/json")
-
-	if r.Method != "POST" {
-		w.WriteHeader(http.StatusMethodNotAllowed)
-		json.NewEncoder(w).Encode(DecodeResponse{Success: false, Error: "Method not allowed"})
-		return
-	}
-
-	// Check content length
-	if r.ContentLength > MAX_BODY_SIZE {
-		w.WriteHeader(http.StatusRequestEntityTooLarge)
-		json.NewEncoder(w).Encode(DecodeResponse{Success: false, Error: "Request body too large (max 10MB)"})
-		return
-	}
-	r.Body = http.MaxBytesReader(w, r.Body, MAX_BODY_SIZE)
-
-	var req DecodeRequest
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		w.WriteHeader(http.StatusBadRequest)
-		json.NewEncoder(w).Encode(DecodeResponse{Success: false, Error: "Invalid JSON"})
-		return
-	}
-
-	if req.Hex == "" {
-		w.WriteHeader(http.StatusBadRequest)
-		json.NewEncoder(w).Encode(DecodeResponse{Success: false, Error: "Missing \"hex\" field"})
-		return
-	}
-
-	start := time.Now()
-
-	bytes, err := hex.DecodeString(req.Hex)
-	if err != nil {
-		json.NewEncoder(w).Encode(DecodeResponse{Success: false, Error: fmt.Sprintf("Invalid hex: %v", err)})
-		return
-	}
-
-	var result interface{}
-	if err := cbor.Unmarshal(bytes, &result); err != nil {
-		json.NewEncoder(w).Encode(DecodeResponse{Success: false, Error: err.Error()})
-		return
-	}
-
-	duration := float64(time.Since(start).Nanoseconds()) / 1_000_000
-
-	json.NewEncoder(w).Encode(DecodeResponse{
-		Success:    true,
-		Result:     toJsonSafe(result),
-		DurationMs: duration,
-	})
-}
-
-func encodeHandler(w http.ResponseWriter, r *http.Request) {
-	w.Header().Set("Content-Type", "application/json")
-
-	if r.Method != "POST" {
-		w.WriteHeader(http.StatusMethodNotAllowed)
-		json.NewEncoder(w).Encode(EncodeResponse{Success: false, Error: "Method not allowed"})
-		return
-	}
-
-	// Check content length
-	if r.ContentLength > MAX_BODY_SIZE {
-		w.WriteHeader(http.StatusRequestEntityTooLarge)
-		json.NewEncoder(w).Encode(EncodeResponse{Success: false, Error: "Request body too large (max 10MB)"})
-		return
-	}
-	r.Body = http.MaxBytesReader(w, r.Body, MAX_BODY_SIZE)
-
-	var req EncodeRequest
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		w.WriteHeader(http.StatusBadRequest)
-		json.NewEncoder(w).Encode(EncodeResponse{Success: false, Error: "Invalid JSON"})
-		return
-	}
-
-	start := time.Now()
-
-	value := fromJsonSafe(req.Value)
-	bytes, err := cbor.Marshal(value)
-	if err != nil {
-		json.NewEncoder(w).Encode(EncodeResponse{Success: false, Error: err.Error()})
-		return
-	}
-
-	duration := float64(time.Since(start).Nanoseconds()) / 1_000_000
-
-	json.NewEncoder(w).Encode(EncodeResponse{
-		Success:    true,
-		Hex:        hex.EncodeToString(bytes),
-		DurationMs: duration,
-	})
-}
-
 func main() {
-	http.HandleFunc("/health", healthHandler)
-	http.HandleFunc("/decode", decodeHandler)
-	http.HandleFunc("/encode", encodeHandler)
-
-	log.Printf("CBOR test container (%s %s) listening on port %s\n", LIBRARY_NAME, LIBRARY_VERSION, PORT)
-	log.Fatal(http.ListenAndServe(PORT, nil))
+	version := "unknown"
+	if info, ok := debug.ReadBuildInfo(); ok {
+		for _, d := range info.Deps {
+			if d.Path == "github.com/fxamacker/cbor/v2" {
+				version = d.Version
+			}
+		}
+	}
+	dec, err := (cbor.DecOptions{MaxNestedLevels: 100, MapKeyByteString: cbor.MapKeyByteStringAllowed}).DecMode()
+	if err != nil {
+		log.Fatal(err)
+	}
+	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		send := func(v interface{}) { json.NewEncoder(w).Encode(v) }
+		fail := func(code string, e interface{}) {
+			send(item{"success": false, "error": item{"code": code, "message": fmt.Sprint(e)}})
+		}
+		defer func() {
+			if e := recover(); e != nil {
+				code := "codec_error"
+				if strings.Contains(fmt.Sprint(e), "adapter_limitation") {
+					code = "adapter_limitation"
+				}
+				fail(code, e)
+			}
+		}()
+		if r.URL.Path == "/health" {
+			send(item{"status": "ok", "protocolVersion": 3, "library": "fxamacker-cbor", "version": version, "runtime": runtime.Version(), "profiles": []string{"permissive"}, "operations": []string{"decode", "encode", "roundtrip", "byte-roundtrip", "deterministic"}, "fidelity": "Native Go values; automatic known tags, nil undefined and native map equality may lose distinctions"})
+			return
+		}
+		r.Body = http.MaxBytesReader(w, r.Body, 10*1024*1024)
+		var data item
+		if e := json.NewDecoder(r.Body).Decode(&data); e != nil {
+			fail("bridge_error", e)
+			return
+		}
+		if p, _ := data["profile"].(string); p != "" && p != "permissive" {
+			fail("unsupported", "unsupported profile")
+			return
+		}
+		if r.URL.Path == "/decode" {
+			b, e := hex.DecodeString(data["hex"].(string))
+			if e != nil {
+				fail("malformed", e)
+				return
+			}
+			var v interface{}
+			if e = dec.Unmarshal(b, &v); e != nil {
+				fail("invalid", e)
+				return
+			}
+			send(item{"success": true, "result": typed(v)})
+			return
+		}
+		if r.URL.Path == "/encode" {
+			v, e := native(data["value"])
+			if e != nil {
+				fail("adapter_limitation", e)
+				return
+			}
+			enc, _ := cbor.EncOptions{}.EncMode()
+			if opt, ok := data["options"].(map[string]interface{}); ok && opt["canonical"] == true {
+				enc, _ = cbor.CoreDetEncOptions().EncMode()
+			}
+			b, e := enc.Marshal(v)
+			if e != nil {
+				fail("invalid", e)
+				return
+			}
+			send(item{"success": true, "hex": hex.EncodeToString(b)})
+			return
+		}
+		fail("unsupported", "unknown operation")
+	})
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
+	log.Fatal(http.ListenAndServe(":"+port, nil))
 }

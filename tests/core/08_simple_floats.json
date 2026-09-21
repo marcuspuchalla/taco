@@ -1,332 +1,1089 @@
 {
-  "category": "simple-floats",
-  "description": "RFC 8949 Major Type 7: Simple Values and Floats",
-  "version": "1.0",
+  "schemaVersion": 3,
   "testCases": [
     {
-      "id": "simple-false",
+      "schemaVersion": 3,
+      "id": "simple-false/decode",
       "category": "simple-floats",
       "description": "Simple value: false",
       "inputHex": "f4",
-      "expectedOutput": false,
-      "diagnosticNotation": "false",
-      "shouldSucceed": true,
-      "complexity": "trivial",
-      "tags": [
-        "boolean",
-        "simple"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
       ],
-      "rfcSection": "3.3",
-      "cardanoRelevance": "Boolean values in Plutus Data"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "2017ff3461395672aa0aa4f64894fd2f95a4b120e2690e8951656d79adc2eed2",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 20
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "simple-true",
+      "schemaVersion": 3,
+      "id": "simple-false/roundtrip",
+      "category": "simple-floats",
+      "description": "Simple value: false",
+      "inputHex": "f4",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "2017ff3461395672aa0aa4f64894fd2f95a4b120e2690e8951656d79adc2eed2",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 20
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "simple-true/decode",
       "category": "simple-floats",
       "description": "Simple value: true",
       "inputHex": "f5",
-      "expectedOutput": true,
-      "diagnosticNotation": "true",
-      "shouldSucceed": true,
-      "complexity": "trivial",
-      "tags": [
-        "boolean",
-        "simple"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
       ],
-      "rfcSection": "3.3"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "27abdeddfe8503496adeb623466caa47da5f63abd2bc6fa19f6cfcb73ecfed70",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "simple-null",
+      "schemaVersion": 3,
+      "id": "simple-true/roundtrip",
+      "category": "simple-floats",
+      "description": "Simple value: true",
+      "inputHex": "f5",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "27abdeddfe8503496adeb623466caa47da5f63abd2bc6fa19f6cfcb73ecfed70",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "simple-null/decode",
       "category": "simple-floats",
       "description": "Simple value: null",
       "inputHex": "f6",
-      "expectedOutput": null,
-      "diagnosticNotation": "null",
-      "shouldSucceed": true,
-      "complexity": "trivial",
-      "tags": [
-        "null",
-        "simple"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
       ],
-      "rfcSection": "3.3"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "b0b2988b6bbe724bacda5e9e524736de0bc7dae41c46b4213c50e1d35d4e5f13",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 22
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "simple-undefined",
+      "schemaVersion": 3,
+      "id": "simple-null/roundtrip",
+      "category": "simple-floats",
+      "description": "Simple value: null",
+      "inputHex": "f6",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "b0b2988b6bbe724bacda5e9e524736de0bc7dae41c46b4213c50e1d35d4e5f13",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 22
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "simple-undefined/decode",
       "category": "simple-floats",
       "description": "Simple value: undefined",
       "inputHex": "f7",
-      "diagnosticNotation": "undefined",
-      "shouldSucceed": true,
-      "complexity": "trivial",
-      "tags": [
-        "undefined",
-        "simple"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
       ],
-      "rfcSection": "3.3"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "50868f20258bbc9cce0da2719e8654c108733dd2f663b8737c574ec0ead93eb3",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 23
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "float16-zero",
+      "schemaVersion": 3,
+      "id": "simple-undefined/roundtrip",
+      "category": "simple-floats",
+      "description": "Simple value: undefined",
+      "inputHex": "f7",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "50868f20258bbc9cce0da2719e8654c108733dd2f663b8737c574ec0ead93eb3",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 23
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "float16-zero/decode",
       "category": "simple-floats",
       "description": "Float16: 0.0",
       "inputHex": "f90000",
-      "expectedOutput": 0,
-      "diagnosticNotation": "0.0",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "float16",
-        "float"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
       ],
-      "rfcSection": "3.3"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "3c213998cb56b97b31168d9dce02d084fb5f5103caef41fb6dc375f593749a7d",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "0"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "float16-one",
+      "schemaVersion": 3,
+      "id": "float16-zero/roundtrip",
+      "category": "simple-floats",
+      "description": "Float16: 0.0",
+      "inputHex": "f90000",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "3c213998cb56b97b31168d9dce02d084fb5f5103caef41fb6dc375f593749a7d",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "0"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "float16-one/decode",
       "category": "simple-floats",
       "description": "Float16: 1.0",
       "inputHex": "f93c00",
-      "expectedOutput": 1,
-      "diagnosticNotation": "1.0",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "float16",
-        "float"
-      ]
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "d823dcdc2d6aaab28aef32ce978988f5108ff31130f79d7f77117826d2cebc15",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "1"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "float16-half",
+      "schemaVersion": 3,
+      "id": "float16-one/roundtrip",
+      "category": "simple-floats",
+      "description": "Float16: 1.0",
+      "inputHex": "f93c00",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "d823dcdc2d6aaab28aef32ce978988f5108ff31130f79d7f77117826d2cebc15",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "1"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "float16-half/decode",
       "category": "simple-floats",
       "description": "Float16: 0.5",
       "inputHex": "f93800",
-      "expectedOutput": 0.5,
-      "diagnosticNotation": "0.5",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "float16",
-        "float"
-      ]
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "064e4df3a90b3e9be1a6725f70cdc2b5babac97959213573afd96fcf2467bae7",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "0.5"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "float16-infinity",
+      "schemaVersion": 3,
+      "id": "float16-half/roundtrip",
+      "category": "simple-floats",
+      "description": "Float16: 0.5",
+      "inputHex": "f93800",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "064e4df3a90b3e9be1a6725f70cdc2b5babac97959213573afd96fcf2467bae7",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "0.5"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "float16-infinity/decode",
       "category": "simple-floats",
       "description": "Float16: Infinity",
       "inputHex": "f97c00",
-      "expectedOutput": null,
-      "diagnosticNotation": "Infinity",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "float16",
-        "float",
-        "special",
-        "infinity"
-      ]
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "33198540d806815f249ae78851dafcb865dbff2fdae12608808a95fdd68a9857",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "Infinity"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "float16-neg-infinity",
+      "schemaVersion": 3,
+      "id": "float16-infinity/roundtrip",
+      "category": "simple-floats",
+      "description": "Float16: Infinity",
+      "inputHex": "f97c00",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "33198540d806815f249ae78851dafcb865dbff2fdae12608808a95fdd68a9857",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "Infinity"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "float16-neg-infinity/decode",
       "category": "simple-floats",
       "description": "Float16: -Infinity",
       "inputHex": "f9fc00",
-      "expectedOutput": null,
-      "diagnosticNotation": "-Infinity",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "float16",
-        "float",
-        "special",
-        "infinity"
-      ]
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "737f0b59f0006eb69b6d9ed56efe6df7667fe1c0921ad3097a76cb2e86a847b2",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "-Infinity"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "float16-nan",
+      "schemaVersion": 3,
+      "id": "float16-neg-infinity/roundtrip",
+      "category": "simple-floats",
+      "description": "Float16: -Infinity",
+      "inputHex": "f9fc00",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "737f0b59f0006eb69b6d9ed56efe6df7667fe1c0921ad3097a76cb2e86a847b2",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "-Infinity"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "float16-nan/decode",
       "category": "simple-floats",
       "description": "Float16: NaN",
       "inputHex": "f97e00",
-      "expectedOutput": null,
-      "diagnosticNotation": "NaN",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "float16",
-        "float",
-        "special",
-        "nan"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
       ],
-      "notes": "NaN is special - NaN !== NaN in comparisons"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "510364a22f07e10b06ba37c25de66e4b549ed7a63394eb73388b36d8deed536a",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "nan:0:9223372036854775808"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "float32-pi",
+      "schemaVersion": 3,
+      "id": "float16-nan/roundtrip",
       "category": "simple-floats",
-      "description": "Float32: π (3.14159265...)",
-      "inputHex": "fa40490fdb",
-      "expectedOutput": 3.141592653589793,
-      "diagnosticNotation": "3.141592653589793",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "float32",
-        "float"
-      ]
+      "description": "Float16: NaN",
+      "inputHex": "f97e00",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "510364a22f07e10b06ba37c25de66e4b549ed7a63394eb73388b36d8deed536a",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "nan:0:9223372036854775808"
+        }
+      },
+      "operation": "roundtrip"
     },
     {
-      "id": "float32-infinity",
+      "schemaVersion": 3,
+      "id": "float32-pi/decode",
+      "category": "simple-floats",
+      "description": "Float32: π as float32 (3.1415927410125732)",
+      "inputHex": "fa40490fdb",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "b06a8564efb745350f3e1065c675f6a0a0dd64123ddf303f57c8148192c1ec80",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "3.1415927410125732"
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "float32-pi/roundtrip",
+      "category": "simple-floats",
+      "description": "Float32: π as float32 (3.1415927410125732)",
+      "inputHex": "fa40490fdb",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "b06a8564efb745350f3e1065c675f6a0a0dd64123ddf303f57c8148192c1ec80",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "3.1415927410125732"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "float32-infinity/decode",
       "category": "simple-floats",
       "description": "Float32: Infinity",
       "inputHex": "fa7f800000",
-      "expectedOutput": null,
-      "diagnosticNotation": "Infinity",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "float32",
-        "float",
-        "special",
-        "infinity"
-      ]
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "a0554292322833d0517a18b8f52b95705aa524225143bf74d3071a4999b0ac3d",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "Infinity"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "float32-nan",
+      "schemaVersion": 3,
+      "id": "float32-infinity/roundtrip",
+      "category": "simple-floats",
+      "description": "Float32: Infinity",
+      "inputHex": "fa7f800000",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "a0554292322833d0517a18b8f52b95705aa524225143bf74d3071a4999b0ac3d",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "Infinity"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "float32-nan/decode",
       "category": "simple-floats",
       "description": "Float32: NaN",
       "inputHex": "fa7fc00000",
-      "expectedOutput": null,
-      "diagnosticNotation": "NaN",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "float32",
-        "float",
-        "special",
-        "nan"
-      ]
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "b2daee8371a0a6e62f1300611e5950fcbddea44e9ead56c738db3cc4382102fd",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "nan:0:9223372036854775808"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "float64-e",
+      "schemaVersion": 3,
+      "id": "float32-nan/roundtrip",
+      "category": "simple-floats",
+      "description": "Float32: NaN",
+      "inputHex": "fa7fc00000",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "b2daee8371a0a6e62f1300611e5950fcbddea44e9ead56c738db3cc4382102fd",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "nan:0:9223372036854775808"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "float64-e/decode",
       "category": "simple-floats",
       "description": "Float64: e (2.71828...)",
       "inputHex": "fb4005bf0a8b145769",
-      "expectedOutput": 2.718281828459045,
-      "diagnosticNotation": "2.718281828459045",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "float64",
-        "float"
-      ]
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "35a3c31f53cf8e33eafd229eb2c19dec966c46d4e568d33e9773dc3862c4d9c5",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "2.718281828459045"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "float64-max",
+      "schemaVersion": 3,
+      "id": "float64-e/roundtrip",
+      "category": "simple-floats",
+      "description": "Float64: e (2.71828...)",
+      "inputHex": "fb4005bf0a8b145769",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "35a3c31f53cf8e33eafd229eb2c19dec966c46d4e568d33e9773dc3862c4d9c5",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "2.718281828459045"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "float64-max/decode",
       "category": "simple-floats",
       "description": "Float64: Maximum finite value",
       "inputHex": "fb7fefffffffffffff",
-      "expectedOutput": 1.7976931348623157e+308,
-      "diagnosticNotation": "1.7976931348623157e+308",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "float64",
-        "float",
-        "boundary",
-        "max"
-      ]
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "3be3b569369f36dbf0ec9bd024b62c57d871d9aa8d08cb17279d7d74eeae5a67",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "1.7976931348623157e+308"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "float64-min-positive",
+      "schemaVersion": 3,
+      "id": "float64-max/roundtrip",
+      "category": "simple-floats",
+      "description": "Float64: Maximum finite value",
+      "inputHex": "fb7fefffffffffffff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "3be3b569369f36dbf0ec9bd024b62c57d871d9aa8d08cb17279d7d74eeae5a67",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "1.7976931348623157e+308"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "float64-min-positive/decode",
       "category": "simple-floats",
       "description": "Float64: Minimum positive normal value",
       "inputHex": "fb0010000000000000",
-      "expectedOutput": 2.2250738585072014e-308,
-      "diagnosticNotation": "2.2250738585072014e-308",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "float64",
-        "float",
-        "boundary",
-        "min"
-      ]
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "0ba84dc858904d5bd74cce90206172cd421b6dfd32d2acc4607dc2d39f117284",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "2.2250738585072014e-308"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "float64-infinity",
+      "schemaVersion": 3,
+      "id": "float64-min-positive/roundtrip",
+      "category": "simple-floats",
+      "description": "Float64: Minimum positive normal value",
+      "inputHex": "fb0010000000000000",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "0ba84dc858904d5bd74cce90206172cd421b6dfd32d2acc4607dc2d39f117284",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "2.2250738585072014e-308"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "float64-infinity/decode",
       "category": "simple-floats",
       "description": "Float64: Infinity",
       "inputHex": "fb7ff0000000000000",
-      "expectedOutput": null,
-      "diagnosticNotation": "Infinity",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "float64",
-        "float",
-        "special",
-        "infinity"
-      ]
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "6cdec179976a412f59a2f158ccd5a8d85755b1a00f5975264510030c3f2426c4",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "Infinity"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "float64-neg-infinity",
+      "schemaVersion": 3,
+      "id": "float64-infinity/roundtrip",
+      "category": "simple-floats",
+      "description": "Float64: Infinity",
+      "inputHex": "fb7ff0000000000000",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "6cdec179976a412f59a2f158ccd5a8d85755b1a00f5975264510030c3f2426c4",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "Infinity"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "float64-neg-infinity/decode",
       "category": "simple-floats",
       "description": "Float64: -Infinity",
       "inputHex": "fbfff0000000000000",
-      "expectedOutput": null,
-      "diagnosticNotation": "-Infinity",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "float64",
-        "float",
-        "special",
-        "infinity"
-      ]
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "e539158e5cc0c246cbc3fdbef808ec59a2f7f45e939ec45c53f4ce01e0a0a49f",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "-Infinity"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "float64-nan",
+      "schemaVersion": 3,
+      "id": "float64-neg-infinity/roundtrip",
+      "category": "simple-floats",
+      "description": "Float64: -Infinity",
+      "inputHex": "fbfff0000000000000",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "e539158e5cc0c246cbc3fdbef808ec59a2f7f45e939ec45c53f4ce01e0a0a49f",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "-Infinity"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "float64-nan/decode",
       "category": "simple-floats",
       "description": "Float64: NaN",
       "inputHex": "fb7ff8000000000000",
-      "expectedOutput": null,
-      "diagnosticNotation": "NaN",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "float64",
-        "float",
-        "special",
-        "nan"
-      ]
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "c7a0b2fb24a887e3b99385cc27fd23546d12a29b9e719f532e039a16acaeef07",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "nan:0:9223372036854775808"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "break-code-invalid",
+      "schemaVersion": 3,
+      "id": "float64-nan/roundtrip",
+      "category": "simple-floats",
+      "description": "Float64: NaN",
+      "inputHex": "fb7ff8000000000000",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "c7a0b2fb24a887e3b99385cc27fd23546d12a29b9e719f532e039a16acaeef07",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "float",
+          "value": "nan:0:9223372036854775808"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "break-code-invalid/decode",
       "category": "simple-floats",
       "description": "Invalid: Break code (0xFF) outside indefinite context",
       "inputHex": "ff",
-      "expectedOutput": null,
-      "diagnosticNotation": "<invalid>",
-      "shouldSucceed": false,
-      "errorType": "break-misuse",
-      "complexity": "simple",
-      "tags": [
-        "malformed",
-        "negative-test",
-        "break"
-      ]
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operation": "decode"
     },
     {
-      "id": "simple-reserved",
+      "schemaVersion": 3,
+      "id": "simple-reserved/decode",
       "category": "simple-floats",
       "description": "Invalid: Reserved simple value 31",
-      "inputHex": "f8 1f",
-      "expectedOutput": null,
-      "diagnosticNotation": "<invalid>",
-      "shouldSucceed": false,
-      "errorType": "invalid-simple",
-      "complexity": "simple",
-      "tags": [
-        "malformed",
-        "negative-test",
-        "reserved"
+      "inputHex": "f81f",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.simple-floats"
       ],
-      "notes": "Simple values 0-19 in one-byte extension are reserved"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.3",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "57f69a787ef677737366ff5b246c4da9b3db0ffb355b9c57597de912ef824213",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operation": "decode"
     }
   ]
 }

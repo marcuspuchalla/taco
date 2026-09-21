@@ -7,89 +7,65 @@ require 'cbor'
 
 PORT = 8080
 LIBRARY_NAME = 'cbor-ruby'
-LIBRARY_VERSION = '0.5.9.8'
+LIBRARY_VERSION = Gem.loaded_specs.fetch('cbor').version.to_s
 MAX_BODY_SIZE = 10 * 1024 * 1024 # 10MB limit
+class NativeOutputError < StandardError; end
+
+def typed(type,value)
+  {'type'=>type,'value'=>value}
+end
 
 def to_json_safe(value)
   case value
-  when nil
-    nil
-  when true, false
-    value
-  when Integer
-    if value > 9007199254740991 || value < -9007199254740991
-      value.to_s
-    else
-      value
-    end
+  when nil then typed('simple',22)
+  when true then typed('simple',21)
+  when false then typed('simple',20)
+  when Integer then typed('integer',value.to_s)
   when Float
+    text = value.to_s
     if value.nan?
-      { '__cbor_float__' => 'NaN' }
-    elsif value.infinite? == 1
-      { '__cbor_float__' => 'Infinity' }
-    elsif value.infinite? == -1
-      { '__cbor_float__' => '-Infinity' }
-    else
-      value
+      bits=[value].pack('G').unpack1('Q>');text="nan:#{bits >> 63}:#{(bits & ((1 << 52)-1)) << 12}"
+    elsif value.infinite? then text=value > 0 ? 'Infinity' : '-Infinity'
+    elsif value.zero? && 1.0/value < 0 then text='-0'
     end
+    typed('float',text)
   when String
-    if value.encoding == Encoding::ASCII_8BIT || value.encoding == Encoding::BINARY
-      { '__cbor_bytes__' => value.unpack1('H*') }
-    else
-      value.force_encoding('UTF-8')
-    end
-  when Array
-    value.map { |v| to_json_safe(v) }
-  when Hash
-    result = {}
-    value.each do |k, v|
-      key_str = k.is_a?(String) ? k : to_json_safe(k).to_json
-      result[key_str] = to_json_safe(v)
-    end
-    result
-  when CBOR::Tagged
-    {
-      '__cbor_tag__' => value.tag,
-      '__cbor_value__' => to_json_safe(value.value)
-    }
+    value.encoding == Encoding::BINARY ? typed('bytes',value.unpack1('H*')) : typed('text',value)
+  when Array then typed('array',value.map{|v|to_json_safe(v)})
+  when Hash then typed('map',value.map{|k,v|[to_json_safe(k),to_json_safe(v)]})
+  when CBOR::Tagged then {'type'=>'tag','tag'=>value.tag.to_s,'value'=>to_json_safe(value.value)}
   when CBOR::Simple
-    case value.value
-    when 22
-      nil
-    when 23
-      { '__cbor_undefined__' => true }
-    else
-      value.value
-    end
-  else
-    value.to_s
+    raise NativeOutputError, 'Native decoder accepted a reserved CBOR simple value' if (24..31).include?(value.value)
+    typed('simple',value.value)
+  else raise ArgumentError,"Unsupported native value #{value.class}"
   end
 end
 
-def from_json_safe(value)
-  case value
-  when nil
-    nil
-  when Hash
-    if value.key?('__cbor_bytes__')
-      [value['__cbor_bytes__']].pack('H*')
-    elsif value.key?('__cbor_float__')
-      case value['__cbor_float__']
-      when 'NaN' then Float::NAN
-      when 'Infinity' then Float::INFINITY
-      when '-Infinity' then -Float::INFINITY
-      end
-    elsif value.key?('__cbor_undefined__')
-      CBOR::Simple.new(23)
-    else
-      result = {}
-      value.each { |k, v| result[k] = from_json_safe(v) }
-      result
+def from_json_safe(item)
+  value=item.fetch('value')
+  case item.fetch('type')
+  when 'integer' then Integer(value,10)
+  when 'float'
+    if value.start_with?('nan:')
+      _,sign,payload=value.split(':');[(sign.to_i << 63)|(2047 << 52)|(payload.to_i >> 12)].pack('Q>').unpack1('G')
+    elsif value=='NaN' then Float::NAN
+    elsif value=='Infinity' then Float::INFINITY
+    elsif value=='-Infinity' then -Float::INFINITY
+    else Float(value)
     end
-  when Array
-    value.map { |v| from_json_safe(v) }
-  else
-    value
+  when 'bytes' then [value].pack('H*').force_encoding(Encoding::BINARY)
+  when 'text' then value.encode(Encoding::UTF_8)
+  when 'array' then value.map{|v|from_json_safe(v)}
+  when 'map' then value.to_h{|k,v|[from_json_safe(k),from_json_safe(v)]}
+  when 'tag' then CBOR::Tagged.new(Integer(item.fetch('tag'),10),from_json_safe(value))
+  when 'simple'
+    case value
+    when 20 then false
+    when 21 then true
+    when 22 then nil
+    else CBOR::Simple.new(value)
+    end
+  else raise ArgumentError,'Unsupported protocol type'
   end
 end
 
@@ -97,7 +73,8 @@ def handle_health
   {
     status: 'ok',
     library: LIBRARY_NAME,
-    version: LIBRARY_VERSION,
+    version: Gem.loaded_specs.fetch('cbor').version.to_s,
+    protocolVersion: 3, runtime: RUBY_VERSION, profiles: ['permissive'], operations: ['decode','encode','roundtrip','byte-roundtrip'], fidelity: 'Native Ruby strings, numbers, tags and hash keys; native duplicate policy',
     language: 'ruby'
   }
 end
@@ -111,9 +88,11 @@ def handle_decode(body)
   start_time = Process.clock_gettime(Process::CLOCK_MONOTONIC)
 
   begin
+    origin = 'codec'
     bytes = [hex].pack('H*')
     decoded = CBOR.decode(bytes)
     duration = (Process.clock_gettime(Process::CLOCK_MONOTONIC) - start_time) * 1000
+    origin = 'conversion'
 
     {
       success: true,
@@ -121,7 +100,8 @@ def handle_decode(body)
       duration_ms: duration
     }
   rescue => e
-    { success: false, error: e.message }
+    code = e.is_a?(NativeOutputError) ? 'codec_error' : origin == 'conversion' ? 'adapter_limitation' : e.is_a?(CBOR::StackError) ? 'resource_limit' : (e.is_a?(CBOR::MalformedFormatError) || e.is_a?(EOFError)) ? 'malformed' : e.is_a?(CBOR::TypeError) ? 'invalid' : 'codec_error'
+    { success: false, error: { code: code, native_exception: e.class.to_s, message: e.message } }
   end
 end
 
@@ -133,7 +113,9 @@ def handle_encode(body)
   start_time = Process.clock_gettime(Process::CLOCK_MONOTONIC)
 
   begin
+    origin = 'conversion'
     value = from_json_safe(body['value'])
+    origin = 'codec'
     encoded = CBOR.encode(value)
     duration = (Process.clock_gettime(Process::CLOCK_MONOTONIC) - start_time) * 1000
 
@@ -143,7 +125,7 @@ def handle_encode(body)
       duration_ms: duration
     }
   rescue => e
-    { success: false, error: e.message }
+    { success: false, error: { code: origin == 'conversion' ? 'adapter_limitation' : 'codec_error', message: "#{e.class}: #{e.message}" } }
   end
 end
 
@@ -172,7 +154,12 @@ def parse_http_request(client)
 end
 
 def send_response(client, status, body)
-  json = body.to_json
+  begin
+    json = JSON.generate(body, max_nesting: 2048)
+  rescue JSON::GeneratorError => error
+    status = 200
+    json = JSON.generate({ success: false, error: { code: 'codec_error', origin: 'native-output', message: error.message } })
+  end
   response = "HTTP/1.1 #{status} OK\r\n"
   response += "Content-Type: application/json\r\n"
   response += "Content-Length: #{json.bytesize}\r\n"
@@ -200,12 +187,12 @@ loop do
     when ['GET', '/health']
       send_response(client, 200, handle_health)
     when ['POST', '/decode']
-      body = JSON.parse(request[:body]) rescue {}
+      body = JSON.parse(request[:body], max_nesting: 2048) rescue {}
       result = handle_decode(body)
       status = result[:success] == false && !body.key?('hex') ? 400 : 200
       send_response(client, status, result)
     when ['POST', '/encode']
-      body = JSON.parse(request[:body]) rescue {}
+      body = JSON.parse(request[:body], max_nesting: 2048) rescue {}
       result = handle_encode(body)
       status = result[:success] == false && !body.key?('value') ? 400 : 200
       send_response(client, status, result)

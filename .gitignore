@@ -1,6 +1,6 @@
 # Dependencies
 node_modules/
-package-lock.json
+!package-lock.json
 !docker/containers/**/package-lock.json
 
 # Build outputs
@@ -63,3 +63,9 @@ coverage/
 
 # Claude development guidelines (internal use)
 CLAUDE.md
+
+# Native build caches; lockfiles and adapter sources remain reviewable.
+docker/containers/**/target/
+docker/containers/**/vendor/
+docker/containers/**/obj/
+docker/containers/**/bin/

@@ -1,0 +1,852 @@
+{
+  "schemaVersion": 3,
+  "testCases": [
+    {
+      "schemaVersion": 3,
+      "id": "nint-001",
+      "category": "negative-integers",
+      "description": "Maximum value: -1",
+      "inputHex": "20",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.negative-integers"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "-1"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "nint-002",
+      "category": "negative-integers",
+      "description": "Value: -2",
+      "inputHex": "21",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.negative-integers"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "bb7208bc9b5d7c04f1236a82a0093a5e33f40423d5ba8d4266f7092c3ba43b62",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "-2"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "nint-010",
+      "category": "negative-integers",
+      "description": "Value: -10",
+      "inputHex": "29",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.negative-integers"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "ba5ec51d07a4ac0e951608704431d59a02b21a4e951acc10505a8dc407c501ee",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "-10"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "nint-024",
+      "category": "negative-integers",
+      "description": "Minimum single-byte encoding: -24",
+      "inputHex": "37",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.negative-integers"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "-24"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "nint-025",
+      "category": "negative-integers",
+      "description": "Maximum two-byte encoding start: -25",
+      "inputHex": "3818",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.negative-integers"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "dd7baa54409c052850ed2e03e586086bfed37a275ae4aee888711cd7c46bc91f",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "-25"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "nint-100",
+      "category": "negative-integers",
+      "description": "Value: -100",
+      "inputHex": "3863",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.negative-integers"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "8afde23c6889fde007e74871494b3b985f3778a96e55c7b575367a84c74b8e97",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "-100"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "nint-256",
+      "category": "negative-integers",
+      "description": "Maximum uint8 negative: -256",
+      "inputHex": "38ff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.negative-integers"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "c34bbb2a6569bad93a2784738eea7aa01db2d1714a1947cbc81117658167fe76",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "-256"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "nint-257",
+      "category": "negative-integers",
+      "description": "Minimum three-byte encoding: -257",
+      "inputHex": "390100",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.negative-integers"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "778fbefd4ff46506f151117b4b4bfa3a7134e2990d804d083f386cd1ff6eeead",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "-257"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "nint-1000",
+      "category": "negative-integers",
+      "description": "Value: -1000",
+      "inputHex": "3903e7",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.negative-integers"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "e12267a8ecaa88c6f81071b963362422fff3245dee5510801dbf23768c9c4d4c",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "-1000"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "nint-65536",
+      "category": "negative-integers",
+      "description": "Maximum uint16 negative: -65536",
+      "inputHex": "39ffff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.negative-integers"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "bb85b676802f80fc4fb93efe7c9e6bdb8c41b1be118adb53853ad0b00697e765",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "-65536"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "nint-65537",
+      "category": "negative-integers",
+      "description": "Minimum five-byte encoding: -65537",
+      "inputHex": "3a00010000",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.negative-integers"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "33174ca8e8e022841e6977741a249663ef3683f3d587a24afdc85d9d6fb801ea",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "-65537"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "nint-1000000",
+      "category": "negative-integers",
+      "description": "Negative one million: -1000000",
+      "inputHex": "3a000f423f",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.negative-integers"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "7f56847671413140abaafa026e39c5f63cd864fcb88680dd88675f72a8b2503e",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "-1000000"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "nint-4294967296",
+      "category": "negative-integers",
+      "description": "Maximum uint32 negative: -4294967296",
+      "inputHex": "3affffffff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.negative-integers"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "80a46548fe92debff084e322d6caa952b772f7cd173e6f01858268b0b801ea37",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "-4294967296"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "nint-4294967297",
+      "category": "negative-integers",
+      "description": "Minimum nine-byte encoding: -4294967297",
+      "inputHex": "3b0000000100000000",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.negative-integers"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "1e1576cf957799ec3a6009e785b96d0e5b1df789860c1226ecac8e4a22df0421",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "-4294967297"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "nint-9007199254740992",
+      "category": "negative-integers",
+      "description": "Beyond JavaScript safe integer: -9007199254740992",
+      "inputHex": "3b001fffffffffffff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.negative-integers"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "53b025207dc9d3fdfd7fafedf3345600de4527b7798a16671f1b4da35e6d4b53",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "-9007199254740992"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "nint-18446744073709551616",
+      "category": "negative-integers",
+      "description": "Maximum int64: -18446744073709551616",
+      "inputHex": "3bffffffffffffffff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.negative-integers"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "fe8908232e288502601792e108c3d65f2aa3b2b226090851b224aee4175f020c",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "-18446744073709551616"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "nint-power-of-2-8",
+      "category": "negative-integers",
+      "description": "Negative power of 2: -256",
+      "inputHex": "38ff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.negative-integers"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "c34bbb2a6569bad93a2784738eea7aa01db2d1714a1947cbc81117658167fe76",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "-256"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "nint-power-of-2-16",
+      "category": "negative-integers",
+      "description": "Negative power of 2: -65536",
+      "inputHex": "39ffff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.negative-integers"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "bb85b676802f80fc4fb93efe7c9e6bdb8c41b1be118adb53853ad0b00697e765",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "-65536"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "nint-non-canonical-24-as-1",
+      "category": "negative-integers",
+      "description": "Non-canonical: -1 encoded with 1 extra byte",
+      "inputHex": "3800",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.negative-integers"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "0c59629d81806b2b169bcd633f8a9cb7da43a8d692dbc95bc201d0f5cf5e08d5",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "-1"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "nint-non-canonical-24-as-24",
+      "category": "negative-integers",
+      "description": "Non-canonical: -24 encoded with 1 extra byte",
+      "inputHex": "3817",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.negative-integers"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "26e381db899439807f0d27a68b7745f19771357c0f98f6bb226fae6803dc4ace",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "-24"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "nint-non-canonical-25-as-256",
+      "category": "negative-integers",
+      "description": "Non-canonical: -256 encoded with 2 extra bytes",
+      "inputHex": "3900ff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.negative-integers"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "c1de80bcfef8091cc1a2647ce24089454d5f2bc31893333403c73fde9e9b842c",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "-256"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "nint-reserved-info-28",
+      "category": "negative-integers",
+      "description": "Invalid: Reserved additional info 28",
+      "inputHex": "3c",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.negative-integers"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "dabd3aff769f07eb2965401eb029974ebba3407afd02b26ddb564ea5f8efae72",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "nint-reserved-info-29",
+      "category": "negative-integers",
+      "description": "Invalid: Reserved additional info 29",
+      "inputHex": "3d",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.negative-integers"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "380918b946a526640a40df5dced6516794f3d97bbd9e6bb553d037c4439f31c3",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "nint-reserved-info-30",
+      "category": "negative-integers",
+      "description": "Invalid: Reserved additional info 30",
+      "inputHex": "3e",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.negative-integers"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "62b67e1f685b7fef51102005dddd27774be3fee38c42965c53aab035d0b6b221",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "nint-truncated-24",
+      "category": "negative-integers",
+      "description": "Truncated: Additional info 24 without following byte",
+      "inputHex": "38",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.negative-integers"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "nint-truncated-25",
+      "category": "negative-integers",
+      "description": "Truncated: Additional info 25 with only 1 byte",
+      "inputHex": "3901",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.negative-integers"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "c4ee513586cffccc932fd0a6a617fe0015dfdd58da3007fb3b008cf01f3c66d0",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "nint-truncated-26",
+      "category": "negative-integers",
+      "description": "Truncated: Additional info 26 with only 2 bytes",
+      "inputHex": "3a0001",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.negative-integers"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "a34ea5a73fcc2db6922f8e1ffceff6db83a4bf9113e8f6b58289c0226bfdba0e",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "nint-truncated-27",
+      "category": "negative-integers",
+      "description": "Truncated: Additional info 27 with only 4 bytes",
+      "inputHex": "3b00000001",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.negative-integers"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "2a1b299f59ef321aace74748ad4258b83ebc4697b7b831050d8d66ac1c24fc7d",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    }
+  ]
+}

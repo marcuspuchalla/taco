@@ -1,0 +1,3709 @@
+{
+  "schemaVersion": 3,
+  "testCases": [
+    {
+      "schemaVersion": 3,
+      "id": "provider-tx-20fc94b32bb239c45fa7edec762ce6ddec2cf4d53b7da46cf3313d27cfaf7c69",
+      "description": "Plutus spend with a native asset",
+      "category": "transactions",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "inputHex": "84a900d90102828258203cef4a528c170ad2a1fa160c46d9922f4964e9d206101f876177f316e4ff1cbb008258205a37e5b9fa9f2d537e05db2906518865c284cc5431de297bbbfeecdd019fbb8c02018282583901e72dc270687b721fc5dbd95313940555204b6c04fdc2bd6253995495b0d8d745c76461393e7efb45c2e7baafe0e5053183ed5f1dc0a1b416821a0011b0dea1581c0691b2fecca1ac4f53cb6dfb00b7013e561d1f34403b957cbb5af1faa1454e494748541aa47c96fb8258390162aafdc82e61ec5da503d8da49ef8c643b55fc5407369837d34c9d5eb0d8d745c76461393e7efb45c2e7baafe0e5053183ed5f1dc0a1b4161a17336b70021a0004a8f1081a0bd3a8110b582091e9ca972f64f5470171a8831854238d8c8ce57d9a94877d1595a646c694b1120dd90102818258203cef4a528c170ad2a1fa160c46d9922f4964e9d206101f876177f316e4ff1cbb00108258390162aafdc82e61ec5da503d8da49ef8c643b55fc5407369837d34c9d5eb0d8d745c76461393e7efb45c2e7baafe0e5053183ed5f1dc0a1b4161a17296529111a0006fd6a12d901028182582080a146507156745632e5e4b7ae72944fd67a9cc57cb850e826c30151e825be5600a200d9010281825820669370b9b57fa9f5c092aa7aee994b16d86cb40e7b7fc162f7ea655285a023f1584044a6c9888720fb4fdcd674b42b36f5e0f2d131439826ba3bedb77334c63eb4b920bfd4a91584f56f26a97a3620cf1231508d630fcf3183bf5e08fb9e07cb3c0005a182000182d87980821a000b22871a0a91f809f5f6",
+      "operations": [
+        "decode",
+        "byte-roundtrip"
+      ],
+      "requirementIds": [
+        "cardano.public-transactions"
+      ],
+      "origin": {
+        "kind": "public-transaction",
+        "source": "https://api.koios.rest/api/v1/tx_cbor",
+        "network": "mainnet",
+        "transactionId": "20fc94b32bb239c45fa7edec762ce6ddec2cf4d53b7da46cf3313d27cfaf7c69",
+        "explorerUrl": "https://cardanoscan.io/transaction/20fc94b32bb239c45fa7edec762ce6ddec2cf4d53b7da46cf3313d27cfaf7c69",
+        "retrievedAt": "2026-09-21T10:36:04.015Z",
+        "blockHeight": 13969065,
+        "bytesSha256": "419a6ca32da94e605511ae4fdcd9c9f2a8f20d5f9b2bc4befc61e14b61c94d84",
+        "hashVerifiedBy": [
+          "cardano-serialization-lib 15.0.1",
+          "cardano-multiplatform-lib 6.2.0"
+        ]
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "map",
+              "value": [
+                [
+                  {
+                    "type": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "type": "tag",
+                    "tag": "258",
+                    "value": {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "3cef4a528c170ad2a1fa160c46d9922f4964e9d206101f876177f316e4ff1cbb"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "0"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "5a37e5b9fa9f2d537e05db2906518865c284cc5431de297bbbfeecdd019fbb8c"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "2"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "1"
+                  },
+                  {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "array",
+                        "value": [
+                          {
+                            "type": "bytes",
+                            "value": "01e72dc270687b721fc5dbd95313940555204b6c04fdc2bd6253995495b0d8d745c76461393e7efb45c2e7baafe0e5053183ed5f1dc0a1b416"
+                          },
+                          {
+                            "type": "array",
+                            "value": [
+                              {
+                                "type": "integer",
+                                "value": "1159390"
+                              },
+                              {
+                                "type": "map",
+                                "value": [
+                                  [
+                                    {
+                                      "type": "bytes",
+                                      "value": "0691b2fecca1ac4f53cb6dfb00b7013e561d1f34403b957cbb5af1fa"
+                                    },
+                                    {
+                                      "type": "map",
+                                      "value": [
+                                        [
+                                          {
+                                            "type": "bytes",
+                                            "value": "4e49474854"
+                                          },
+                                          {
+                                            "type": "integer",
+                                            "value": "2759628539"
+                                          }
+                                        ]
+                                      ]
+                                    }
+                                  ]
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "array",
+                        "value": [
+                          {
+                            "type": "bytes",
+                            "value": "0162aafdc82e61ec5da503d8da49ef8c643b55fc5407369837d34c9d5eb0d8d745c76461393e7efb45c2e7baafe0e5053183ed5f1dc0a1b416"
+                          },
+                          {
+                            "type": "integer",
+                            "value": "389245808"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "2"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "305393"
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "8"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "198420497"
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "11"
+                  },
+                  {
+                    "type": "bytes",
+                    "value": "91e9ca972f64f5470171a8831854238d8c8ce57d9a94877d1595a646c694b112"
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "13"
+                  },
+                  {
+                    "type": "tag",
+                    "tag": "258",
+                    "value": {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "3cef4a528c170ad2a1fa160c46d9922f4964e9d206101f876177f316e4ff1cbb"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "0"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "16"
+                  },
+                  {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "bytes",
+                        "value": "0162aafdc82e61ec5da503d8da49ef8c643b55fc5407369837d34c9d5eb0d8d745c76461393e7efb45c2e7baafe0e5053183ed5f1dc0a1b416"
+                      },
+                      {
+                        "type": "integer",
+                        "value": "388588841"
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "17"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "458090"
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "18"
+                  },
+                  {
+                    "type": "tag",
+                    "tag": "258",
+                    "value": {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "80a146507156745632e5e4b7ae72944fd67a9cc57cb850e826c30151e825be56"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "0"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "map",
+              "value": [
+                [
+                  {
+                    "type": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "type": "tag",
+                    "tag": "258",
+                    "value": {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "669370b9b57fa9f5c092aa7aee994b16d86cb40e7b7fc162f7ea655285a023f1"
+                            },
+                            {
+                              "type": "bytes",
+                              "value": "44a6c9888720fb4fdcd674b42b36f5e0f2d131439826ba3bedb77334c63eb4b920bfd4a91584f56f26a97a3620cf1231508d630fcf3183bf5e08fb9e07cb3c00"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "5"
+                  },
+                  {
+                    "type": "map",
+                    "value": [
+                      [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "integer",
+                              "value": "0"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "1"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "tag",
+                              "tag": "121",
+                              "value": {
+                                "type": "array",
+                                "value": []
+                              }
+                            },
+                            {
+                              "type": "array",
+                              "value": [
+                                {
+                                  "type": "integer",
+                                  "value": "729735"
+                                },
+                                {
+                                  "type": "integer",
+                                  "value": "177338377"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "simple",
+              "value": 21
+            },
+            {
+              "type": "simple",
+              "value": 22
+            }
+          ]
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "provider-tx-f3b1b1fd8070ea26c31746e6c5fae3f8e9e141e8c94a937e9751edc6e4e5b275",
+      "description": "ADA payment",
+      "category": "transactions",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "inputHex": "84a400d90102818258206c2e0bb47b079ba2757d16544ae138eabf299fb1e72820bb81b6f93ce6b9f74501018282583901b101acf7e67dd902081cee2cabc38ea9399cd0ef40196854675300cde9bb88e661bf64aaac09b577fe4453fe872af545613715d1a14ce2281a00dbe88682581d61d91ef01b73f3010bb173945cf5417257c00c002715a13052015ab54f1a00666e72021a0002ce52031a0bd3b634a100d90102818258200d197b7eeef1b961962a2911d4b553f0d9c3114b8d3e61de3beb4f39dc348eb058407917a2524f1186e9bb4fe1fcf291a61861fbe0aa7e5e15d2523f7ad45c0637f785deae80f1a397e18b82a218a9a8f7f4830f3ec8404004c8d7b3691ff02a9304f5f6",
+      "operations": [
+        "decode",
+        "byte-roundtrip"
+      ],
+      "requirementIds": [
+        "cardano.public-transactions"
+      ],
+      "origin": {
+        "kind": "public-transaction",
+        "source": "https://api.koios.rest/api/v1/tx_cbor",
+        "network": "mainnet",
+        "transactionId": "f3b1b1fd8070ea26c31746e6c5fae3f8e9e141e8c94a937e9751edc6e4e5b275",
+        "explorerUrl": "https://cardanoscan.io/transaction/f3b1b1fd8070ea26c31746e6c5fae3f8e9e141e8c94a937e9751edc6e4e5b275",
+        "retrievedAt": "2026-09-21T10:36:04.015Z",
+        "blockHeight": 13969065,
+        "bytesSha256": "21ba77a8a2d240346d346cde7ed407475ea1e932140425e8309c8988bf7db10e",
+        "hashVerifiedBy": [
+          "cardano-serialization-lib 15.0.1",
+          "cardano-multiplatform-lib 6.2.0"
+        ]
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "map",
+              "value": [
+                [
+                  {
+                    "type": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "type": "tag",
+                    "tag": "258",
+                    "value": {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "6c2e0bb47b079ba2757d16544ae138eabf299fb1e72820bb81b6f93ce6b9f745"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "1"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "1"
+                  },
+                  {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "array",
+                        "value": [
+                          {
+                            "type": "bytes",
+                            "value": "01b101acf7e67dd902081cee2cabc38ea9399cd0ef40196854675300cde9bb88e661bf64aaac09b577fe4453fe872af545613715d1a14ce228"
+                          },
+                          {
+                            "type": "integer",
+                            "value": "14411910"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "array",
+                        "value": [
+                          {
+                            "type": "bytes",
+                            "value": "61d91ef01b73f3010bb173945cf5417257c00c002715a13052015ab54f"
+                          },
+                          {
+                            "type": "integer",
+                            "value": "6712946"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "2"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "183890"
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "3"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "198424116"
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "map",
+              "value": [
+                [
+                  {
+                    "type": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "type": "tag",
+                    "tag": "258",
+                    "value": {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "0d197b7eeef1b961962a2911d4b553f0d9c3114b8d3e61de3beb4f39dc348eb0"
+                            },
+                            {
+                              "type": "bytes",
+                              "value": "7917a2524f1186e9bb4fe1fcf291a61861fbe0aa7e5e15d2523f7ad45c0637f785deae80f1a397e18b82a218a9a8f7f4830f3ec8404004c8d7b3691ff02a9304"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "simple",
+              "value": 21
+            },
+            {
+              "type": "simple",
+              "value": 22
+            }
+          ]
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "provider-tx-7c8943d1573c39a4b5e8639039c214c49b658bc488dcd54c712f847f639e3f7f",
+      "description": "DRep vote with a rationale anchor",
+      "category": "transactions",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "inputHex": "84a400d90102818258200d02b6aac2bb694dd85ae39ad57ab4691b148f23527ccd0f0908c2a32c60564d00018182583901cfe925383d3dc31a56f68579c7c322da30351f96adc865377eb82010b5f862efbad40fdbccf972b77b76cf198b5c3ae2a84e2dd9bcbdb6251a17350d6b021a0002b5ed13a18202581cf5f434209648a3e80e5a8fedcede834172d3ac4edb9aa9808efeb912a1825820f6fd3678f12edc58dd8739560149fcdb0b8b6fc77a5f303d49c87c74d1fccb4c008201827842697066733a2f2f6261666b72656967347a6b6576706d76776f75786878643737666377647a7975726c65347a7736683571626c6f787670776f753478746776727a6558208176710ca80c6b898df19acbfb40aa828b531070cd95b16c52078662dcfe699ba100d901028282582093439a8de8220f3395dab48a3e56249046e0f20a078e31dc163963a5fb80565f5840fa64164e14da231350ec2f989bfa6ea24c0584161c6a1627f0e30d98ad3eb3472d8f4aed892c986276dd91a6e8341ffa3b8fcb9fd11faec5420f25dc9fd0a405825820fb2c3249ff8aeee116aeb1b21c480add02e1d7a4426b3523168f639dcf80728f5840c59313d895c324a331cc901ba0c183ed79a927af6f5fac561fa6e9650ae0cfe501807498902da531f43b6949c8b31570387790ea68a1b710a8453c61d93a5507f5f6",
+      "operations": [
+        "decode",
+        "byte-roundtrip"
+      ],
+      "requirementIds": [
+        "cardano.public-transactions"
+      ],
+      "origin": {
+        "kind": "public-transaction",
+        "source": "https://api.koios.rest/api/v1/tx_cbor",
+        "network": "mainnet",
+        "transactionId": "7c8943d1573c39a4b5e8639039c214c49b658bc488dcd54c712f847f639e3f7f",
+        "explorerUrl": "https://cardanoscan.io/transaction/7c8943d1573c39a4b5e8639039c214c49b658bc488dcd54c712f847f639e3f7f",
+        "retrievedAt": "2026-09-21T10:50:00.523Z",
+        "blockHeight": 13967812,
+        "bytesSha256": "b52707e3f5182adccd75dfe3d7eb8eb70376bb6e34cf10f5ceb01ceadd9b51f4",
+        "hashVerifiedBy": [
+          "cardano-serialization-lib 15.0.1",
+          "cardano-multiplatform-lib 6.2.0"
+        ]
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "map",
+              "value": [
+                [
+                  {
+                    "type": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "type": "tag",
+                    "tag": "258",
+                    "value": {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "0d02b6aac2bb694dd85ae39ad57ab4691b148f23527ccd0f0908c2a32c60564d"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "0"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "1"
+                  },
+                  {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "array",
+                        "value": [
+                          {
+                            "type": "bytes",
+                            "value": "01cfe925383d3dc31a56f68579c7c322da30351f96adc865377eb82010b5f862efbad40fdbccf972b77b76cf198b5c3ae2a84e2dd9bcbdb625"
+                          },
+                          {
+                            "type": "integer",
+                            "value": "389352811"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "2"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "177645"
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "19"
+                  },
+                  {
+                    "type": "map",
+                    "value": [
+                      [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "integer",
+                              "value": "2"
+                            },
+                            {
+                              "type": "bytes",
+                              "value": "f5f434209648a3e80e5a8fedcede834172d3ac4edb9aa9808efeb912"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "map",
+                          "value": [
+                            [
+                              {
+                                "type": "array",
+                                "value": [
+                                  {
+                                    "type": "bytes",
+                                    "value": "f6fd3678f12edc58dd8739560149fcdb0b8b6fc77a5f303d49c87c74d1fccb4c"
+                                  },
+                                  {
+                                    "type": "integer",
+                                    "value": "0"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "array",
+                                "value": [
+                                  {
+                                    "type": "integer",
+                                    "value": "1"
+                                  },
+                                  {
+                                    "type": "array",
+                                    "value": [
+                                      {
+                                        "type": "text",
+                                        "value": "ipfs://bafkreig4zkevpmvwouxhxd77fcwdzyurle4zw6h5qbloxvpwou4xtgvrze"
+                                      },
+                                      {
+                                        "type": "bytes",
+                                        "value": "8176710ca80c6b898df19acbfb40aa828b531070cd95b16c52078662dcfe699b"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "map",
+              "value": [
+                [
+                  {
+                    "type": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "type": "tag",
+                    "tag": "258",
+                    "value": {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "93439a8de8220f3395dab48a3e56249046e0f20a078e31dc163963a5fb80565f"
+                            },
+                            {
+                              "type": "bytes",
+                              "value": "fa64164e14da231350ec2f989bfa6ea24c0584161c6a1627f0e30d98ad3eb3472d8f4aed892c986276dd91a6e8341ffa3b8fcb9fd11faec5420f25dc9fd0a405"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "fb2c3249ff8aeee116aeb1b21c480add02e1d7a4426b3523168f639dcf80728f"
+                            },
+                            {
+                              "type": "bytes",
+                              "value": "c59313d895c324a331cc901ba0c183ed79a927af6f5fac561fa6e9650ae0cfe501807498902da531f43b6949c8b31570387790ea68a1b710a8453c61d93a5507"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "simple",
+              "value": 21
+            },
+            {
+              "type": "simple",
+              "value": 22
+            }
+          ]
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "provider-tx-3c56ed40ad8f07b1b11bc544ab5c2724e55f42ef4c8aba390f6d0cef61960625",
+      "description": "DRep yes vote",
+      "category": "transactions",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "inputHex": "84a400d9010281825820f5376ab4cacabadaf089a356c2a442808835a4b27938f3dba9dbbf5272ff382e0001818258390106531df4683ac2efdd18c6dff65bd56a50cd93a324bcd9c99ea6c9d3e4f548ccefc89d6df1a53d4b78a786209ade95562b64ac9ab69da7431a009a31b6021a0002a46513a18202581c65c525f72280f114c7ff6e4f322ca8c1b508f6db1fe97323c6e8205ca182582075e7882a8ef2bc39517bffbfb654e89f525def5a8364d81e11fc5facafc6dd9b008201f6a100d9010282825820edc71dba3f1755f4719b7692b8d0b58fb573c7e8e795eb7f688243613305f494584083573cf29470cbf120200114205905b3e9ec44913969e86eb6b7ba35b38885d836f195148f1eb0bc7cdb7a284330bd55719394a3592e6518e8b488f01544fa0382582077c7f516582295081c20949462e12dbde997b87c44008f6eb7e69637b769f0da5840ae226f19078e5939167863bbf01781e7c6321ef2a5e45f89c73ffdce6e06c4becff29a390709456c2c4c50d4b2e7823630c3345c4c60403146e84431e3cc2f07f5f6",
+      "operations": [
+        "decode",
+        "byte-roundtrip"
+      ],
+      "requirementIds": [
+        "cardano.public-transactions"
+      ],
+      "origin": {
+        "kind": "public-transaction",
+        "source": "https://api.koios.rest/api/v1/tx_cbor",
+        "network": "mainnet",
+        "transactionId": "3c56ed40ad8f07b1b11bc544ab5c2724e55f42ef4c8aba390f6d0cef61960625",
+        "explorerUrl": "https://cardanoscan.io/transaction/3c56ed40ad8f07b1b11bc544ab5c2724e55f42ef4c8aba390f6d0cef61960625",
+        "retrievedAt": "2026-09-21T10:50:00.523Z",
+        "blockHeight": 13969030,
+        "bytesSha256": "f33a8c9882d4038bdd952084af7368dac34e949503a968a3cd4b0e831561f0ef",
+        "hashVerifiedBy": [
+          "cardano-serialization-lib 15.0.1",
+          "cardano-multiplatform-lib 6.2.0"
+        ]
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "map",
+              "value": [
+                [
+                  {
+                    "type": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "type": "tag",
+                    "tag": "258",
+                    "value": {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "f5376ab4cacabadaf089a356c2a442808835a4b27938f3dba9dbbf5272ff382e"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "0"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "1"
+                  },
+                  {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "array",
+                        "value": [
+                          {
+                            "type": "bytes",
+                            "value": "0106531df4683ac2efdd18c6dff65bd56a50cd93a324bcd9c99ea6c9d3e4f548ccefc89d6df1a53d4b78a786209ade95562b64ac9ab69da743"
+                          },
+                          {
+                            "type": "integer",
+                            "value": "10105270"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "2"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "173157"
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "19"
+                  },
+                  {
+                    "type": "map",
+                    "value": [
+                      [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "integer",
+                              "value": "2"
+                            },
+                            {
+                              "type": "bytes",
+                              "value": "65c525f72280f114c7ff6e4f322ca8c1b508f6db1fe97323c6e8205c"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "map",
+                          "value": [
+                            [
+                              {
+                                "type": "array",
+                                "value": [
+                                  {
+                                    "type": "bytes",
+                                    "value": "75e7882a8ef2bc39517bffbfb654e89f525def5a8364d81e11fc5facafc6dd9b"
+                                  },
+                                  {
+                                    "type": "integer",
+                                    "value": "0"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "array",
+                                "value": [
+                                  {
+                                    "type": "integer",
+                                    "value": "1"
+                                  },
+                                  {
+                                    "type": "simple",
+                                    "value": 22
+                                  }
+                                ]
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "map",
+              "value": [
+                [
+                  {
+                    "type": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "type": "tag",
+                    "tag": "258",
+                    "value": {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "edc71dba3f1755f4719b7692b8d0b58fb573c7e8e795eb7f688243613305f494"
+                            },
+                            {
+                              "type": "bytes",
+                              "value": "83573cf29470cbf120200114205905b3e9ec44913969e86eb6b7ba35b38885d836f195148f1eb0bc7cdb7a284330bd55719394a3592e6518e8b488f01544fa03"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "77c7f516582295081c20949462e12dbde997b87c44008f6eb7e69637b769f0da"
+                            },
+                            {
+                              "type": "bytes",
+                              "value": "ae226f19078e5939167863bbf01781e7c6321ef2a5e45f89c73ffdce6e06c4becff29a390709456c2c4c50d4b2e7823630c3345c4c60403146e84431e3cc2f07"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "simple",
+              "value": 21
+            },
+            {
+              "type": "simple",
+              "value": 22
+            }
+          ]
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "provider-tx-f9a93ec6d365844315a9046271c57b3e48adf023d591164bcb5f8cc7d2bea425",
+      "description": "DRep no vote",
+      "category": "transactions",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "inputHex": "84a400d90102818258203c56ed40ad8f07b1b11bc544ab5c2724e55f42ef4c8aba390f6d0cef619606250001818258390106531df4683ac2efdd18c6dff65bd56a50cd93a324bcd9c99ea6c9d3e4f548ccefc89d6df1a53d4b78a786209ade95562b64ac9ab69da7431a00978d51021a0002a46513a18202581c65c525f72280f114c7ff6e4f322ca8c1b508f6db1fe97323c6e8205ca1825820418df5986f50547ec4a709f1a5bce6b850753ad6614c873386b7c953fee84a9f008200f6a100d9010282825820edc71dba3f1755f4719b7692b8d0b58fb573c7e8e795eb7f688243613305f4945840ccc1031187c23ebcae6edcf4dc8469f3bdcfffd6f83b9dbaccefef09c5794b07682523cd5278bc7a06f085d32841a0bda00f3fc5ba8971f51b354f80f5cdd90c82582077c7f516582295081c20949462e12dbde997b87c44008f6eb7e69637b769f0da584096119b8f09ded3efd5aacea75085be5d51d4dbdafddfbac44c3406095f262d9530bd83386f8ec7da2bd549f929c406cb1d4a8bfe96c3cf5f285f8e69b83a660ff5f6",
+      "operations": [
+        "decode",
+        "byte-roundtrip"
+      ],
+      "requirementIds": [
+        "cardano.public-transactions"
+      ],
+      "origin": {
+        "kind": "public-transaction",
+        "source": "https://api.koios.rest/api/v1/tx_cbor",
+        "network": "mainnet",
+        "transactionId": "f9a93ec6d365844315a9046271c57b3e48adf023d591164bcb5f8cc7d2bea425",
+        "explorerUrl": "https://cardanoscan.io/transaction/f9a93ec6d365844315a9046271c57b3e48adf023d591164bcb5f8cc7d2bea425",
+        "retrievedAt": "2026-09-21T10:50:00.523Z",
+        "blockHeight": 13969032,
+        "bytesSha256": "87e5330795bf68b2fe9763c7c33527eaa5d188624e61984a8bf8c08e3f5db4a3",
+        "hashVerifiedBy": [
+          "cardano-serialization-lib 15.0.1",
+          "cardano-multiplatform-lib 6.2.0"
+        ]
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "map",
+              "value": [
+                [
+                  {
+                    "type": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "type": "tag",
+                    "tag": "258",
+                    "value": {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "3c56ed40ad8f07b1b11bc544ab5c2724e55f42ef4c8aba390f6d0cef61960625"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "0"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "1"
+                  },
+                  {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "array",
+                        "value": [
+                          {
+                            "type": "bytes",
+                            "value": "0106531df4683ac2efdd18c6dff65bd56a50cd93a324bcd9c99ea6c9d3e4f548ccefc89d6df1a53d4b78a786209ade95562b64ac9ab69da743"
+                          },
+                          {
+                            "type": "integer",
+                            "value": "9932113"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "2"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "173157"
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "19"
+                  },
+                  {
+                    "type": "map",
+                    "value": [
+                      [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "integer",
+                              "value": "2"
+                            },
+                            {
+                              "type": "bytes",
+                              "value": "65c525f72280f114c7ff6e4f322ca8c1b508f6db1fe97323c6e8205c"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "map",
+                          "value": [
+                            [
+                              {
+                                "type": "array",
+                                "value": [
+                                  {
+                                    "type": "bytes",
+                                    "value": "418df5986f50547ec4a709f1a5bce6b850753ad6614c873386b7c953fee84a9f"
+                                  },
+                                  {
+                                    "type": "integer",
+                                    "value": "0"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "array",
+                                "value": [
+                                  {
+                                    "type": "integer",
+                                    "value": "0"
+                                  },
+                                  {
+                                    "type": "simple",
+                                    "value": 22
+                                  }
+                                ]
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "map",
+              "value": [
+                [
+                  {
+                    "type": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "type": "tag",
+                    "tag": "258",
+                    "value": {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "edc71dba3f1755f4719b7692b8d0b58fb573c7e8e795eb7f688243613305f494"
+                            },
+                            {
+                              "type": "bytes",
+                              "value": "ccc1031187c23ebcae6edcf4dc8469f3bdcfffd6f83b9dbaccefef09c5794b07682523cd5278bc7a06f085d32841a0bda00f3fc5ba8971f51b354f80f5cdd90c"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "77c7f516582295081c20949462e12dbde997b87c44008f6eb7e69637b769f0da"
+                            },
+                            {
+                              "type": "bytes",
+                              "value": "96119b8f09ded3efd5aacea75085be5d51d4dbdafddfbac44c3406095f262d9530bd83386f8ec7da2bd549f929c406cb1d4a8bfe96c3cf5f285f8e69b83a660f"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "simple",
+              "value": 21
+            },
+            {
+              "type": "simple",
+              "value": 22
+            }
+          ]
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "provider-tx-e742472977f0b89f55126a37e99ac722fae07ab812ebb0a01c0473fd2828670b",
+      "description": "DRep yes vote on a second proposal",
+      "category": "transactions",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "inputHex": "84a400d9010281825820f9a93ec6d365844315a9046271c57b3e48adf023d591164bcb5f8cc7d2bea4250001818258390106531df4683ac2efdd18c6dff65bd56a50cd93a324bcd9c99ea6c9d3e4f548ccefc89d6df1a53d4b78a786209ade95562b64ac9ab69da7431a0094e8ec021a0002a46513a18202581c65c525f72280f114c7ff6e4f322ca8c1b508f6db1fe97323c6e8205ca1825820f6fd3678f12edc58dd8739560149fcdb0b8b6fc77a5f303d49c87c74d1fccb4c008201f6a100d9010282825820edc71dba3f1755f4719b7692b8d0b58fb573c7e8e795eb7f688243613305f4945840821d002dc72b70c6f7899b46a97c7f37975c5051bee46dbf141c267e88db9dbf7cbe1ed8dbe69dbeb8e56b198d71e6bb7abf064c4431254111098c7d2bc99f0982582077c7f516582295081c20949462e12dbde997b87c44008f6eb7e69637b769f0da5840d40eb3bf6fa41a407d6de7d28902cd7e889e19ee3b17d8123cfb9a907388a1ce779bd6a1760ee4bc521dbc721dc1dafc7cd3893fce23eb2cf5f29988c9002d0ff5f6",
+      "operations": [
+        "decode",
+        "byte-roundtrip"
+      ],
+      "requirementIds": [
+        "cardano.public-transactions"
+      ],
+      "origin": {
+        "kind": "public-transaction",
+        "source": "https://api.koios.rest/api/v1/tx_cbor",
+        "network": "mainnet",
+        "transactionId": "e742472977f0b89f55126a37e99ac722fae07ab812ebb0a01c0473fd2828670b",
+        "explorerUrl": "https://cardanoscan.io/transaction/e742472977f0b89f55126a37e99ac722fae07ab812ebb0a01c0473fd2828670b",
+        "retrievedAt": "2026-09-21T10:50:00.523Z",
+        "blockHeight": 13969034,
+        "bytesSha256": "2f19d0b30c3ed67e159a23a73e4c80f518f332fe0d0218b5da08ef6a627ed2aa",
+        "hashVerifiedBy": [
+          "cardano-serialization-lib 15.0.1",
+          "cardano-multiplatform-lib 6.2.0"
+        ]
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "map",
+              "value": [
+                [
+                  {
+                    "type": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "type": "tag",
+                    "tag": "258",
+                    "value": {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "f9a93ec6d365844315a9046271c57b3e48adf023d591164bcb5f8cc7d2bea425"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "0"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "1"
+                  },
+                  {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "array",
+                        "value": [
+                          {
+                            "type": "bytes",
+                            "value": "0106531df4683ac2efdd18c6dff65bd56a50cd93a324bcd9c99ea6c9d3e4f548ccefc89d6df1a53d4b78a786209ade95562b64ac9ab69da743"
+                          },
+                          {
+                            "type": "integer",
+                            "value": "9758956"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "2"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "173157"
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "19"
+                  },
+                  {
+                    "type": "map",
+                    "value": [
+                      [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "integer",
+                              "value": "2"
+                            },
+                            {
+                              "type": "bytes",
+                              "value": "65c525f72280f114c7ff6e4f322ca8c1b508f6db1fe97323c6e8205c"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "map",
+                          "value": [
+                            [
+                              {
+                                "type": "array",
+                                "value": [
+                                  {
+                                    "type": "bytes",
+                                    "value": "f6fd3678f12edc58dd8739560149fcdb0b8b6fc77a5f303d49c87c74d1fccb4c"
+                                  },
+                                  {
+                                    "type": "integer",
+                                    "value": "0"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "array",
+                                "value": [
+                                  {
+                                    "type": "integer",
+                                    "value": "1"
+                                  },
+                                  {
+                                    "type": "simple",
+                                    "value": 22
+                                  }
+                                ]
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "map",
+              "value": [
+                [
+                  {
+                    "type": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "type": "tag",
+                    "tag": "258",
+                    "value": {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "edc71dba3f1755f4719b7692b8d0b58fb573c7e8e795eb7f688243613305f494"
+                            },
+                            {
+                              "type": "bytes",
+                              "value": "821d002dc72b70c6f7899b46a97c7f37975c5051bee46dbf141c267e88db9dbf7cbe1ed8dbe69dbeb8e56b198d71e6bb7abf064c4431254111098c7d2bc99f09"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "77c7f516582295081c20949462e12dbde997b87c44008f6eb7e69637b769f0da"
+                            },
+                            {
+                              "type": "bytes",
+                              "value": "d40eb3bf6fa41a407d6de7d28902cd7e889e19ee3b17d8123cfb9a907388a1ce779bd6a1760ee4bc521dbc721dc1dafc7cd3893fce23eb2cf5f29988c9002d0f"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "simple",
+              "value": 21
+            },
+            {
+              "type": "simple",
+              "value": 22
+            }
+          ]
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "provider-tx-d5873d9ab88d7a251baad153b225c3435c9c5aeeacd976dad309d7b775e6ac38",
+      "description": "Inline datum and reference inputs",
+      "category": "transactions",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "inputHex": "84ab00d90102838258202d0945b0c29aa3160014a58318891decfec4f99726adb016cfe768756f5cde7b028258203461f7b6fd3583d081a1e1dc13a67b2670422a771fe0f97db55421c80a8cf0b8008258202d0945b0c29aa3160014a58318891decfec4f99726adb016cfe768756f5cde7b010183a300581d7089fc4508ade3e42f45219f4f22d3ae5194c28b28e04c6c64ce030cce01821a00c65d40a1581c7359c322c8a370c932aa7d50f8b81b22f5088ce3015625cd38daa4d5a1444333525401028201d81858edd87c81d87a81d879841b00000c08add13280d87983a5581cdd049da912ac535532f51da7f411fdb0a093fdf32373bca81309183c1b00000c08add13280581cd85844fd44a95ab6f4d924c8c2623284439e81fe475f46a218697a881b00000c08add13280581c02a176c2f75071194b94367c938d3e811a949fed1c4a6c9ac1b1070a1b00000c08add13280581c9d156ce4fc57d1c3e6052a01a60adb655bc588a1f5e7c5307702f68c1b00000c08add13280581cb3ee39f00a75cc87f5f78ece8ad6d69dd887c0cbd56beb3bfdda3b321b00000c08add13280051b0000019a210d4c581a000f42401a0053ec60a300581d7089fc4508ade3e42f45219f4f22d3ae5194c28b28e04c6c64ce030cce01821a001e8480a1581c7359c322c8a370c932aa7d50f8b81b22f5088ce3015625cd38daa4d5a1444333415301028201d8185825d87981d87b81a3001b00000c08add13280011b0000019a210d4c58021b0000019a211848d8a2005839001e4363d842937c12b3f7e11565f3474ab4d8d53b2a8954c423623b22dcefcc51794afebc8dd27cc556256992877243d5d788794f2d08e55a011b00000015914ab62e021a00098dbf031a064e809f081a064e7faf0b5820e19d11cf5ce87934e35974beb4a326e060bff839c71a2fd55113226418fa5f4b0dd90102818258202d0945b0c29aa3160014a58318891decfec4f99726adb016cfe768756f5cde7b020ed9010285581cdd049da912ac535532f51da7f411fdb0a093fdf32373bca81309183c581cd85844fd44a95ab6f4d924c8c2623284439e81fe475f46a218697a88581c02a176c2f75071194b94367c938d3e811a949fed1c4a6c9ac1b1070a581c9d156ce4fc57d1c3e6052a01a60adb655bc588a1f5e7c5307702f68c581cb3ee39f00a75cc87f5f78ece8ad6d69dd887c0cbd56beb3bfdda3b3210a2005839001e4363d842937c12b3f7e11565f3474ab4d8d53b2a8954c423623b22dcefcc51794afebc8dd27cc556256992877243d5d788794f2d08e55a011b000000159199dbae111a000e549f12d90102828258201e295f8fc6affb0a40bbba68f3cbf56a84507764853fa856ed473f72840bc5cf00825820acdfe47463cad60f9feefba67af18590d0cad29ba421bc0bfee7bc7e7af2011d00a205a282000282d87980821a0016470f1a1c52bc3b82000082d87980821a0007c4fa1a09e1469a0086825820ffdb1bab74d03bb522e5eab1a7dc6f89d35489c6bfcb1dc973e7ced854ee8f4158406a36534b71090737229c3ae4b8bda45d17348c598092c9d0fe12834473007685325b55d9c56c0b8da3f7a4643b64d4a3feb05f7713b3ac8af42b3afc1b08800182582074560c548faaaf270e88b2bab9887f1b594850051f0b65510b2f42891e6ae7fc5840c597e51b40807c28b7f35bcd54d664aa5fc47f5a150498ca3c934906d2dfdfd72e525f74aeaaa9c8954b9a4973e0a21dfeb25c7aca9ddefaf08ca29cd4210501825820d0bf1e59fd70d10f464c02a7ad6d32ca6ff68413f5e3004d0c973055a0a180f958406cbb0273bc4fb4bd083a430f39aad0d3b347d01d0cb57a2b9ca0613d39af192312aa0a77985b7aed2a6f024d1a6a3d2a62319f684c4de5f23f2b601328924b0e82582033d974383ec0a3783c2e65ea0ecda55b5c332b6899ff21d87009c77d5a90f8da5840b722d8d0e67123f012414e579079e71a06675c67db8ecf7d2756d48a748cd9a165752f785f90186d30c6afa5143ff6867d3dceaddb73ec1fae5f5dbdffe3f704825820f30e699a86924abb9d78737430cd59b441545eabf9d66620501fba8819209f9558404d12622237a7e65b7f6bc7fd1929931ead3648cf563f1eaac1d354f3e75a6d404b4d8f132bc4960af2cb716e508eacc475fb38587fc4d734c56e942854bcad0e825820adf363c63c9f7cd357dc8ecac7a0c19c2e8c3f098b3547a405aacc5bb9f10dd058402ebdbf8071eaa700070e9b0153b84575cac224a0d18d43e64932fb3f1172925b3bc778991486ccadaded15aaf081b827ea91f6d40216fb55dabf416a7cc30c05f5f6",
+      "operations": [
+        "decode",
+        "byte-roundtrip"
+      ],
+      "requirementIds": [
+        "cardano.public-transactions"
+      ],
+      "origin": {
+        "kind": "public-transaction",
+        "source": "https://cardano-preprod.blockfrost.io/api/v0/txs/d5873d9ab88d7a251baad153b225c3435c9c5aeeacd976dad309d7b775e6ac38/cbor",
+        "network": "preprod",
+        "transactionId": "d5873d9ab88d7a251baad153b225c3435c9c5aeeacd976dad309d7b775e6ac38",
+        "explorerUrl": "https://preprod.cardanoscan.io/transaction/d5873d9ab88d7a251baad153b225c3435c9c5aeeacd976dad309d7b775e6ac38",
+        "retrievedAt": "2025-10-26T15:05:33.715Z",
+        "blockHeight": 4052489,
+        "bytesSha256": "a3ea5797742dfb407eb1056c372f75861143d9a3e9728801b259356702675c04",
+        "hashVerifiedBy": [
+          "cardano-serialization-lib 15.0.1",
+          "cardano-multiplatform-lib 6.2.0"
+        ]
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "map",
+              "value": [
+                [
+                  {
+                    "type": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "type": "tag",
+                    "tag": "258",
+                    "value": {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "2d0945b0c29aa3160014a58318891decfec4f99726adb016cfe768756f5cde7b"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "3461f7b6fd3583d081a1e1dc13a67b2670422a771fe0f97db55421c80a8cf0b8"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "0"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "2d0945b0c29aa3160014a58318891decfec4f99726adb016cfe768756f5cde7b"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "1"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "1"
+                  },
+                  {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "map",
+                        "value": [
+                          [
+                            {
+                              "type": "integer",
+                              "value": "0"
+                            },
+                            {
+                              "type": "bytes",
+                              "value": "7089fc4508ade3e42f45219f4f22d3ae5194c28b28e04c6c64ce030cce"
+                            }
+                          ],
+                          [
+                            {
+                              "type": "integer",
+                              "value": "1"
+                            },
+                            {
+                              "type": "array",
+                              "value": [
+                                {
+                                  "type": "integer",
+                                  "value": "13000000"
+                                },
+                                {
+                                  "type": "map",
+                                  "value": [
+                                    [
+                                      {
+                                        "type": "bytes",
+                                        "value": "7359c322c8a370c932aa7d50f8b81b22f5088ce3015625cd38daa4d5"
+                                      },
+                                      {
+                                        "type": "map",
+                                        "value": [
+                                          [
+                                            {
+                                              "type": "bytes",
+                                              "value": "43335254"
+                                            },
+                                            {
+                                              "type": "integer",
+                                              "value": "1"
+                                            }
+                                          ]
+                                        ]
+                                      }
+                                    ]
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          [
+                            {
+                              "type": "integer",
+                              "value": "2"
+                            },
+                            {
+                              "type": "array",
+                              "value": [
+                                {
+                                  "type": "integer",
+                                  "value": "1"
+                                },
+                                {
+                                  "type": "tag",
+                                  "tag": "24",
+                                  "value": {
+                                    "type": "bytes",
+                                    "value": "d87c81d87a81d879841b00000c08add13280d87983a5581cdd049da912ac535532f51da7f411fdb0a093fdf32373bca81309183c1b00000c08add13280581cd85844fd44a95ab6f4d924c8c2623284439e81fe475f46a218697a881b00000c08add13280581c02a176c2f75071194b94367c938d3e811a949fed1c4a6c9ac1b1070a1b00000c08add13280581c9d156ce4fc57d1c3e6052a01a60adb655bc588a1f5e7c5307702f68c1b00000c08add13280581cb3ee39f00a75cc87f5f78ece8ad6d69dd887c0cbd56beb3bfdda3b321b00000c08add13280051b0000019a210d4c581a000f42401a0053ec60"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "type": "map",
+                        "value": [
+                          [
+                            {
+                              "type": "integer",
+                              "value": "0"
+                            },
+                            {
+                              "type": "bytes",
+                              "value": "7089fc4508ade3e42f45219f4f22d3ae5194c28b28e04c6c64ce030cce"
+                            }
+                          ],
+                          [
+                            {
+                              "type": "integer",
+                              "value": "1"
+                            },
+                            {
+                              "type": "array",
+                              "value": [
+                                {
+                                  "type": "integer",
+                                  "value": "2000000"
+                                },
+                                {
+                                  "type": "map",
+                                  "value": [
+                                    [
+                                      {
+                                        "type": "bytes",
+                                        "value": "7359c322c8a370c932aa7d50f8b81b22f5088ce3015625cd38daa4d5"
+                                      },
+                                      {
+                                        "type": "map",
+                                        "value": [
+                                          [
+                                            {
+                                              "type": "bytes",
+                                              "value": "43334153"
+                                            },
+                                            {
+                                              "type": "integer",
+                                              "value": "1"
+                                            }
+                                          ]
+                                        ]
+                                      }
+                                    ]
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          [
+                            {
+                              "type": "integer",
+                              "value": "2"
+                            },
+                            {
+                              "type": "array",
+                              "value": [
+                                {
+                                  "type": "integer",
+                                  "value": "1"
+                                },
+                                {
+                                  "type": "tag",
+                                  "tag": "24",
+                                  "value": {
+                                    "type": "bytes",
+                                    "value": "d87981d87b81a3001b00000c08add13280011b0000019a210d4c58021b0000019a211848d8"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "type": "map",
+                        "value": [
+                          [
+                            {
+                              "type": "integer",
+                              "value": "0"
+                            },
+                            {
+                              "type": "bytes",
+                              "value": "001e4363d842937c12b3f7e11565f3474ab4d8d53b2a8954c423623b22dcefcc51794afebc8dd27cc556256992877243d5d788794f2d08e55a"
+                            }
+                          ],
+                          [
+                            {
+                              "type": "integer",
+                              "value": "1"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "92631905838"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "2"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "626111"
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "3"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "105808031"
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "8"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "105807791"
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "11"
+                  },
+                  {
+                    "type": "bytes",
+                    "value": "e19d11cf5ce87934e35974beb4a326e060bff839c71a2fd55113226418fa5f4b"
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "13"
+                  },
+                  {
+                    "type": "tag",
+                    "tag": "258",
+                    "value": {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "2d0945b0c29aa3160014a58318891decfec4f99726adb016cfe768756f5cde7b"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "2"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "14"
+                  },
+                  {
+                    "type": "tag",
+                    "tag": "258",
+                    "value": {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "bytes",
+                          "value": "dd049da912ac535532f51da7f411fdb0a093fdf32373bca81309183c"
+                        },
+                        {
+                          "type": "bytes",
+                          "value": "d85844fd44a95ab6f4d924c8c2623284439e81fe475f46a218697a88"
+                        },
+                        {
+                          "type": "bytes",
+                          "value": "02a176c2f75071194b94367c938d3e811a949fed1c4a6c9ac1b1070a"
+                        },
+                        {
+                          "type": "bytes",
+                          "value": "9d156ce4fc57d1c3e6052a01a60adb655bc588a1f5e7c5307702f68c"
+                        },
+                        {
+                          "type": "bytes",
+                          "value": "b3ee39f00a75cc87f5f78ece8ad6d69dd887c0cbd56beb3bfdda3b32"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "16"
+                  },
+                  {
+                    "type": "map",
+                    "value": [
+                      [
+                        {
+                          "type": "integer",
+                          "value": "0"
+                        },
+                        {
+                          "type": "bytes",
+                          "value": "001e4363d842937c12b3f7e11565f3474ab4d8d53b2a8954c423623b22dcefcc51794afebc8dd27cc556256992877243d5d788794f2d08e55a"
+                        }
+                      ],
+                      [
+                        {
+                          "type": "integer",
+                          "value": "1"
+                        },
+                        {
+                          "type": "integer",
+                          "value": "92637092782"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "17"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "939167"
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "18"
+                  },
+                  {
+                    "type": "tag",
+                    "tag": "258",
+                    "value": {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "1e295f8fc6affb0a40bbba68f3cbf56a84507764853fa856ed473f72840bc5cf"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "0"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "acdfe47463cad60f9feefba67af18590d0cad29ba421bc0bfee7bc7e7af2011d"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "0"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "map",
+              "value": [
+                [
+                  {
+                    "type": "integer",
+                    "value": "5"
+                  },
+                  {
+                    "type": "map",
+                    "value": [
+                      [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "integer",
+                              "value": "0"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "tag",
+                              "tag": "121",
+                              "value": {
+                                "type": "array",
+                                "value": []
+                              }
+                            },
+                            {
+                              "type": "array",
+                              "value": [
+                                {
+                                  "type": "integer",
+                                  "value": "1459983"
+                                },
+                                {
+                                  "type": "integer",
+                                  "value": "475184187"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "integer",
+                              "value": "0"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "0"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "tag",
+                              "tag": "121",
+                              "value": {
+                                "type": "array",
+                                "value": []
+                              }
+                            },
+                            {
+                              "type": "array",
+                              "value": [
+                                {
+                                  "type": "integer",
+                                  "value": "509178"
+                                },
+                                {
+                                  "type": "integer",
+                                  "value": "165758618"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "array",
+                        "value": [
+                          {
+                            "type": "bytes",
+                            "value": "ffdb1bab74d03bb522e5eab1a7dc6f89d35489c6bfcb1dc973e7ced854ee8f41"
+                          },
+                          {
+                            "type": "bytes",
+                            "value": "6a36534b71090737229c3ae4b8bda45d17348c598092c9d0fe12834473007685325b55d9c56c0b8da3f7a4643b64d4a3feb05f7713b3ac8af42b3afc1b088001"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "array",
+                        "value": [
+                          {
+                            "type": "bytes",
+                            "value": "74560c548faaaf270e88b2bab9887f1b594850051f0b65510b2f42891e6ae7fc"
+                          },
+                          {
+                            "type": "bytes",
+                            "value": "c597e51b40807c28b7f35bcd54d664aa5fc47f5a150498ca3c934906d2dfdfd72e525f74aeaaa9c8954b9a4973e0a21dfeb25c7aca9ddefaf08ca29cd4210501"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "array",
+                        "value": [
+                          {
+                            "type": "bytes",
+                            "value": "d0bf1e59fd70d10f464c02a7ad6d32ca6ff68413f5e3004d0c973055a0a180f9"
+                          },
+                          {
+                            "type": "bytes",
+                            "value": "6cbb0273bc4fb4bd083a430f39aad0d3b347d01d0cb57a2b9ca0613d39af192312aa0a77985b7aed2a6f024d1a6a3d2a62319f684c4de5f23f2b601328924b0e"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "array",
+                        "value": [
+                          {
+                            "type": "bytes",
+                            "value": "33d974383ec0a3783c2e65ea0ecda55b5c332b6899ff21d87009c77d5a90f8da"
+                          },
+                          {
+                            "type": "bytes",
+                            "value": "b722d8d0e67123f012414e579079e71a06675c67db8ecf7d2756d48a748cd9a165752f785f90186d30c6afa5143ff6867d3dceaddb73ec1fae5f5dbdffe3f704"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "array",
+                        "value": [
+                          {
+                            "type": "bytes",
+                            "value": "f30e699a86924abb9d78737430cd59b441545eabf9d66620501fba8819209f95"
+                          },
+                          {
+                            "type": "bytes",
+                            "value": "4d12622237a7e65b7f6bc7fd1929931ead3648cf563f1eaac1d354f3e75a6d404b4d8f132bc4960af2cb716e508eacc475fb38587fc4d734c56e942854bcad0e"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "array",
+                        "value": [
+                          {
+                            "type": "bytes",
+                            "value": "adf363c63c9f7cd357dc8ecac7a0c19c2e8c3f098b3547a405aacc5bb9f10dd0"
+                          },
+                          {
+                            "type": "bytes",
+                            "value": "2ebdbf8071eaa700070e9b0153b84575cac224a0d18d43e64932fb3f1172925b3bc778991486ccadaded15aaf081b827ea91f6d40216fb55dabf416a7cc30c05"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "simple",
+              "value": 21
+            },
+            {
+              "type": "simple",
+              "value": 22
+            }
+          ]
+        }
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "provider-tx-24609cb80b07b7c4aeaa9cd0058d26efbaee2c0490caf7fa0e8e21adb7dcfc92",
+      "description": "Token minting with metadata and inline datum",
+      "category": "transactions",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "inputHex": "84ab00d90102848258200f66e02d81f732ac4c4ff2ae0145c1ebaa36a22fac3a05fa1f1fd3f77b2ee08a018258202cec5929941474ca126cd51088c42b112080fd31e727bb52dabbf8ca05667c7b018258204357b0a0552da6480b563653d81bea2bd56d72f86d3a9484a9c8780a3a2a02be0182582098a28853bad3f0866f8559efe1245695837d843eb6268c4be8ab85998ba4bced020183a300581d7077c07de4b3b4990bea144b8ba6b5268cb9795d42bd84e599253fbe30011a01c9c380028201d818590125d87e9fd8799fd8799fd8799f5820e32050b2b5c7e1ebfb2bf414420cff89a041b023b8ef63484de3603b61126b5bff01ff9fd8799fd8799f581ca1265719b74214d01300a6e2a827f20041a9e0042b112f7d92a50ddaffd8799fd8799fd8799f581ca479d1aafe08b6677531166303ad8170f85f4e251a9873c9a4e2686bffffffffd8799fd8799f581ca1265719b74214d01300a6e2a827f20041a9e0042b112f7d92a50ddaffd8799fd8799fd8799f581ca479d1aafe08b6677531166303ad8170f85f4e251a9873c9a4e2686bffffffffd8799fd8799f581ca1265719b74214d01300a6e2a827f20041a9e0042b112f7d92a50ddaffd8799fd8799fd8799f581ca479d1aafe08b6677531166303ad8170f85f4e251a9873c9a4e2686bffffffffffffffa300581d7077c07de4b3b4990bea144b8ba6b5268cb9795d42bd84e599253fbe3001821a00197382a1581c2e9194a7361f1b619ca02674ec06d81414b9bfdce399b65c5e2e6ad3a1444155544801028201d818588ed87d9fd8799fd8799fd8799f5820e32050b2b5c7e1ebfb2bf414420cff89a041b023b8ef63484de3603b61126b5bff01ffd8799fd8799f582086383bc5aec95c9d3c97d1cc7d92463383e17f32185b165bb9a2791025ab2c68ff00ff9f020100ff58200b592b6e56c176c724f5adc754b061899ed752cec4d87ebece682c2eb8239ca61b0000019a263924a8ffff82581d6069d48095b0a51528bfe321b4bf4ad335c1929f17e6810dde4fe228dd821b000000035abd9d0ba1581c2e9194a7361f1b619ca02674ec06d81414b9bfdce399b65c5e2e6ad3a144415554481a0001357a021a0007943807582010d14519661abad4c6d9d98c82204cc887ed871c87644a55b7eedb252f30a8e909a1581c2e9194a7361f1b619ca02674ec06d81414b9bfdce399b65c5e2e6ad3a14441555448200b582081b7418fb3c3db79889f3be92e8ee8cd251c99837a505e6713759a260b350d1b0dd90102818258207d47bdcb957ea3192500480c3e2cafc7233d44740363171e85df866f21a23de6060f001082581d6069d48095b0a51528bfe321b4bf4ad335c1929f17e6810dde4fe228dd1a0108b1c9111a004c4b4012d90102838258204c111519a6b7e20e2869869845ab31df53f35f59e61828c7f2ea8780a34813160082582086383bc5aec95c9d3c97d1cc7d92463383e17f32185b165bb9a2791025ab2c6800825820e32050b2b5c7e1ebfb2bf414420cff89a041b023b8ef63484de3603b61126b5b01a300d901028182582023c47a8eb32995326cd79f8b0a50e78d70a9863f4310a95c8bffd9cc2845f57b58407c1df8c628ca68670667f92a52baf5c883e63ffda0c93f9700b29b9c92bfedee8fc7dab03c8678a2086577d47e99afa6c5750e03f9f78d9825c2373064a2330b01d90102818202828200581c69d48095b0a51528bfe321b4bf4ad335c1929f17e6810dde4fe228dd8200581cd2c4fe243120258dab1c86d0f273966ab67b41908c8077d0e47081b005a382000082d87a80821a000a86991a0cc20c1d82000182d87b80821a00025c421a027b2fdc82000282d87b80821a00027c3c1a02b44ebdf5a11856a177746162756c61725f6d657461646174615f757064617465a178383834396536656238343635333632366562383030626232666366653935633464356261396638663330363164393937333631346265323334a36b6669656c645f7061746873856272706c7270536561736f6e486967686d7270416c6c54696d65486967686b636172656572537461747374726163657353696e63654167696e674576656e746b746f6b656e5f6e616d65738371457175696e65486f72736530303633313872457175696e65486f7273653030363331313271457175696e65486f7273653030363331376676616c7565738385188e188e188ea36f68696768657374436c61737357696ea36763757272656e74036c6f6e65536561736f6e41676f006d74776f536561736f6e7341676f0068706572436c61737388841836010a0a84040001008403010100840c010403840000000084000000008400000000840000000065746f74616c84184903100d028518d718d718d7a36f68696768657374436c61737357696ea36763757272656e74036c6f6e65536561736f6e41676f006d74776f536561736f6e7341676f0068706572436c61737388841835130a06840502020084020200008408020201840000000084000000008400000000840000000065746f74616c84184418190e070285190100190100190100a36f68696768657374436c61737357696ea36763757272656e74036c6f6e65536561736f6e41676f006d74776f536561736f6e7341676f0068706572436c61737388841837110e0584060500018404020101840a080101840000000084000000008400000000840000000065746f74616c84184b1820100802",
+      "operations": [
+        "decode",
+        "byte-roundtrip"
+      ],
+      "requirementIds": [
+        "cardano.public-transactions"
+      ],
+      "origin": {
+        "kind": "public-transaction",
+        "source": "https://cardano-preprod.blockfrost.io/api/v0/txs/24609cb80b07b7c4aeaa9cd0058d26efbaee2c0490caf7fa0e8e21adb7dcfc92/cbor",
+        "network": "preprod",
+        "transactionId": "24609cb80b07b7c4aeaa9cd0058d26efbaee2c0490caf7fa0e8e21adb7dcfc92",
+        "explorerUrl": "https://preprod.cardanoscan.io/transaction/24609cb80b07b7c4aeaa9cd0058d26efbaee2c0490caf7fa0e8e21adb7dcfc92",
+        "retrievedAt": "2025-10-26T15:11:54.663Z",
+        "blockHeight": 4052503,
+        "bytesSha256": "3d12ce1a7637208c1827661f9a9658739de718d433db1c724ae65629507faa7b",
+        "hashVerifiedBy": [
+          "cardano-serialization-lib 15.0.1",
+          "cardano-multiplatform-lib 6.2.0"
+        ]
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "map",
+              "value": [
+                [
+                  {
+                    "type": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "type": "tag",
+                    "tag": "258",
+                    "value": {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "0f66e02d81f732ac4c4ff2ae0145c1ebaa36a22fac3a05fa1f1fd3f77b2ee08a"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "1"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "2cec5929941474ca126cd51088c42b112080fd31e727bb52dabbf8ca05667c7b"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "1"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "4357b0a0552da6480b563653d81bea2bd56d72f86d3a9484a9c8780a3a2a02be"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "1"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "98a28853bad3f0866f8559efe1245695837d843eb6268c4be8ab85998ba4bced"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "2"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "1"
+                  },
+                  {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "map",
+                        "value": [
+                          [
+                            {
+                              "type": "integer",
+                              "value": "0"
+                            },
+                            {
+                              "type": "bytes",
+                              "value": "7077c07de4b3b4990bea144b8ba6b5268cb9795d42bd84e599253fbe30"
+                            }
+                          ],
+                          [
+                            {
+                              "type": "integer",
+                              "value": "1"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "30000000"
+                            }
+                          ],
+                          [
+                            {
+                              "type": "integer",
+                              "value": "2"
+                            },
+                            {
+                              "type": "array",
+                              "value": [
+                                {
+                                  "type": "integer",
+                                  "value": "1"
+                                },
+                                {
+                                  "type": "tag",
+                                  "tag": "24",
+                                  "value": {
+                                    "type": "bytes",
+                                    "value": "d87e9fd8799fd8799fd8799f5820e32050b2b5c7e1ebfb2bf414420cff89a041b023b8ef63484de3603b61126b5bff01ff9fd8799fd8799f581ca1265719b74214d01300a6e2a827f20041a9e0042b112f7d92a50ddaffd8799fd8799fd8799f581ca479d1aafe08b6677531166303ad8170f85f4e251a9873c9a4e2686bffffffffd8799fd8799f581ca1265719b74214d01300a6e2a827f20041a9e0042b112f7d92a50ddaffd8799fd8799fd8799f581ca479d1aafe08b6677531166303ad8170f85f4e251a9873c9a4e2686bffffffffd8799fd8799f581ca1265719b74214d01300a6e2a827f20041a9e0042b112f7d92a50ddaffd8799fd8799fd8799f581ca479d1aafe08b6677531166303ad8170f85f4e251a9873c9a4e2686bffffffffffffff"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "type": "map",
+                        "value": [
+                          [
+                            {
+                              "type": "integer",
+                              "value": "0"
+                            },
+                            {
+                              "type": "bytes",
+                              "value": "7077c07de4b3b4990bea144b8ba6b5268cb9795d42bd84e599253fbe30"
+                            }
+                          ],
+                          [
+                            {
+                              "type": "integer",
+                              "value": "1"
+                            },
+                            {
+                              "type": "array",
+                              "value": [
+                                {
+                                  "type": "integer",
+                                  "value": "1667970"
+                                },
+                                {
+                                  "type": "map",
+                                  "value": [
+                                    [
+                                      {
+                                        "type": "bytes",
+                                        "value": "2e9194a7361f1b619ca02674ec06d81414b9bfdce399b65c5e2e6ad3"
+                                      },
+                                      {
+                                        "type": "map",
+                                        "value": [
+                                          [
+                                            {
+                                              "type": "bytes",
+                                              "value": "41555448"
+                                            },
+                                            {
+                                              "type": "integer",
+                                              "value": "1"
+                                            }
+                                          ]
+                                        ]
+                                      }
+                                    ]
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          [
+                            {
+                              "type": "integer",
+                              "value": "2"
+                            },
+                            {
+                              "type": "array",
+                              "value": [
+                                {
+                                  "type": "integer",
+                                  "value": "1"
+                                },
+                                {
+                                  "type": "tag",
+                                  "tag": "24",
+                                  "value": {
+                                    "type": "bytes",
+                                    "value": "d87d9fd8799fd8799fd8799f5820e32050b2b5c7e1ebfb2bf414420cff89a041b023b8ef63484de3603b61126b5bff01ffd8799fd8799f582086383bc5aec95c9d3c97d1cc7d92463383e17f32185b165bb9a2791025ab2c68ff00ff9f020100ff58200b592b6e56c176c724f5adc754b061899ed752cec4d87ebece682c2eb8239ca61b0000019a263924a8ffff"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "type": "array",
+                        "value": [
+                          {
+                            "type": "bytes",
+                            "value": "6069d48095b0a51528bfe321b4bf4ad335c1929f17e6810dde4fe228dd"
+                          },
+                          {
+                            "type": "array",
+                            "value": [
+                              {
+                                "type": "integer",
+                                "value": "14407277835"
+                              },
+                              {
+                                "type": "map",
+                                "value": [
+                                  [
+                                    {
+                                      "type": "bytes",
+                                      "value": "2e9194a7361f1b619ca02674ec06d81414b9bfdce399b65c5e2e6ad3"
+                                    },
+                                    {
+                                      "type": "map",
+                                      "value": [
+                                        [
+                                          {
+                                            "type": "bytes",
+                                            "value": "41555448"
+                                          },
+                                          {
+                                            "type": "integer",
+                                            "value": "79226"
+                                          }
+                                        ]
+                                      ]
+                                    }
+                                  ]
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "2"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "496696"
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "7"
+                  },
+                  {
+                    "type": "bytes",
+                    "value": "10d14519661abad4c6d9d98c82204cc887ed871c87644a55b7eedb252f30a8e9"
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "9"
+                  },
+                  {
+                    "type": "map",
+                    "value": [
+                      [
+                        {
+                          "type": "bytes",
+                          "value": "2e9194a7361f1b619ca02674ec06d81414b9bfdce399b65c5e2e6ad3"
+                        },
+                        {
+                          "type": "map",
+                          "value": [
+                            [
+                              {
+                                "type": "bytes",
+                                "value": "41555448"
+                              },
+                              {
+                                "type": "integer",
+                                "value": "-1"
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "11"
+                  },
+                  {
+                    "type": "bytes",
+                    "value": "81b7418fb3c3db79889f3be92e8ee8cd251c99837a505e6713759a260b350d1b"
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "13"
+                  },
+                  {
+                    "type": "tag",
+                    "tag": "258",
+                    "value": {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "7d47bdcb957ea3192500480c3e2cafc7233d44740363171e85df866f21a23de6"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "6"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "15"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "0"
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "16"
+                  },
+                  {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "bytes",
+                        "value": "6069d48095b0a51528bfe321b4bf4ad335c1929f17e6810dde4fe228dd"
+                      },
+                      {
+                        "type": "integer",
+                        "value": "17347017"
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "17"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "5000000"
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "18"
+                  },
+                  {
+                    "type": "tag",
+                    "tag": "258",
+                    "value": {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "4c111519a6b7e20e2869869845ab31df53f35f59e61828c7f2ea8780a3481316"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "0"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "86383bc5aec95c9d3c97d1cc7d92463383e17f32185b165bb9a2791025ab2c68"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "0"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "e32050b2b5c7e1ebfb2bf414420cff89a041b023b8ef63484de3603b61126b5b"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "1"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "map",
+              "value": [
+                [
+                  {
+                    "type": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "type": "tag",
+                    "tag": "258",
+                    "value": {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "bytes",
+                              "value": "23c47a8eb32995326cd79f8b0a50e78d70a9863f4310a95c8bffd9cc2845f57b"
+                            },
+                            {
+                              "type": "bytes",
+                              "value": "7c1df8c628ca68670667f92a52baf5c883e63ffda0c93f9700b29b9c92bfedee8fc7dab03c8678a2086577d47e99afa6c5750e03f9f78d9825c2373064a2330b"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "1"
+                  },
+                  {
+                    "type": "tag",
+                    "tag": "258",
+                    "value": {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "integer",
+                              "value": "2"
+                            },
+                            {
+                              "type": "array",
+                              "value": [
+                                {
+                                  "type": "array",
+                                  "value": [
+                                    {
+                                      "type": "integer",
+                                      "value": "0"
+                                    },
+                                    {
+                                      "type": "bytes",
+                                      "value": "69d48095b0a51528bfe321b4bf4ad335c1929f17e6810dde4fe228dd"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "array",
+                                  "value": [
+                                    {
+                                      "type": "integer",
+                                      "value": "0"
+                                    },
+                                    {
+                                      "type": "bytes",
+                                      "value": "d2c4fe243120258dab1c86d0f273966ab67b41908c8077d0e47081b0"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ],
+                [
+                  {
+                    "type": "integer",
+                    "value": "5"
+                  },
+                  {
+                    "type": "map",
+                    "value": [
+                      [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "integer",
+                              "value": "0"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "0"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "tag",
+                              "tag": "122",
+                              "value": {
+                                "type": "array",
+                                "value": []
+                              }
+                            },
+                            {
+                              "type": "array",
+                              "value": [
+                                {
+                                  "type": "integer",
+                                  "value": "689817"
+                                },
+                                {
+                                  "type": "integer",
+                                  "value": "214043677"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "integer",
+                              "value": "0"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "1"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "tag",
+                              "tag": "123",
+                              "value": {
+                                "type": "array",
+                                "value": []
+                              }
+                            },
+                            {
+                              "type": "array",
+                              "value": [
+                                {
+                                  "type": "integer",
+                                  "value": "154690"
+                                },
+                                {
+                                  "type": "integer",
+                                  "value": "41627612"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "integer",
+                              "value": "0"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "2"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "tag",
+                              "tag": "123",
+                              "value": {
+                                "type": "array",
+                                "value": []
+                              }
+                            },
+                            {
+                              "type": "array",
+                              "value": [
+                                {
+                                  "type": "integer",
+                                  "value": "162876"
+                                },
+                                {
+                                  "type": "integer",
+                                  "value": "45371069"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "simple",
+              "value": 21
+            },
+            {
+              "type": "map",
+              "value": [
+                [
+                  {
+                    "type": "integer",
+                    "value": "86"
+                  },
+                  {
+                    "type": "map",
+                    "value": [
+                      [
+                        {
+                          "type": "text",
+                          "value": "tabular_metadata_update"
+                        },
+                        {
+                          "type": "map",
+                          "value": [
+                            [
+                              {
+                                "type": "text",
+                                "value": "849e6eb84653626eb800bb2fcfe95c4d5ba9f8f3061d9973614be234"
+                              },
+                              {
+                                "type": "map",
+                                "value": [
+                                  [
+                                    {
+                                      "type": "text",
+                                      "value": "field_paths"
+                                    },
+                                    {
+                                      "type": "array",
+                                      "value": [
+                                        {
+                                          "type": "text",
+                                          "value": "rp"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "value": "rpSeasonHigh"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "value": "rpAllTimeHigh"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "value": "careerStats"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "value": "racesSinceAgingEvent"
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  [
+                                    {
+                                      "type": "text",
+                                      "value": "token_names"
+                                    },
+                                    {
+                                      "type": "array",
+                                      "value": [
+                                        {
+                                          "type": "text",
+                                          "value": "EquineHorse006318"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "value": "EquineHorse0063112"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "value": "EquineHorse006317"
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  [
+                                    {
+                                      "type": "text",
+                                      "value": "values"
+                                    },
+                                    {
+                                      "type": "array",
+                                      "value": [
+                                        {
+                                          "type": "array",
+                                          "value": [
+                                            {
+                                              "type": "integer",
+                                              "value": "142"
+                                            },
+                                            {
+                                              "type": "integer",
+                                              "value": "142"
+                                            },
+                                            {
+                                              "type": "integer",
+                                              "value": "142"
+                                            },
+                                            {
+                                              "type": "map",
+                                              "value": [
+                                                [
+                                                  {
+                                                    "type": "text",
+                                                    "value": "highestClassWin"
+                                                  },
+                                                  {
+                                                    "type": "map",
+                                                    "value": [
+                                                      [
+                                                        {
+                                                          "type": "text",
+                                                          "value": "current"
+                                                        },
+                                                        {
+                                                          "type": "integer",
+                                                          "value": "3"
+                                                        }
+                                                      ],
+                                                      [
+                                                        {
+                                                          "type": "text",
+                                                          "value": "oneSeasonAgo"
+                                                        },
+                                                        {
+                                                          "type": "integer",
+                                                          "value": "0"
+                                                        }
+                                                      ],
+                                                      [
+                                                        {
+                                                          "type": "text",
+                                                          "value": "twoSeasonsAgo"
+                                                        },
+                                                        {
+                                                          "type": "integer",
+                                                          "value": "0"
+                                                        }
+                                                      ]
+                                                    ]
+                                                  }
+                                                ],
+                                                [
+                                                  {
+                                                    "type": "text",
+                                                    "value": "perClass"
+                                                  },
+                                                  {
+                                                    "type": "array",
+                                                    "value": [
+                                                      {
+                                                        "type": "array",
+                                                        "value": [
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "54"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "1"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "10"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "10"
+                                                          }
+                                                        ]
+                                                      },
+                                                      {
+                                                        "type": "array",
+                                                        "value": [
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "4"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "1"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          }
+                                                        ]
+                                                      },
+                                                      {
+                                                        "type": "array",
+                                                        "value": [
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "3"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "1"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "1"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          }
+                                                        ]
+                                                      },
+                                                      {
+                                                        "type": "array",
+                                                        "value": [
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "12"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "1"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "4"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "3"
+                                                          }
+                                                        ]
+                                                      },
+                                                      {
+                                                        "type": "array",
+                                                        "value": [
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          }
+                                                        ]
+                                                      },
+                                                      {
+                                                        "type": "array",
+                                                        "value": [
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          }
+                                                        ]
+                                                      },
+                                                      {
+                                                        "type": "array",
+                                                        "value": [
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          }
+                                                        ]
+                                                      },
+                                                      {
+                                                        "type": "array",
+                                                        "value": [
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ],
+                                                [
+                                                  {
+                                                    "type": "text",
+                                                    "value": "total"
+                                                  },
+                                                  {
+                                                    "type": "array",
+                                                    "value": [
+                                                      {
+                                                        "type": "integer",
+                                                        "value": "73"
+                                                      },
+                                                      {
+                                                        "type": "integer",
+                                                        "value": "3"
+                                                      },
+                                                      {
+                                                        "type": "integer",
+                                                        "value": "16"
+                                                      },
+                                                      {
+                                                        "type": "integer",
+                                                        "value": "13"
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              ]
+                                            },
+                                            {
+                                              "type": "integer",
+                                              "value": "2"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "type": "array",
+                                          "value": [
+                                            {
+                                              "type": "integer",
+                                              "value": "215"
+                                            },
+                                            {
+                                              "type": "integer",
+                                              "value": "215"
+                                            },
+                                            {
+                                              "type": "integer",
+                                              "value": "215"
+                                            },
+                                            {
+                                              "type": "map",
+                                              "value": [
+                                                [
+                                                  {
+                                                    "type": "text",
+                                                    "value": "highestClassWin"
+                                                  },
+                                                  {
+                                                    "type": "map",
+                                                    "value": [
+                                                      [
+                                                        {
+                                                          "type": "text",
+                                                          "value": "current"
+                                                        },
+                                                        {
+                                                          "type": "integer",
+                                                          "value": "3"
+                                                        }
+                                                      ],
+                                                      [
+                                                        {
+                                                          "type": "text",
+                                                          "value": "oneSeasonAgo"
+                                                        },
+                                                        {
+                                                          "type": "integer",
+                                                          "value": "0"
+                                                        }
+                                                      ],
+                                                      [
+                                                        {
+                                                          "type": "text",
+                                                          "value": "twoSeasonsAgo"
+                                                        },
+                                                        {
+                                                          "type": "integer",
+                                                          "value": "0"
+                                                        }
+                                                      ]
+                                                    ]
+                                                  }
+                                                ],
+                                                [
+                                                  {
+                                                    "type": "text",
+                                                    "value": "perClass"
+                                                  },
+                                                  {
+                                                    "type": "array",
+                                                    "value": [
+                                                      {
+                                                        "type": "array",
+                                                        "value": [
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "53"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "19"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "10"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "6"
+                                                          }
+                                                        ]
+                                                      },
+                                                      {
+                                                        "type": "array",
+                                                        "value": [
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "5"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "2"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "2"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          }
+                                                        ]
+                                                      },
+                                                      {
+                                                        "type": "array",
+                                                        "value": [
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "2"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "2"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          }
+                                                        ]
+                                                      },
+                                                      {
+                                                        "type": "array",
+                                                        "value": [
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "8"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "2"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "2"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "1"
+                                                          }
+                                                        ]
+                                                      },
+                                                      {
+                                                        "type": "array",
+                                                        "value": [
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          }
+                                                        ]
+                                                      },
+                                                      {
+                                                        "type": "array",
+                                                        "value": [
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          }
+                                                        ]
+                                                      },
+                                                      {
+                                                        "type": "array",
+                                                        "value": [
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          }
+                                                        ]
+                                                      },
+                                                      {
+                                                        "type": "array",
+                                                        "value": [
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ],
+                                                [
+                                                  {
+                                                    "type": "text",
+                                                    "value": "total"
+                                                  },
+                                                  {
+                                                    "type": "array",
+                                                    "value": [
+                                                      {
+                                                        "type": "integer",
+                                                        "value": "68"
+                                                      },
+                                                      {
+                                                        "type": "integer",
+                                                        "value": "25"
+                                                      },
+                                                      {
+                                                        "type": "integer",
+                                                        "value": "14"
+                                                      },
+                                                      {
+                                                        "type": "integer",
+                                                        "value": "7"
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              ]
+                                            },
+                                            {
+                                              "type": "integer",
+                                              "value": "2"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "type": "array",
+                                          "value": [
+                                            {
+                                              "type": "integer",
+                                              "value": "256"
+                                            },
+                                            {
+                                              "type": "integer",
+                                              "value": "256"
+                                            },
+                                            {
+                                              "type": "integer",
+                                              "value": "256"
+                                            },
+                                            {
+                                              "type": "map",
+                                              "value": [
+                                                [
+                                                  {
+                                                    "type": "text",
+                                                    "value": "highestClassWin"
+                                                  },
+                                                  {
+                                                    "type": "map",
+                                                    "value": [
+                                                      [
+                                                        {
+                                                          "type": "text",
+                                                          "value": "current"
+                                                        },
+                                                        {
+                                                          "type": "integer",
+                                                          "value": "3"
+                                                        }
+                                                      ],
+                                                      [
+                                                        {
+                                                          "type": "text",
+                                                          "value": "oneSeasonAgo"
+                                                        },
+                                                        {
+                                                          "type": "integer",
+                                                          "value": "0"
+                                                        }
+                                                      ],
+                                                      [
+                                                        {
+                                                          "type": "text",
+                                                          "value": "twoSeasonsAgo"
+                                                        },
+                                                        {
+                                                          "type": "integer",
+                                                          "value": "0"
+                                                        }
+                                                      ]
+                                                    ]
+                                                  }
+                                                ],
+                                                [
+                                                  {
+                                                    "type": "text",
+                                                    "value": "perClass"
+                                                  },
+                                                  {
+                                                    "type": "array",
+                                                    "value": [
+                                                      {
+                                                        "type": "array",
+                                                        "value": [
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "55"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "17"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "14"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "5"
+                                                          }
+                                                        ]
+                                                      },
+                                                      {
+                                                        "type": "array",
+                                                        "value": [
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "6"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "5"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "1"
+                                                          }
+                                                        ]
+                                                      },
+                                                      {
+                                                        "type": "array",
+                                                        "value": [
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "4"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "2"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "1"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "1"
+                                                          }
+                                                        ]
+                                                      },
+                                                      {
+                                                        "type": "array",
+                                                        "value": [
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "10"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "8"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "1"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "1"
+                                                          }
+                                                        ]
+                                                      },
+                                                      {
+                                                        "type": "array",
+                                                        "value": [
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          }
+                                                        ]
+                                                      },
+                                                      {
+                                                        "type": "array",
+                                                        "value": [
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          }
+                                                        ]
+                                                      },
+                                                      {
+                                                        "type": "array",
+                                                        "value": [
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          }
+                                                        ]
+                                                      },
+                                                      {
+                                                        "type": "array",
+                                                        "value": [
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          },
+                                                          {
+                                                            "type": "integer",
+                                                            "value": "0"
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ],
+                                                [
+                                                  {
+                                                    "type": "text",
+                                                    "value": "total"
+                                                  },
+                                                  {
+                                                    "type": "array",
+                                                    "value": [
+                                                      {
+                                                        "type": "integer",
+                                                        "value": "75"
+                                                      },
+                                                      {
+                                                        "type": "integer",
+                                                        "value": "32"
+                                                      },
+                                                      {
+                                                        "type": "integer",
+                                                        "value": "16"
+                                                      },
+                                                      {
+                                                        "type": "integer",
+                                                        "value": "8"
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              ]
+                                            },
+                                            {
+                                              "type": "integer",
+                                              "value": "2"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                ]
+                              }
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

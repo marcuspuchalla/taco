@@ -1500,42 +1500,12 @@ function generateSimpleFloatTests(): TestSuite {
 // ============================================================================
 
 async function generateAllTests() {
-  const testsDir = path.join(__dirname, '../../tests');
-  const coreDir = path.join(testsDir, 'core');
-
-  // Create directories
-  if (!fs.existsSync(testsDir)) fs.mkdirSync(testsDir, { recursive: true });
-  if (!fs.existsSync(coreDir)) fs.mkdirSync(coreDir, { recursive: true });
-
-  console.log('Generating CBOR test suites...\n');
-
-  // Generate test suites
-  const suites = [
-    { file: '03_byte_strings.json', generator: generateByteStringTests },
-    { file: '04_text_strings.json', generator: generateTextStringTests },
-    { file: '05_arrays.json', generator: generateArrayTests },
-    { file: '06_maps.json', generator: generateMapTests },
-    { file: '07_tags.json', generator: generateTagTests },
-    { file: '08_simple_floats.json', generator: generateSimpleFloatTests }
-  ];
-
-  let totalTests = 0;
-
-  for (const { file, generator } of suites) {
-    const suite = generator();
-    const filePath = path.join(coreDir, file);
-    fs.writeFileSync(filePath, JSON.stringify(suite, null, 2));
-    console.log(`✓ Generated ${file}: ${suite.testCases.length} tests`);
-    totalTests += suite.testCases.length;
-  }
-
-  console.log(`\nTotal core tests generated: ${totalTests}`);
-  console.log('Note: Unsigned and negative integer tests already created manually');
+  require('node:child_process').execFileSync(process.execPath, [require('node:path').resolve(__dirname, '../../scripts/generate-vectors.mjs')], { stdio: 'inherit' });
 }
 
 // Run if called directly
 if (require.main === module) {
-  generateAllTests().catch(console.error);
+  generateAllTests().catch(error => { console.error(error); process.exitCode = 1; });
 }
 
 export { generateAllTests };

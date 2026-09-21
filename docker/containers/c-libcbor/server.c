@@ -1,376 +1,73 @@
-/**
- * CBOR Test Container - C with libcbor
- * A simple HTTP server that wraps libcbor for CBOR encode/decode testing
- */
-
+#define _GNU_SOURCE
+#include <cbor.h>
+#include <json-c/json.h>
 #include <stdio.h>
+#include <stdint.h>
+#include <inttypes.h>
 #include <stdlib.h>
 #include <string.h>
+#include <math.h>
+#include <errno.h>
+#include <signal.h>
 #include <unistd.h>
 #include <sys/socket.h>
+#include <sys/time.h>
+#include <sys/wait.h>
 #include <netinet/in.h>
-#include <cbor.h>
-#include <time.h>
-#include <ctype.h>
-
-#define PORT 8080
-#define BUFFER_SIZE 1048576
-#define MAX_BODY_SIZE (10 * 1024 * 1024)  // 10MB limit
-#define LIBRARY_NAME "libcbor"
-#define LIBRARY_VERSION "0.11.0"
-
-// Helper to convert hex string to bytes
-int hex_to_bytes(const char *hex, unsigned char *bytes, size_t *len) {
-    size_t hex_len = strlen(hex);
-    if (hex_len % 2 != 0) return -1;
-
-    *len = hex_len / 2;
-    for (size_t i = 0; i < *len; i++) {
-        char byte_str[3] = {hex[i*2], hex[i*2+1], 0};
-        char *endptr;
-        bytes[i] = (unsigned char)strtol(byte_str, &endptr, 16);
-        if (*endptr != '\0') return -1;
-    }
-    return 0;
+#define MAX_BODY (10*1024*1024)
+static const char *failure;
+static json_object *field(json_object *o,const char *k){json_object *v=NULL;json_object_object_get_ex(o,k,&v);return v;}
+static const char *str(json_object *o,const char *k){return json_object_get_string(field(o,k));}
+static json_object *typed(const char *type,json_object *value){json_object *o=json_object_new_object();json_object_object_add(o,"type",json_object_new_string(type));json_object_object_add(o,"value",value);return o;}
+static char *hex_bytes(const unsigned char *b,size_t n){char *s=malloc(2*n+1);if(!s)return NULL;for(size_t i=0;i<n;i++)sprintf(s+i*2,"%02x",b[i]);s[n*2]=0;return s;}
+static unsigned char *unhex(const char *s,size_t *n){if(!s||strlen(s)%2){failure="Invalid hex length";return NULL;}*n=strlen(s)/2;unsigned char *b=malloc(*n+1);if(!b)return NULL;for(size_t i=0;i<*n;i++){char h[3]={s[2*i],s[2*i+1],0},*end;b[i]=strtoul(h,&end,16);if(*end){free(b);failure="Invalid hex character";return NULL;}}return b;}
+static json_object *project(cbor_item_t *item,int depth){
+ if(depth>100){failure="Nesting exceeds adapter limit";return NULL;}
+ char text[100];json_object *a,*v;size_t n;
+ switch(cbor_typeof(item)){
+ case CBOR_TYPE_UINT:snprintf(text,sizeof(text),"%"PRIu64,cbor_get_int(item));return typed("integer",json_object_new_string(text));
+ case CBOR_TYPE_NEGINT:{uint64_t arg=cbor_get_int(item);if(arg==UINT64_MAX)strcpy(text,"-18446744073709551616");else snprintf(text,sizeof(text),"-%"PRIu64,arg+1);return typed("integer",json_object_new_string(text));}
+ case CBOR_TYPE_BYTESTRING:
+ case CBOR_TYPE_STRING:{
+  bool bytes=cbor_typeof(item)==CBOR_TYPE_BYTESTRING;bool definite=bytes?cbor_bytestring_is_definite(item):cbor_string_is_definite(item);unsigned char *data=NULL;
+  if(definite){n=bytes?cbor_bytestring_length(item):cbor_string_length(item);data=bytes?cbor_bytestring_handle(item):cbor_string_handle(item);}
+  else{size_t count=bytes?cbor_bytestring_chunk_count(item):cbor_string_chunk_count(item);cbor_item_t **chunks=bytes?cbor_bytestring_chunks_handle(item):cbor_string_chunks_handle(item);n=0;for(size_t i=0;i<count;i++)n+=bytes?cbor_bytestring_length(chunks[i]):cbor_string_length(chunks[i]);data=malloc(n+1);if(!data)return NULL;size_t offset=0;for(size_t i=0;i<count;i++){size_t len=bytes?cbor_bytestring_length(chunks[i]):cbor_string_length(chunks[i]);memcpy(data+offset,bytes?cbor_bytestring_handle(chunks[i]):cbor_string_handle(chunks[i]),len);offset+=len;}}
+  if(bytes){char *hex=hex_bytes(data,n);v=typed("bytes",json_object_new_string(hex));free(hex);}else v=typed("text",json_object_new_string_len(data?(char*)data:"",n));if(!definite)free(data);return v;
+ }
+ case CBOR_TYPE_ARRAY:a=json_object_new_array();n=cbor_array_size(item);for(size_t i=0;i<n;i++){v=project(cbor_array_handle(item)[i],depth+1);if(!v){json_object_put(a);return NULL;}json_object_array_add(a,v);}return typed("array",a);
+ case CBOR_TYPE_MAP:{a=json_object_new_array();struct cbor_pair *pairs=cbor_map_handle(item);n=cbor_map_size(item);for(size_t i=0;i<n;i++){json_object *k=project(pairs[i].key,depth+1);v=project(pairs[i].value,depth+1);if(!k||!v){json_object_put(k);json_object_put(v);json_object_put(a);return NULL;}json_object *p=json_object_new_array();json_object_array_add(p,k);json_object_array_add(p,v);json_object_array_add(a,p);}return typed("map",a);}
+ case CBOR_TYPE_TAG:{cbor_item_t *inner=cbor_tag_item(item);v=project(inner,depth+1);cbor_decref(&inner);if(!v)return NULL;a=typed("tag",v);snprintf(text,sizeof(text),"%"PRIu64,cbor_tag_value(item));json_object_object_add(a,"tag",json_object_new_string(text));return a;}
+ case CBOR_TYPE_FLOAT_CTRL:
+  if(cbor_float_ctrl_is_ctrl(item))return typed("simple",json_object_new_int(cbor_ctrl_value(item)));
+  {double f=cbor_float_get_float(item);if(isnan(f)){uint64_t bits;memcpy(&bits,&f,8);snprintf(text,sizeof(text),"nan:%"PRIu64":%"PRIu64,bits>>63,(bits&((UINT64_C(1)<<52)-1))<<12);}else if(isinf(f))strcpy(text,signbit(f)?"-Infinity":"Infinity");else snprintf(text,sizeof(text),"%.17g",f);return typed("float",json_object_new_string(text));}
+ }
+ failure="Unsupported native CBOR type";return NULL;
 }
-
-// Helper to convert bytes to hex string
-void bytes_to_hex(const unsigned char *bytes, size_t len, char *hex) {
-    for (size_t i = 0; i < len; i++) {
-        sprintf(hex + i*2, "%02x", bytes[i]);
-    }
-    hex[len*2] = '\0';
+static cbor_item_t *native(json_object *o,int depth){
+ if(depth>100){failure="Nesting exceeds adapter limit";return NULL;}const char *type=str(o,"type");json_object *v=field(o,"value");if(!type||!v){failure="Invalid typed value";return NULL;}
+ const char *s=json_object_get_string(v);cbor_item_t *result=NULL;
+ if(!strcmp(type,"integer")){char *end;errno=0;if(s[0]=='-'){char tmp[32];if(strlen(s)>22)return NULL;strcpy(tmp,s+1);for(int i=strlen(tmp)-1;i>=0;i--){if(tmp[i]>'0'){tmp[i]--;break;}tmp[i]='9';}uint64_t n=strtoull(tmp,&end,10);if(errno||*end)return NULL;result=cbor_build_negint64(n);}else{uint64_t n=strtoull(s,&end,10);if(errno||*end)return NULL;result=cbor_build_uint64(n);}}
+ else if(!strcmp(type,"text"))result=cbor_build_stringn(s,json_object_get_string_len(v));
+ else if(!strcmp(type,"bytes")){size_t n;unsigned char *b=unhex(s,&n);if(!b)return NULL;result=cbor_build_bytestring(b,n);free(b);}
+ else if(!strcmp(type,"simple"))result=cbor_build_ctrl(json_object_get_int(v));
+ else if(!strcmp(type,"float")){double f;uint64_t sign,payload;if(sscanf(s,"nan:%"SCNu64":%"SCNu64,&sign,&payload)==2){uint64_t bits=(sign<<63)|(UINT64_C(2047)<<52)|(payload>>12);memcpy(&f,&bits,8);}else f=strtod(s,NULL);result=cbor_build_float8(f);}
+ else if(!strcmp(type,"tag")){cbor_item_t *inner=native(v,depth+1);if(!inner)return NULL;result=cbor_build_tag(strtoull(str(o,"tag"),NULL,10),inner);cbor_decref(&inner);}
+ else if(!strcmp(type,"array")){size_t n=json_object_array_length(v);result=cbor_new_definite_array(n);for(size_t i=0;result&&i<n;i++){cbor_item_t *child=native(json_object_array_get_idx(v,i),depth+1);if(!child){cbor_decref(&result);return NULL;}cbor_array_push(result,child);cbor_decref(&child);}}
+ else if(!strcmp(type,"map")){size_t n=json_object_array_length(v);result=cbor_new_definite_map(n);for(size_t i=0;result&&i<n;i++){json_object *pair=json_object_array_get_idx(v,i);cbor_item_t *k=native(json_object_array_get_idx(pair,0),depth+1),*val=native(json_object_array_get_idx(pair,1),depth+1);if(!k||!val){if(k)cbor_decref(&k);if(val)cbor_decref(&val);cbor_decref(&result);return NULL;}cbor_map_add(result,(struct cbor_pair){k,val});cbor_decref(&k);cbor_decref(&val);}}
+ if(!result&&!failure)failure="Unsupported value or native allocation failure";return result;
 }
-
-// Forward declaration
-void cbor_to_json(cbor_item_t *item, char *buffer, size_t *offset, size_t max_len);
-
-// Escape JSON string
-void json_escape_string(const char *str, size_t len, char *buffer, size_t *offset, size_t max_len) {
-    *offset += snprintf(buffer + *offset, max_len - *offset, "\"");
-    for (size_t i = 0; i < len && *offset < max_len - 10; i++) {
-        unsigned char c = str[i];
-        if (c == '"') *offset += snprintf(buffer + *offset, max_len - *offset, "\\\"");
-        else if (c == '\\') *offset += snprintf(buffer + *offset, max_len - *offset, "\\\\");
-        else if (c == '\n') *offset += snprintf(buffer + *offset, max_len - *offset, "\\n");
-        else if (c == '\r') *offset += snprintf(buffer + *offset, max_len - *offset, "\\r");
-        else if (c == '\t') *offset += snprintf(buffer + *offset, max_len - *offset, "\\t");
-        else if (c < 32) *offset += snprintf(buffer + *offset, max_len - *offset, "\\u%04x", c);
-        else *offset += snprintf(buffer + *offset, max_len - *offset, "%c", c);
-    }
-    *offset += snprintf(buffer + *offset, max_len - *offset, "\"");
+static json_object *error(const char *code,const char *message){json_object *o=json_object_new_object(),*e=json_object_new_object();json_object_object_add(o,"success",json_object_new_boolean(false));json_object_object_add(e,"code",json_object_new_string(code));json_object_object_add(e,"message",json_object_new_string(message?message:"Native codec failure"));json_object_object_add(o,"error",e);return o;}
+static void send_response(int fd,json_object *body){const char *text=json_object_to_json_string_ext(body,JSON_C_TO_STRING_PLAIN);char header[200];int n=snprintf(header,sizeof(header),"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: %zu\r\nConnection: close\r\n\r\n",strlen(text));write(fd,header,n);size_t remaining=strlen(text);while(remaining){ssize_t sent=write(fd,text,remaining);if(sent<=0)break;text+=sent;remaining-=sent;}json_object_put(body);}
+static void handle(int fd){
+ char *buffer=calloc(1,MAX_BODY+16385);size_t used=0,header_length=0,content_length=0;
+ while(used<MAX_BODY+16384){ssize_t n=read(fd,buffer+used,MAX_BODY+16384-used);if(n<=0)break;used+=n;buffer[used]=0;char *end=strstr(buffer,"\r\n\r\n");if(end){header_length=end-buffer+4;char *cl=strcasestr(buffer,"Content-Length:");if(cl)content_length=strtoull(cl+15,NULL,10);if(content_length>MAX_BODY){send_response(fd,error("resource_limit","Request exceeds 10 MB"));free(buffer);return;}if(used>=header_length+content_length)break;}else if(used>16384)break;}
+ if(!strncmp(buffer,"GET /health ",12)){char health[700];snprintf(health,sizeof(health),"{\"status\":\"ok\",\"protocolVersion\":3,\"library\":\"libcbor\",\"version\":\"%s\",\"profiles\":[\"permissive\"],\"operations\":[\"decode\",\"encode\",\"roundtrip\",\"byte-roundtrip\"],\"fidelity\":\"Native libcbor items, string chunks and typed map entries\"}",CBOR_VERSION);send_response(fd,json_tokener_parse(health));free(buffer);return;}
+ if(!header_length||used<header_length+content_length){send_response(fd,error("bridge_error","Truncated request"));free(buffer);return;}
+ struct json_tokener *tokener=json_tokener_new_ex(2048);json_object *input=json_tokener_parse_ex(tokener,buffer+header_length,content_length);json_tokener_free(tokener);if(!input){send_response(fd,error("bridge_error","Invalid JSON"));free(buffer);return;}
+ json_object *response=NULL;failure=NULL;
+ if(!strncmp(buffer,"POST /decode ",13)){size_t len;unsigned char *bytes=unhex(str(input,"hex"),&len);if(!bytes)response=error("malformed",failure);else{struct cbor_load_result status;cbor_item_t *item=cbor_load(bytes,len,&status);if(!item||status.read!=len)response=error("malformed","CBOR parse failed or trailing data");else{json_object *value=project(item,0);if(!value)response=error(failure&&strstr(failure,"limit")?"resource_limit":"adapter_limitation",failure);else{response=json_object_new_object();json_object_object_add(response,"success",json_object_new_boolean(true));json_object_object_add(response,"result",value);}}if(item)cbor_decref(&item);free(bytes);}}
+ else if(!strncmp(buffer,"POST /encode ",13)){cbor_item_t *value=native(field(input,"value"),0);if(!value)response=error(failure&&strstr(failure,"limit")?"resource_limit":"unsupported",failure);else{unsigned char *bytes=NULL;size_t allocated;size_t n=cbor_serialize_alloc(value,&bytes,&allocated);if(!n)response=error("codec_error","Serialization failed");else{char *hex=hex_bytes(bytes,n);response=json_object_new_object();json_object_object_add(response,"success",json_object_new_boolean(true));json_object_object_add(response,"hex",json_object_new_string(hex));free(hex);}free(bytes);cbor_decref(&value);}}
+ else response=error("unsupported","Unknown operation");
+ send_response(fd,response);json_object_put(input);free(buffer);
 }
-
-// Convert CBOR item to JSON
-void cbor_to_json(cbor_item_t *item, char *buffer, size_t *offset, size_t max_len) {
-    if (*offset >= max_len - 100) return;
-
-    switch (cbor_typeof(item)) {
-        case CBOR_TYPE_UINT:
-            *offset += snprintf(buffer + *offset, max_len - *offset, "%llu",
-                (unsigned long long)cbor_get_int(item));
-            break;
-
-        case CBOR_TYPE_NEGINT:
-            *offset += snprintf(buffer + *offset, max_len - *offset, "%lld",
-                -1 - (long long)cbor_get_int(item));
-            break;
-
-        case CBOR_TYPE_BYTESTRING: {
-            unsigned char *bytes = cbor_bytestring_handle(item);
-            size_t len = cbor_bytestring_length(item);
-            char *hex = malloc(len * 2 + 1);
-            bytes_to_hex(bytes, len, hex);
-            *offset += snprintf(buffer + *offset, max_len - *offset,
-                "{\"__cbor_bytes__\":\"%s\"}", hex);
-            free(hex);
-            break;
-        }
-
-        case CBOR_TYPE_STRING: {
-            unsigned char *str = cbor_string_handle(item);
-            size_t len = cbor_string_length(item);
-            json_escape_string((char*)str, len, buffer, offset, max_len);
-            break;
-        }
-
-        case CBOR_TYPE_ARRAY: {
-            *offset += snprintf(buffer + *offset, max_len - *offset, "[");
-            size_t len = cbor_array_size(item);
-            cbor_item_t **items = cbor_array_handle(item);
-            for (size_t i = 0; i < len; i++) {
-                if (i > 0) *offset += snprintf(buffer + *offset, max_len - *offset, ",");
-                cbor_to_json(items[i], buffer, offset, max_len);
-            }
-            *offset += snprintf(buffer + *offset, max_len - *offset, "]");
-            break;
-        }
-
-        case CBOR_TYPE_MAP: {
-            *offset += snprintf(buffer + *offset, max_len - *offset, "{");
-            size_t len = cbor_map_size(item);
-            struct cbor_pair *pairs = cbor_map_handle(item);
-            for (size_t i = 0; i < len; i++) {
-                if (i > 0) *offset += snprintf(buffer + *offset, max_len - *offset, ",");
-
-                // Handle key - convert to string if not already
-                if (cbor_typeof(pairs[i].key) == CBOR_TYPE_STRING) {
-                    cbor_to_json(pairs[i].key, buffer, offset, max_len);
-                } else {
-                    // Non-string key - serialize as JSON and use as key
-                    char key_buf[1024];
-                    size_t key_offset = 0;
-                    cbor_to_json(pairs[i].key, key_buf, &key_offset, sizeof(key_buf));
-                    *offset += snprintf(buffer + *offset, max_len - *offset, "\"%s\"", key_buf);
-                }
-
-                *offset += snprintf(buffer + *offset, max_len - *offset, ":");
-                cbor_to_json(pairs[i].value, buffer, offset, max_len);
-            }
-            *offset += snprintf(buffer + *offset, max_len - *offset, "}");
-            break;
-        }
-
-        case CBOR_TYPE_TAG: {
-            uint64_t tag = cbor_tag_value(item);
-            cbor_item_t *tagged = cbor_tag_item(item);
-            *offset += snprintf(buffer + *offset, max_len - *offset,
-                "{\"__cbor_tag__\":%llu,\"__cbor_value__\":", (unsigned long long)tag);
-            cbor_to_json(tagged, buffer, offset, max_len);
-            *offset += snprintf(buffer + *offset, max_len - *offset, "}");
-            break;
-        }
-
-        case CBOR_TYPE_FLOAT_CTRL:
-            if (cbor_float_ctrl_is_ctrl(item)) {
-                switch (cbor_ctrl_value(item)) {
-                    case CBOR_CTRL_FALSE:
-                        *offset += snprintf(buffer + *offset, max_len - *offset, "false");
-                        break;
-                    case CBOR_CTRL_TRUE:
-                        *offset += snprintf(buffer + *offset, max_len - *offset, "true");
-                        break;
-                    case CBOR_CTRL_NULL:
-                        *offset += snprintf(buffer + *offset, max_len - *offset, "null");
-                        break;
-                    case CBOR_CTRL_UNDEF:
-                        *offset += snprintf(buffer + *offset, max_len - *offset,
-                            "{\"__cbor_undefined__\":true}");
-                        break;
-                    default:
-                        *offset += snprintf(buffer + *offset, max_len - *offset, "null");
-                }
-            } else {
-                double val = cbor_float_get_float(item);
-                if (val != val) { // NaN
-                    *offset += snprintf(buffer + *offset, max_len - *offset,
-                        "{\"__cbor_float__\":\"NaN\"}");
-                } else if (val == 1.0/0.0) { // Infinity
-                    *offset += snprintf(buffer + *offset, max_len - *offset,
-                        "{\"__cbor_float__\":\"Infinity\"}");
-                } else if (val == -1.0/0.0) { // -Infinity
-                    *offset += snprintf(buffer + *offset, max_len - *offset,
-                        "{\"__cbor_float__\":\"-Infinity\"}");
-                } else {
-                    *offset += snprintf(buffer + *offset, max_len - *offset, "%g", val);
-                }
-            }
-            break;
-
-        default:
-            *offset += snprintf(buffer + *offset, max_len - *offset, "null");
-    }
-}
-
-// Extract JSON string value
-char* extract_json_string(const char *json, const char *key) {
-    char search[256];
-    snprintf(search, sizeof(search), "\"%s\":", key);
-    char *start = strstr(json, search);
-    if (!start) return NULL;
-
-    start += strlen(search);
-    while (*start == ' ' || *start == '\t') start++;
-
-    if (*start == '"') {
-        start++;
-        char *end = strchr(start, '"');
-        if (!end) return NULL;
-        size_t len = end - start;
-        char *result = malloc(len + 1);
-        strncpy(result, start, len);
-        result[len] = '\0';
-        return result;
-    }
-    return NULL;
-}
-
-// Send HTTP response
-void send_response(int client, int status, const char *body) {
-    char response[BUFFER_SIZE];
-    const char *status_text = status == 200 ? "OK" :
-                              status == 400 ? "Bad Request" :
-                              status == 404 ? "Not Found" : "Internal Server Error";
-
-    int len = snprintf(response, sizeof(response),
-        "HTTP/1.1 %d %s\r\n"
-        "Content-Type: application/json\r\n"
-        "Content-Length: %zu\r\n"
-        "Connection: close\r\n"
-        "\r\n%s",
-        status, status_text, strlen(body), body);
-
-    send(client, response, len, 0);
-}
-
-// Handle health check
-void handle_health(int client) {
-    char body[512];
-    snprintf(body, sizeof(body),
-        "{\"status\":\"ok\",\"library\":\"%s\",\"version\":\"%s\",\"language\":\"c\"}",
-        LIBRARY_NAME, LIBRARY_VERSION);
-    send_response(client, 200, body);
-}
-
-// Handle decode request
-void handle_decode(int client, const char *body_content) {
-    char *hex = extract_json_string(body_content, "hex");
-    if (!hex) {
-        send_response(client, 400, "{\"success\":false,\"error\":\"Missing \\\"hex\\\" field\"}");
-        return;
-    }
-
-    struct timespec start, end;
-    clock_gettime(CLOCK_MONOTONIC, &start);
-
-    size_t len;
-    unsigned char *bytes = malloc(strlen(hex) / 2 + 1);
-    if (hex_to_bytes(hex, bytes, &len) != 0) {
-        free(bytes);
-        free(hex);
-        send_response(client, 200, "{\"success\":false,\"error\":\"Invalid hex string\"}");
-        return;
-    }
-
-    struct cbor_load_result result;
-    cbor_item_t *item = cbor_load(bytes, len, &result);
-    free(bytes);
-    free(hex);
-
-    if (result.error.code != CBOR_ERR_NONE) {
-        char error_msg[256];
-        snprintf(error_msg, sizeof(error_msg),
-            "{\"success\":false,\"error\":\"CBOR decode error at position %zu\"}",
-            result.error.position);
-        send_response(client, 200, error_msg);
-        return;
-    }
-
-    clock_gettime(CLOCK_MONOTONIC, &end);
-    double duration = (end.tv_sec - start.tv_sec) * 1000.0 +
-                      (end.tv_nsec - start.tv_nsec) / 1000000.0;
-
-    char *json_buffer = malloc(BUFFER_SIZE);
-    size_t offset = 0;
-    offset += snprintf(json_buffer + offset, BUFFER_SIZE - offset,
-        "{\"success\":true,\"result\":");
-    cbor_to_json(item, json_buffer, &offset, BUFFER_SIZE - 100);
-    offset += snprintf(json_buffer + offset, BUFFER_SIZE - offset,
-        ",\"duration_ms\":%.3f}", duration);
-
-    cbor_decref(&item);
-
-    send_response(client, 200, json_buffer);
-    free(json_buffer);
-}
-
-// Handle encode request (simplified - just return error for now)
-void handle_encode(int client, const char *body_content) {
-    // Encoding from JSON to CBOR is complex - simplified implementation
-    send_response(client, 200,
-        "{\"success\":false,\"error\":\"Encoding not implemented in C container\"}");
-}
-
-// Parse HTTP request
-void handle_client(int client) {
-    char buffer[BUFFER_SIZE];
-    ssize_t bytes_read = recv(client, buffer, sizeof(buffer) - 1, 0);
-    if (bytes_read <= 0) {
-        close(client);
-        return;
-    }
-    buffer[bytes_read] = '\0';
-
-    // Parse method and path
-    char method[16], path[256];
-    sscanf(buffer, "%15s %255s", method, path);
-
-    // Check Content-Length for size limit
-    char *cl_header = strstr(buffer, "Content-Length:");
-    if (cl_header) {
-        long content_length = strtol(cl_header + 15, NULL, 10);
-        if (content_length > MAX_BODY_SIZE) {
-            send_response(client, 413, "{\"success\":false,\"error\":\"Request body too large (max 10MB)\"}");
-            close(client);
-            return;
-        }
-    }
-
-    // Find body (after double CRLF)
-    char *body = strstr(buffer, "\r\n\r\n");
-    if (body) body += 4;
-
-    if (strcmp(method, "GET") == 0 && strcmp(path, "/health") == 0) {
-        handle_health(client);
-    } else if (strcmp(method, "POST") == 0 && strcmp(path, "/decode") == 0) {
-        handle_decode(client, body ? body : "");
-    } else if (strcmp(method, "POST") == 0 && strcmp(path, "/encode") == 0) {
-        handle_encode(client, body ? body : "");
-    } else {
-        send_response(client, 404, "{\"error\":\"Not found\"}");
-    }
-
-    close(client);
-}
-
-int main() {
-    int server_fd;
-    struct sockaddr_in address;
-    int opt = 1;
-
-    if ((server_fd = socket(AF_INET, SOCK_STREAM, 0)) == 0) {
-        perror("socket failed");
-        exit(EXIT_FAILURE);
-    }
-
-    setsockopt(server_fd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt));
-
-    address.sin_family = AF_INET;
-    address.sin_addr.s_addr = INADDR_ANY;
-    address.sin_port = htons(PORT);
-
-    if (bind(server_fd, (struct sockaddr *)&address, sizeof(address)) < 0) {
-        perror("bind failed");
-        exit(EXIT_FAILURE);
-    }
-
-    if (listen(server_fd, 10) < 0) {
-        perror("listen failed");
-        exit(EXIT_FAILURE);
-    }
-
-    printf("CBOR test container (%s %s) listening on port %d\n",
-           LIBRARY_NAME, LIBRARY_VERSION, PORT);
-
-    while (1) {
-        int client;
-        socklen_t addrlen = sizeof(address);
-        if ((client = accept(server_fd, (struct sockaddr *)&address, &addrlen)) < 0) {
-            perror("accept failed");
-            continue;
-        }
-        handle_client(client);
-    }
-
-    return 0;
-}
+int main(void){signal(SIGPIPE,SIG_IGN);int server=socket(AF_INET,SOCK_STREAM,0),one=1;setsockopt(server,SOL_SOCKET,SO_REUSEADDR,&one,sizeof(one));struct sockaddr_in addr={.sin_family=AF_INET,.sin_port=htons(8080),.sin_addr.s_addr=INADDR_ANY};if(bind(server,(struct sockaddr*)&addr,sizeof(addr))||listen(server,32))return 1;for(;;){int fd=accept(server,NULL,NULL);if(fd<0)continue;pid_t pid=fork();if(pid==0){close(server);struct timeval timeout={5,0};setsockopt(fd,SOL_SOCKET,SO_RCVTIMEO,&timeout,sizeof(timeout));alarm(4);handle(fd);close(fd);_exit(0);}if(pid>0){int status=0;while(waitpid(pid,&status,0)<0&&errno==EINTR){}if(WIFSIGNALED(status))send_response(fd,error(WTERMSIG(status)==SIGALRM?"resource_limit":"codec_error",WTERMSIG(status)==SIGALRM?"Native request exceeded 4 seconds":"Native codec process terminated by a signal"));}else send_response(fd,error("resource_limit","Cannot fork codec process"));close(fd);}}

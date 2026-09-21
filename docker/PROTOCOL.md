@@ -1,195 +1,53 @@
-# CBOR Test Container Protocol
+# TACO protocol 3
 
-## Overview
+Each adapter reports its **installed** library/runtime version, `protocolVersion: 3`, supported `profiles` and `operations` from `GET /health`. Versioned lockfiles, adapter hashes, image IDs/digests and the corpus hash accompany observations. Native data-model limitations are stated in `fidelity`.
 
-Each CBOR library container implements a simple HTTP API for encoding and decoding CBOR data. This protocol ensures fair, isolated testing across different programming languages and libraries.
+`POST /decode` takes `{hex, profile, options}` and returns `{success:true,result:<typed value>}`. `POST /encode` takes `{value:<typed value>,profile,options}` and returns `{success:true,hex}`. `nativeRoundtrip:true` advertises `/roundtrip`, which decodes and encodes inside the library while retaining its native metadata. Otherwise exact byte roundtrips use the typed encode endpoint.
 
-## Endpoints
+Every value has a type:
 
-### Health Check
+| CBOR type | JSON representation |
+| --- | --- |
+| Integer | `{"type":"integer","value":"18446744073709551615"}` |
+| Float | `{"type":"float","value":"1"}`; `-0`, `Infinity`, `-Infinity` also use strings |
+| NaN | `{"type":"float","value":"nan:0:9223372036854775808"}`: sign and significand extended to 64 bits |
+| Bytes | `{"type":"bytes","value":"0102"}` |
+| Text | `{"type":"text","value":"0102"}` |
+| Simple | `{"type":"simple","value":23}` (20 false, 21 true, 22 null, 23 undefined) |
+| Array | `{"type":"array","value":[<typed value>,...]}` |
+| Map | `{"type":"map","value":[[<typed key>,<typed value>],...]}` |
+| Tag | `{"type":"tag","tag":"18446744073709551615","value":<typed content>}` |
 
-```
-GET /health
-Response: {"status": "ok", "library": "library-name", "version": "x.y.z", "language": "rust|python|node|go|..."}
-```
+Map keys are never object-property names. Integer strings never match text; integral floats never match integers. Floats compare by their IEEE value, so equivalent decimal spellings match. NaN sign and payload are preserved when the native library exposes them. Map order is ignored for semantic comparison; entries and duplicates remain significant. Tags are retained without automatic semantic unwrapping. In particular, bignum tag content is the original **byte string**, not decimal text.
 
-### Decode CBOR
+Failures return `{success:false,error:{code,message,origin?}}`. Codes separate `malformed`, `invalid`, `non_deterministic`, `unsupported`, `resource_limit`, `codec_error`, `adapter_limitation` and `bridge_error`. Only a fixture's explicitly allowed failure classes can satisfy a negative expectation. Missing methods, invalid bridge JSON, request errors and unrelated resource limits never count as successful malformed-input rejection.
 
-```
-POST /decode
-Content-Type: application/json
+Operations are scored separately: decode, encode, semantic roundtrip, byte roundtrip, deterministic encoding, incremental stream decoding, CDDL validation, CIP-21 validation and COSE signature verification. Successful encoder output is parsed by the independent reference scanner; no adapter's echoed hex or decoded response serves as its own oracle. Deterministic cases additionally assert exact expected bytes and key-order policy.
 
-Request:
-{
-  "hex": "1864"  // CBOR bytes as hex string (no 0x prefix)
-}
+Every scheduled case stays in the denominator. Reports include requirement counts and `not_tested` entries in the catalog. Rows with adapter or infrastructure faults are not eligible for ranking. A subset run names its expected libraries explicitly; an unavailable required service fails the run. Native library rejections/mismatches remain observations rather than failing CI, while harness, fixture or infrastructure failures fail CI.
 
-Response (success):
-{
-  "success": true,
-  "result": <decoded_value>,
-  "duration_ms": 0.123
-}
+The Node bridge runs each library in a worker with a 2 second codec execution and 256 MB heap budget. Schema operations have a separate 5 second budget, reported in health metadata, to accommodate WASM compilation and ledger-schema evaluation; the policy applies to both CDDL and CIP-21 operations for every Node adapter. The HTTP transport allows 10 seconds so execution limits are returned as classified responses. A timed-out worker is terminated and replaced for the next operation. Docker imposes additional process and memory limits. These resource policies are reported independently of CBOR validity.
 
-Response (error):
-{
-  "success": false,
-  "error": "Error message describing the failure"
-}
-```
+## Extension operations
 
-### Encode to CBOR
+`POST /operation` takes `{operation, hex, profile, options}`. The operation must
+be advertised in health metadata; absence is scored as unsupported without
+calling an ordinary decoder or encoder. The Nachos adapter exposes:
 
-```
-POST /encode
-Content-Type: application/json
+- `stream-decode`: `options.chunkSizes` is a repeating list of positive chunk
+  lengths. Returns a typed array containing each complete sequence item.
+- `cddl-validate`: `options.schema` and optional `root` select a CDDL schema.
+  Returns typed true for a match or a classified validation failure.
+- `cip21-validate`: optional `catalystRegistration` selects that signing workflow.
+  Uses the pinned Conway schema and serialized CIP-21 policy checks.
+- `cose-verify`: an explicit trusted public JWK in `options.key` verifies Sign1;
+  `messageType: "Sign"` and `keys` verify every signer. Optional `externalAAD` and
+  `detachedPayload` are hex. Returns typed true or false for the cryptographic
+  result; malformed envelopes or incompatible policies return failures.
 
-Request:
-{
-  "value": <value_to_encode>
-}
-
-Response (success):
-{
-  "success": true,
-  "hex": "1864",
-  "duration_ms": 0.123
-}
-
-Response (error):
-{
-  "success": false,
-  "error": "Error message describing the failure"
-}
-```
-
-## Type Mapping
-
-Since JSON cannot represent all CBOR types, we use special markers:
-
-### Byte Strings
-```json
-{"__cbor_bytes__": "0102030405"}
-```
-Represents CBOR byte string with hex-encoded content.
-
-### Special Floats
-```json
-{"__cbor_float__": "NaN"}
-{"__cbor_float__": "Infinity"}
-{"__cbor_float__": "-Infinity"}
-```
-
-### Large Integers
-Integers outside JavaScript's safe integer range (-2^53+1 to 2^53-1) are represented as strings:
-```json
-"18446744073709551615"
-```
-
-### CBOR Tags
-```json
-{
-  "__cbor_tag__": 121,
-  "__cbor_value__": [1, 2, 3]
-}
-```
-
-## Tag Semantics and Comparison
-
-The Docker runner interprets common tags into semantic values when matching against expected outputs. This section documents the expected behavior for different tag classes.
-
-### Semantic Tags (Interpreted)
-
-These tags are interpreted to their semantic meaning during comparison:
-
-| Tag | Name | Interpretation |
-|-----|------|----------------|
-| 0 | Date/Time String | Interpreted as ISO 8601 date string |
-| 1 | Epoch Timestamp | Interpreted as Unix epoch (seconds) |
-| 2 | Positive Bignum | Converted to BigInt/large integer string |
-| 3 | Negative Bignum | Converted to negative BigInt/large integer string |
-| 24 | Encoded CBOR | Nested CBOR bytes, decoded recursively |
-| 55799 | Self-Describe CBOR | Unwrapped, tag ignored for comparison |
-
-### Cardano/Plutus Tags (Interpreted)
-
-These tags are specific to Cardano Plutus Data encoding and are interpreted during comparison:
-
-| Tag | Name | Interpretation |
-|-----|------|----------------|
-| 121-127 | Plutus Constructor 0-6 | Interpreted as `{constructor: N-121, fields: [...]}` |
-| 102 | Plutus Alternative Constructor | Interpreted as `{constructor: <id>, fields: [...]}` from `[constructor_id, fields]` |
-
-### Set Tags (Unwrapped)
-
-| Tag | Name | Behavior |
-|-----|------|----------|
-| 258 | Set | Unwrapped to array for comparison |
-
-### Unknown Tags
-
-Tags not listed above are unwrapped to their contained value during comparison. Libraries that preserve unknown tags will still pass tests as long as the unwrapped value matches.
-
-### Implementation Notes
-
-1. **Tag-preserving libraries** should use the `__cbor_tag__` marker in JSON output
-2. **Semantic interpretation** happens in the test runner, not containers
-3. **Round-trip encoding** should preserve Plutus constructor semantics
-4. **Comparison order**: Tags are interpreted before deep equality check
-
-### Undefined
-```json
-{"__cbor_undefined__": true}
-```
-
-## Null, Undefined, and Missing Keys
-
-CBOR distinguishes between these concepts, but JSON conflates them. This protocol handles them as follows:
-
-| CBOR Value | JSON Representation | Notes |
-|------------|---------------------|-------|
-| `null` (simple value 22) | `null` | Direct mapping |
-| `undefined` (simple value 23) | `{"__cbor_undefined__": true}` | Marker required |
-| Missing map key | Key absent from object | Standard JSON behavior |
-
-## Precision Guarantees
-
-| Type | Precision | Notes |
-|------|-----------|-------|
-| Integers ≤ 2^53-1 | Exact | JSON number |
-| Integers > 2^53-1 | Exact | String representation |
-| Float16 | Best effort | May lose precision in conversion |
-| Float32 | IEEE 754 single | Full precision preserved |
-| Float64 | IEEE 754 double | Full precision preserved |
-
-## Test Pass Criteria
-
-A test is considered **passed** when:
-
-1. For `shouldSucceed: true` tests:
-   - Decode returns `success: true`
-   - The `result` deeply equals `expectedOutput` after normalization
-   - String representations of large integers match their numeric equivalents
-
-2. For `shouldSucceed: false` tests:
-   - Decode returns `success: false`
-   - An error message is provided
-
-Partial decoding (returning some data before an error) is considered a **failure**.
-
-## Container Requirements
-
-1. **Port**: Each container listens on port 8080 internally
-2. **Timeout**: Requests should complete within 5 seconds
-3. **Memory**: Containers should handle payloads up to 10MB
-4. **Concurrency**: Handle at least 10 concurrent requests
-
-## Error Handling
-
-Containers should return appropriate error messages for:
-- Invalid hex input
-- Malformed CBOR data
-- Unsupported CBOR features
-- Encoding failures
-
-Always return valid JSON, even for errors.
+These operations run in the same terminable codec workers as ordinary decoding.
+WASM traps, unavailable algorithms, unsupported operations and resource limits
+cannot count as successful rejection of a schema-invalid value. Cryptographic
+fixtures use published COSE/CWT vectors and signatures produced independently
+with node-cbor and Web Crypto, including RFC 9864 identifiers. Core CBOR fixture
+expectations continue to use the independent wire oracle.

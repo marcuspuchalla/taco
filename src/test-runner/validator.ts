@@ -13,6 +13,16 @@ export class TestValidator {
     const errors: string[] = [];
     const warnings: string[] = [];
 
+    if (testCase.schemaVersion === 3) {
+      const { validateValue } = require('../../docker/shared/protocol.mjs');
+      if (!testCase.id || !testCase.operation || !testCase.profile || !testCase.origin || !testCase.requirementIds?.length) errors.push('Missing v3 fixture metadata');
+      for (const outcome of testCase.anyOf ?? [testCase.expected]) {
+        if (!outcome) errors.push('Missing outcome');
+        else if (outcome.success) { const error = validateValue(outcome.value); if (error) errors.push(error); }
+        else if (!outcome.errorCodes?.length) errors.push('Missing rejection classes');
+      }
+      return { valid: errors.length === 0, errors, warnings };
+    }
     // Required fields
     if (!testCase.id || testCase.id.trim() === '') {
       errors.push('Test case must have a non-empty id');

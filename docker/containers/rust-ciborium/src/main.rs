@@ -3,143 +3,44 @@
 
 use ciborium::value::Value;
 use serde_json::{json, Value as JsonValue};
-use std::io::{Read, Write};
+use std::io::Read;
 use std::time::Instant;
 use tiny_http::{Header, Method, Response, Server};
 
 const PORT: u16 = 8080;
 const LIBRARY_NAME: &str = "ciborium";
-const LIBRARY_VERSION: &str = "0.2.2";
+const LIBRARY_VERSION: &str = env!("CIBORIUM_VERSION");
 const LANGUAGE: &str = "rust";
 const MAX_BODY_SIZE: usize = 10 * 1024 * 1024; // 10MB limit
 
-/// Convert CBOR Value to JSON-safe format with type markers
+/// Conversion uses native ciborium Values; it never repairs values from input bytes.
 fn cbor_to_json(value: Value) -> JsonValue {
     match value {
-        Value::Integer(i) => {
-            let num = i128::from(i);
-            // Check if it fits in JavaScript safe integer range
-            if num > 9007199254740991 || num < -9007199254740991 {
-                json!(num.to_string())
-            } else {
-                json!(num)
-            }
-        }
-        Value::Bytes(bytes) => {
-            json!({ "__cbor_bytes__": hex::encode(&bytes) })
-        }
-        Value::Float(f) => {
-            if f.is_nan() {
-                json!({"__cbor_float__": "NaN"})
-            } else if f.is_infinite() {
-                if f.is_sign_positive() {
-                    json!({"__cbor_float__": "Infinity"})
-                } else {
-                    json!({"__cbor_float__": "-Infinity"})
-                }
-            } else {
-                json!(f)
-            }
-        }
-        Value::Text(s) => json!(s),
-        Value::Bool(b) => json!(b),
-        Value::Null => json!(null),
-        Value::Array(arr) => {
-            let converted: Vec<JsonValue> = arr.into_iter().map(cbor_to_json).collect();
-            json!(converted)
-        }
-        Value::Map(map) => {
-            let mut result = serde_json::Map::new();
-            for (k, v) in map {
-                let key = match k {
-                    Value::Text(s) => s,
-                    Value::Integer(i) => i128::from(i).to_string(),
-                    Value::Bytes(b) => hex::encode(&b),
-                    _ => format!("{:?}", k),
-                };
-                result.insert(key, cbor_to_json(v));
-            }
-            json!(result)
-        }
-        Value::Tag(tag, inner) => {
-            json!({
-                "__cbor_tag__": tag,
-                "__cbor_value__": cbor_to_json(*inner)
-            })
-        }
-        _ => json!(null),
+        Value::Integer(i) => json!({"type":"integer","value":i128::from(i).to_string()}),
+        Value::Bytes(b) => json!({"type":"bytes","value":hex::encode(b)}),
+        Value::Text(s) => json!({"type":"text","value":s}),
+        Value::Bool(b) => json!({"type":"simple","value":if b {21} else {20}}),
+        Value::Null => json!({"type":"simple","value":22}),
+        Value::Float(f) => { let text = if f.is_nan() { format!("nan:{}:{}", f.to_bits() >> 63, ((f.to_bits() & ((1u64 << 52)-1)) as u128) << 12) } else if f.is_infinite() { if f.is_sign_positive() {"Infinity".into()} else {"-Infinity".into()} } else { f.to_string() }; json!({"type":"float","value":text}) },
+        Value::Array(a) => json!({"type":"array","value":a.into_iter().map(cbor_to_json).collect::<Vec<_>>()}),
+        Value::Map(m) => json!({"type":"map","value":m.into_iter().map(|(k,v)|vec![cbor_to_json(k),cbor_to_json(v)]).collect::<Vec<_>>()}),
+        Value::Tag(t,v) => json!({"type":"tag","tag":t.to_string(),"value":cbor_to_json(*v)}),
+        _ => json!({"type":"unsupported-native-value","value":null}),
     }
 }
-
-/// Convert JSON value to CBOR Value
-fn json_to_cbor(value: JsonValue) -> Value {
-    match value {
-        JsonValue::Null => Value::Null,
-        JsonValue::Bool(b) => Value::Bool(b),
-        JsonValue::Number(n) => {
-            if let Some(i) = n.as_i64() {
-                Value::Integer(i.into())
-            } else if let Some(f) = n.as_f64() {
-                Value::Float(f)
-            } else {
-                Value::Null
-            }
-        }
-        JsonValue::String(s) => {
-            // Check if it's a large integer string
-            if let Ok(i) = s.parse::<i128>() {
-                if i <= i64::MAX as i128 && i >= i64::MIN as i128 {
-                    Value::Integer((i as i64).into())
-                } else {
-                    // For very large integers, keep as text
-                    Value::Text(s)
-                }
-            } else {
-                Value::Text(s)
-            }
-        }
-        JsonValue::Array(arr) => {
-            let converted: Vec<Value> = arr.into_iter().map(json_to_cbor).collect();
-            Value::Array(converted)
-        }
-        JsonValue::Object(obj) => {
-            // Check for special markers
-            if let Some(bytes_hex) = obj.get("__cbor_bytes__") {
-                if let Some(hex_str) = bytes_hex.as_str() {
-                    if let Ok(bytes) = hex::decode(hex_str) {
-                        return Value::Bytes(bytes);
-                    }
-                }
-            }
-
-            if let Some(float_str) = obj.get("__cbor_float__") {
-                if let Some(s) = float_str.as_str() {
-                    return match s {
-                        "NaN" => Value::Float(f64::NAN),
-                        "Infinity" => Value::Float(f64::INFINITY),
-                        "-Infinity" => Value::Float(f64::NEG_INFINITY),
-                        _ => Value::Null,
-                    };
-                }
-            }
-
-            if let (Some(tag), Some(inner)) = (obj.get("__cbor_tag__"), obj.get("__cbor_value__")) {
-                if let Some(tag_num) = tag.as_u64() {
-                    return Value::Tag(tag_num, Box::new(json_to_cbor(inner.clone())));
-                }
-            }
-
-            if obj.contains_key("__cbor_undefined__") {
-                return Value::Null; // ciborium doesn't have undefined
-            }
-
-            // Regular map
-            let mut map = Vec::new();
-            for (k, v) in obj {
-                map.push((Value::Text(k), json_to_cbor(v)));
-            }
-            Value::Map(map)
-        }
+fn json_to_cbor(item: &JsonValue) -> Result<Value,String> {
+    let value = &item["value"];
+    let text = || value.as_str().ok_or_else(||"Expected string payload".to_string());
+    match item["type"].as_str().unwrap_or("") {
+        "integer" => { let n = text()?.parse::<i128>().map_err(|e|e.to_string())?; Ok(Value::Integer(ciborium::value::Integer::try_from(n).map_err(|e|e.to_string())?)) },
+        "float" => { let s=text()?; let f = if s.starts_with("nan:") { let parts:Vec<_>=s.split(':').collect(); let sign=parts[1].parse::<u64>().map_err(|e|e.to_string())?; let payload=parts[2].parse::<u128>().map_err(|e|e.to_string())?; f64::from_bits((sign<<63)|(2047u64<<52)|((payload>>12) as u64)) } else { match s { "Infinity"=>f64::INFINITY, "-Infinity"=>f64::NEG_INFINITY, "NaN"=>f64::NAN, _=>s.parse::<f64>().map_err(|e|e.to_string())? } }; Ok(Value::Float(f)) },
+        "bytes" => Ok(Value::Bytes(hex::decode(text()?).map_err(|e|e.to_string())?)),
+        "text" => Ok(Value::Text(text()?.into())),
+        "simple" => match value.as_u64() { Some(20)=>Ok(Value::Bool(false)),Some(21)=>Ok(Value::Bool(true)),Some(22)=>Ok(Value::Null),_=>Err("Unsupported simple value in ciborium Value".into()) },
+        "array" => Ok(Value::Array(value.as_array().ok_or("Expected array")?.iter().map(json_to_cbor).collect::<Result<Vec<_>,_>>()?)),
+        "map" => Ok(Value::Map(value.as_array().ok_or("Expected map entries")?.iter().map(|p|Ok((json_to_cbor(&p[0])?,json_to_cbor(&p[1])?))).collect::<Result<Vec<_>,String>>()?)),
+        "tag" => Ok(Value::Tag(item["tag"].as_str().ok_or("Expected tag")?.parse::<u64>().map_err(|e|e.to_string())?,Box::new(json_to_cbor(value)?))),
+        _ => Err("Unsupported protocol type".into())
     }
 }
 
@@ -157,7 +58,8 @@ fn decode_cbor(hex_string: &str) -> JsonValue {
         }
     };
 
-    let value: Value = match ciborium::from_reader(&bytes[..]) {
+    let mut cursor = std::io::Cursor::new(&bytes);
+    let value: Value = match ciborium::from_reader(&mut cursor) {
         Ok(v) => v,
         Err(e) => {
             return json!({
@@ -167,6 +69,7 @@ fn decode_cbor(hex_string: &str) -> JsonValue {
         }
     };
 
+    if cursor.position() != bytes.len() as u64 { return json!({"success":false,"error":{"code":"malformed","message":"Trailing data"}}); }
     let json_result = cbor_to_json(value);
     let duration_ms = start.elapsed().as_secs_f64() * 1000.0;
 
@@ -181,7 +84,7 @@ fn decode_cbor(hex_string: &str) -> JsonValue {
 fn encode_cbor(value: JsonValue) -> JsonValue {
     let start = Instant::now();
 
-    let cbor_value = json_to_cbor(value);
+    let cbor_value = match json_to_cbor(&value) { Ok(v)=>v,Err(e)=>return json!({"success":false,"error":{"code":"unsupported","message":e}}) };
 
     let mut bytes = Vec::new();
     if let Err(e) = ciborium::into_writer(&cbor_value, &mut bytes) {
@@ -202,7 +105,8 @@ fn encode_cbor(value: JsonValue) -> JsonValue {
 }
 
 fn main() {
-    let addr = format!("0.0.0.0:{}", PORT);
+    let port = std::env::var("PORT").ok().and_then(|p|p.parse::<u16>().ok()).unwrap_or(PORT);
+    let addr = format!("0.0.0.0:{}", port);
     let server = Server::http(&addr).expect("Failed to start server");
 
     println!(
@@ -220,7 +124,7 @@ fn main() {
                     "status": "ok",
                     "library": LIBRARY_NAME,
                     "version": LIBRARY_VERSION,
-                    "language": LANGUAGE
+                    "language": LANGUAGE, "runtime":env!("RUST_RUNTIME"), "protocolVersion":3, "profiles":["permissive"], "operations":["decode","encode","roundtrip","byte-roundtrip"], "fidelity":"Native ciborium Value; all map entries preserved"
                 });
                 Response::from_string(body.to_string()).with_header(content_type)
             }

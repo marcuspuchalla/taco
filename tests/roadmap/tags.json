@@ -1,0 +1,2324 @@
+{
+  "schemaVersion": 3,
+  "testCases": [
+    {
+      "schemaVersion": 3,
+      "id": "rfc9164.ip-addresses-valid-0/decode",
+      "description": "rfc9164.ip-addresses-valid-0",
+      "category": "roadmap",
+      "inputHex": "d83444c0000201",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9164.ip-addresses"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9164.html",
+        "bytesSha256": "cb723e80b21d379ccc319d2cf01b20ab0dc5f9568af33ae25e68d728058d861c"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "52",
+          "value": {
+            "type": "bytes",
+            "value": "c0000201"
+          }
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9164.ip-addresses-valid-1/decode",
+      "description": "rfc9164.ip-addresses-valid-1",
+      "category": "roadmap",
+      "inputHex": "d83482181843c00002",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9164.ip-addresses"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9164.html",
+        "bytesSha256": "9a86f6aaab39053f97ee2f3114bf8fcb66ce686fe402dfc07e8d326fd8420640"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "52",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "integer",
+                "value": "24"
+              },
+              {
+                "type": "bytes",
+                "value": "c00002"
+              }
+            ]
+          }
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9164.ip-addresses-valid-2/decode",
+      "description": "rfc9164.ip-addresses-valid-2",
+      "category": "roadmap",
+      "inputHex": "d83682182c4620010db81230",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9164.ip-addresses"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9164.html",
+        "bytesSha256": "41c0dd4e5e55efacfae38270e9db60109819a2a99336c13dfea9003222a0d525"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "54",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "integer",
+                "value": "44"
+              },
+              {
+                "type": "bytes",
+                "value": "20010db81230"
+              }
+            ]
+          }
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9164.ip-addresses-valid-3/decode",
+      "description": "rfc9164.ip-addresses-valid-3",
+      "category": "roadmap",
+      "inputHex": "d83682188040",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9164.ip-addresses"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9164.html",
+        "bytesSha256": "f479ef0af02a1c98ad95bc5045c271e272cf7c771f004a0b8bed6ec649d2cac2"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "54",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "integer",
+                "value": "128"
+              },
+              {
+                "type": "bytes",
+                "value": ""
+              }
+            ]
+          }
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9164.ip-addresses-valid-4/decode",
+      "description": "rfc9164.ip-addresses-valid-4",
+      "category": "roadmap",
+      "inputHex": "d8368350fe800000000000000000000000000001f66465746830",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9164.ip-addresses"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9164.html",
+        "bytesSha256": "409fd59bcb3a0ea82c415dbc342ea8c9d1efd3864772ef5d7b834dff1114fa69"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "54",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "bytes",
+                "value": "fe800000000000000000000000000001"
+              },
+              {
+                "type": "simple",
+                "value": 22
+              },
+              {
+                "type": "text",
+                "value": "eth0"
+              }
+            ]
+          }
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9164.ip-addresses-valid-5/decode",
+      "description": "rfc9164.ip-addresses-valid-5",
+      "category": "roadmap",
+      "inputHex": "d8348344c0000201181802",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9164.ip-addresses"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9164.html",
+        "bytesSha256": "50813a4b7445cb67d9fe6c6ba8baed58ebf05f425b329235c25abffc353b697b"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "52",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "bytes",
+                "value": "c0000201"
+              },
+              {
+                "type": "integer",
+                "value": "24"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ]
+          }
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9164.ip-addresses-valid-6/decode",
+      "description": "rfc9164.ip-addresses-valid-6",
+      "category": "roadmap",
+      "inputHex": "d834824400000000f6",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9164.ip-addresses"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9164.html",
+        "bytesSha256": "db0254d53ea1297b08b987ecd30cb896d034715aac773fd2baf79a73d7bb5061"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "52",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "bytes",
+                "value": "00000000"
+              },
+              {
+                "type": "simple",
+                "value": 22
+              }
+            ]
+          }
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9164.ip-addresses-invalid-0/decode",
+      "description": "rfc9164.ip-addresses-invalid-0",
+      "category": "roadmap",
+      "inputHex": "d83443010203",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9164.ip-addresses"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9164.html",
+        "bytesSha256": "8e259dcdf9c75f5a6c7e2b8e139492ce3a4aafd88207ce651b5011a4902cb2df"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9164.ip-addresses-invalid-1/decode",
+      "description": "rfc9164.ip-addresses-invalid-1",
+      "category": "roadmap",
+      "inputHex": "d8364401020304",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9164.ip-addresses"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9164.html",
+        "bytesSha256": "614ba383a54e28088d40ddf4bf653ca28dfc230cd70dff97e9fc5ef982c38ff3"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9164.ip-addresses-invalid-2/decode",
+      "description": "rfc9164.ip-addresses-invalid-2",
+      "category": "roadmap",
+      "inputHex": "d83482182140",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9164.ip-addresses"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9164.html",
+        "bytesSha256": "00e61ab7b4634337e6eef7add21cece44cf0a72bea35e0db0b14881a83e55fba"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9164.ip-addresses-invalid-3/decode",
+      "description": "rfc9164.ip-addresses-invalid-3",
+      "category": "roadmap",
+      "inputHex": "d83682188140",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9164.ip-addresses"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9164.html",
+        "bytesSha256": "0a99b83cded3544298c3faeda9c5ea0ad4086d285385b28e40b7ba114aa429a4"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9164.ip-addresses-invalid-4/decode",
+      "description": "rfc9164.ip-addresses-invalid-4",
+      "category": "roadmap",
+      "inputHex": "d834822040",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9164.ip-addresses"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9164.html",
+        "bytesSha256": "e6e345a80e4b2653aa4e8149c86f7c7b52ad15c02334d6ac83bdfdd96874bdab"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9164.ip-addresses-invalid-5/decode",
+      "description": "rfc9164.ip-addresses-invalid-5",
+      "category": "roadmap",
+      "inputHex": "d83482f94e0043c00002",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9164.ip-addresses"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9164.html",
+        "bytesSha256": "7f9b9ceaad73063897545ddcb1ddccb81a951c3b05aa0d0530771cebf89fd17f"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9164.ip-addresses-invalid-6/decode",
+      "description": "rfc9164.ip-addresses-invalid-6",
+      "category": "roadmap",
+      "inputHex": "d83682182c4620010db81233",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9164.ip-addresses"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9164.html",
+        "bytesSha256": "36dfde1e8e510b05589382501d5823c190ded10715c4d2aaa15050e2484796ea"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9164.ip-addresses-invalid-7/decode",
+      "description": "rfc9164.ip-addresses-invalid-7",
+      "category": "roadmap",
+      "inputHex": "d83682182c4720010db8123012",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9164.ip-addresses"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9164.html",
+        "bytesSha256": "e5552de3a609d20904b24b6daf5ed19e2f3ff4fd22f2b9a5d09d59d212c6d1a3"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9164.ip-addresses-invalid-8/decode",
+      "description": "rfc9164.ip-addresses-invalid-8",
+      "category": "roadmap",
+      "inputHex": "d83482181844c0000200",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9164.ip-addresses"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9164.html",
+        "bytesSha256": "f73c325d443e1acc83437144a8d6611bd568c9f40c74fa36ed944464bcc20be6"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9164.ip-addresses-invalid-9/decode",
+      "description": "rfc9164.ip-addresses-invalid-9",
+      "category": "roadmap",
+      "inputHex": "d83482004101",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9164.ip-addresses"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9164.html",
+        "bytesSha256": "7b859aa7b78913147e0329ad9f76a9c8cca7913ce471c31e524ab4f92506c4a2"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9164.ip-addresses-invalid-10/decode",
+      "description": "rfc9164.ip-addresses-invalid-10",
+      "category": "roadmap",
+      "inputHex": "d83483181843c0000201",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9164.ip-addresses"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9164.html",
+        "bytesSha256": "6617ed4db05bf1eaa73339c4950ed74bfbf63eb4aab4b85d63703593b3307a43"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9164.ip-addresses-invalid-11/decode",
+      "description": "rfc9164.ip-addresses-invalid-11",
+      "category": "roadmap",
+      "inputHex": "d8348344c0000201181820",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9164.ip-addresses"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9164.html",
+        "bytesSha256": "a316121e06aa437ff94f361799da5341d379304f16fa634b156ba26effee7ef1"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9164.ip-addresses-invalid-12/decode",
+      "description": "rfc9164.ip-addresses-invalid-12",
+      "category": "roadmap",
+      "inputHex": "d8348344c00002011818f5",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9164.ip-addresses"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9164.html",
+        "bytesSha256": "ab49b2b59dd6decd9b8d449164851950a907ee2f49330addd2acaa6e985f435b"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9164.ip-addresses-invalid-13/decode",
+      "description": "rfc9164.ip-addresses-invalid-13",
+      "category": "roadmap",
+      "inputHex": "d8348144c0000201",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9164.ip-addresses"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9164.html",
+        "bytesSha256": "2a60c3af3bec08170d0a89cd73af9a02aeb563286f55f9b2e2c327c7dac59a78"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9164.ip-addresses-invalid-14/decode",
+      "description": "rfc9164.ip-addresses-invalid-14",
+      "category": "roadmap",
+      "inputHex": "d8348444c0000201f60000",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9164.ip-addresses"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9164.html",
+        "bytesSha256": "e37ae50dcb3c2e05bd2d9d84b322ef9bf9313804b70fbfc3bce51a4666524fe7"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-valid-0/decode",
+      "description": "rfc9581.extended-time-valid-0",
+      "category": "roadmap",
+      "inputHex": "d903e9a3011a65313952251a000d534e26a20100251903e8",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "e1f5f474c6a0f172d494d84fbacec49ed338e2453298ffe46cf807c9ee0ae3f2"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "1001",
+          "value": {
+            "type": "map",
+            "value": [
+              [
+                {
+                  "type": "integer",
+                  "value": "1"
+                },
+                {
+                  "type": "integer",
+                  "value": "1697724754"
+                }
+              ],
+              [
+                {
+                  "type": "integer",
+                  "value": "-6"
+                },
+                {
+                  "type": "integer",
+                  "value": "873294"
+                }
+              ],
+              [
+                {
+                  "type": "integer",
+                  "value": "-7"
+                },
+                {
+                  "type": "map",
+                  "value": [
+                    [
+                      {
+                        "type": "integer",
+                        "value": "1"
+                      },
+                      {
+                        "type": "integer",
+                        "value": "0"
+                      }
+                    ],
+                    [
+                      {
+                        "type": "integer",
+                        "value": "-6"
+                      },
+                      {
+                        "type": "integer",
+                        "value": "1000"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-valid-1/decode",
+      "description": "rfc9581.extended-time-valid-1",
+      "category": "roadmap",
+      "inputHex": "d903e9a3011a65313952251a000d534e26a201002201",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "3fe0a092ce188eaa8b6a0d6a98710fb4943861cdb690a15a8784fbb16b6dbee0"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "1001",
+          "value": {
+            "type": "map",
+            "value": [
+              [
+                {
+                  "type": "integer",
+                  "value": "1"
+                },
+                {
+                  "type": "integer",
+                  "value": "1697724754"
+                }
+              ],
+              [
+                {
+                  "type": "integer",
+                  "value": "-6"
+                },
+                {
+                  "type": "integer",
+                  "value": "873294"
+                }
+              ],
+              [
+                {
+                  "type": "integer",
+                  "value": "-7"
+                },
+                {
+                  "type": "map",
+                  "value": [
+                    [
+                      {
+                        "type": "integer",
+                        "value": "1"
+                      },
+                      {
+                        "type": "integer",
+                        "value": "0"
+                      }
+                    ],
+                    [
+                      {
+                        "type": "integer",
+                        "value": "-3"
+                      },
+                      {
+                        "type": "integer",
+                        "value": "1"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-valid-2/decode",
+      "description": "rfc9581.extended-time-valid-2",
+      "category": "roadmap",
+      "inputHex": "d903e9a3011a65313952251a000d534e26a101fb3f50624dd2f1a9fc",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "6e66972dea34a5462244365619e0d5e0dd0786ae5ae63d28125a56a0cfbfa29d"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "1001",
+          "value": {
+            "type": "map",
+            "value": [
+              [
+                {
+                  "type": "integer",
+                  "value": "1"
+                },
+                {
+                  "type": "integer",
+                  "value": "1697724754"
+                }
+              ],
+              [
+                {
+                  "type": "integer",
+                  "value": "-6"
+                },
+                {
+                  "type": "integer",
+                  "value": "873294"
+                }
+              ],
+              [
+                {
+                  "type": "integer",
+                  "value": "-7"
+                },
+                {
+                  "type": "map",
+                  "value": [
+                    [
+                      {
+                        "type": "integer",
+                        "value": "1"
+                      },
+                      {
+                        "type": "float",
+                        "value": "0.001"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-valid-3/decode",
+      "description": "rfc9581.extended-time-valid-3",
+      "category": "roadmap",
+      "inputHex": "d903e9a3011a32b9e05d2973416d65726963612f4c6f735f416e67656c65732aa164752d636166686562726577",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "bc177dbb7e30b18031dc15fdf18b8dfd2c3396d5ad9ca7c46b938f6379112b45"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "1001",
+          "value": {
+            "type": "map",
+            "value": [
+              [
+                {
+                  "type": "integer",
+                  "value": "1"
+                },
+                {
+                  "type": "integer",
+                  "value": "851042397"
+                }
+              ],
+              [
+                {
+                  "type": "integer",
+                  "value": "-10"
+                },
+                {
+                  "type": "text",
+                  "value": "America/Los_Angeles"
+                }
+              ],
+              [
+                {
+                  "type": "integer",
+                  "value": "-11"
+                },
+                {
+                  "type": "map",
+                  "value": [
+                    [
+                      {
+                        "type": "text",
+                        "value": "u-ca"
+                      },
+                      {
+                        "type": "text",
+                        "value": "hebrew"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-valid-4/decode",
+      "description": "rfc9581.extended-time-valid-4",
+      "category": "roadmap",
+      "inputHex": "d903e9a401000d010a662b32333a35390ba164752d6361826769736c616d696365636976696c",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "f9821957d42f26d6db30b4820b67143466979868a7fc915106a29a3aae04619b"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "1001",
+          "value": {
+            "type": "map",
+            "value": [
+              [
+                {
+                  "type": "integer",
+                  "value": "1"
+                },
+                {
+                  "type": "integer",
+                  "value": "0"
+                }
+              ],
+              [
+                {
+                  "type": "integer",
+                  "value": "13"
+                },
+                {
+                  "type": "integer",
+                  "value": "1"
+                }
+              ],
+              [
+                {
+                  "type": "integer",
+                  "value": "10"
+                },
+                {
+                  "type": "text",
+                  "value": "+23:59"
+                }
+              ],
+              [
+                {
+                  "type": "integer",
+                  "value": "11"
+                },
+                {
+                  "type": "map",
+                  "value": [
+                    [
+                      {
+                        "type": "text",
+                        "value": "u-ca"
+                      },
+                      {
+                        "type": "array",
+                        "value": [
+                          {
+                            "type": "text",
+                            "value": "islamic"
+                          },
+                          {
+                            "type": "text",
+                            "value": "civil"
+                          }
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-valid-5/decode",
+      "description": "rfc9581.extended-time-valid-5",
+      "category": "roadmap",
+      "inputHex": "d903e9a701002118ff2318fe2419ffff27fb3f60624dd2f1a9fc3903e66769676e6f7265646c6578706572696d656e74616cf4",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "d76fda326d0b3d0f2e856d0ad25df87750cbf46834183df635ac8a49847f66e0"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "1001",
+          "value": {
+            "type": "map",
+            "value": [
+              [
+                {
+                  "type": "integer",
+                  "value": "1"
+                },
+                {
+                  "type": "integer",
+                  "value": "0"
+                }
+              ],
+              [
+                {
+                  "type": "integer",
+                  "value": "-2"
+                },
+                {
+                  "type": "integer",
+                  "value": "255"
+                }
+              ],
+              [
+                {
+                  "type": "integer",
+                  "value": "-4"
+                },
+                {
+                  "type": "integer",
+                  "value": "254"
+                }
+              ],
+              [
+                {
+                  "type": "integer",
+                  "value": "-5"
+                },
+                {
+                  "type": "integer",
+                  "value": "65535"
+                }
+              ],
+              [
+                {
+                  "type": "integer",
+                  "value": "-8"
+                },
+                {
+                  "type": "float",
+                  "value": "0.002"
+                }
+              ],
+              [
+                {
+                  "type": "integer",
+                  "value": "-999"
+                },
+                {
+                  "type": "text",
+                  "value": "ignored"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "value": "experimental"
+                },
+                {
+                  "type": "simple",
+                  "value": 20
+                }
+              ]
+            ]
+          }
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-valid-6/decode",
+      "description": "rfc9581.extended-time-valid-6",
+      "category": "roadmap",
+      "inputHex": "d903e9a101f97c00",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "7c4a3d9d5c28d6932ec809b7dd7036ec797fdc3f6ff012e554f6d4acbb1f1627"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "1001",
+          "value": {
+            "type": "map",
+            "value": [
+              [
+                {
+                  "type": "integer",
+                  "value": "1"
+                },
+                {
+                  "type": "float",
+                  "value": "Infinity"
+                }
+              ]
+            ]
+          }
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-valid-7/decode",
+      "description": "rfc9581.extended-time-valid-7",
+      "category": "roadmap",
+      "inputHex": "d903e9a101f97e00",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "c482f56020daa68924bf780ab6f6a0fb89bb27feeb0646ddc8bf50b86b7ab863"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "1001",
+          "value": {
+            "type": "map",
+            "value": [
+              [
+                {
+                  "type": "integer",
+                  "value": "1"
+                },
+                {
+                  "type": "float",
+                  "value": "nan:0:9223372036854775808"
+                }
+              ]
+            ]
+          }
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-valid-8/decode",
+      "description": "rfc9581.extended-time-valid-8",
+      "category": "roadmap",
+      "inputHex": "d903e9a201002c6a6578706572696d656e74",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "78174a98863b2e5550329153da67a3af90cab5fe6856fb9e6cdc4b62a3fd078e"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "1001",
+          "value": {
+            "type": "map",
+            "value": [
+              [
+                {
+                  "type": "integer",
+                  "value": "1"
+                },
+                {
+                  "type": "integer",
+                  "value": "0"
+                }
+              ],
+              [
+                {
+                  "type": "integer",
+                  "value": "-13"
+                },
+                {
+                  "type": "text",
+                  "value": "experiment"
+                }
+              ]
+            ]
+          }
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-valid-9/decode",
+      "description": "rfc9581.extended-time-valid-9",
+      "category": "roadmap",
+      "inputHex": "d903eb82a10100a10101",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "6c4f387c3a42fe46b2196e2f5f0ec4ad7c851eacc08bc0398f662d424c1bfb42"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "1003",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "integer",
+                      "value": "1"
+                    },
+                    {
+                      "type": "integer",
+                      "value": "0"
+                    }
+                  ]
+                ]
+              },
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "integer",
+                      "value": "1"
+                    },
+                    {
+                      "type": "integer",
+                      "value": "1"
+                    }
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-valid-10/decode",
+      "description": "rfc9581.extended-time-valid-10",
+      "category": "roadmap",
+      "inputHex": "d903eb83a10100f6a10101",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "2e2ae04312c5f0b34fe3b7acbdfb7aa38f12de4818def4263ba44b7863293500"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "1003",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "integer",
+                      "value": "1"
+                    },
+                    {
+                      "type": "integer",
+                      "value": "0"
+                    }
+                  ]
+                ]
+              },
+              {
+                "type": "simple",
+                "value": 22
+              },
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "integer",
+                      "value": "1"
+                    },
+                    {
+                      "type": "integer",
+                      "value": "1"
+                    }
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-valid-11/decode",
+      "description": "rfc9581.extended-time-valid-11",
+      "category": "roadmap",
+      "inputHex": "d903eb83f6a10101a10101",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "3fc86cab83da2495246f608c1d74e154bb2093f1b9dbde48ed34f29a3a8e1963"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "1003",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "simple",
+                "value": 22
+              },
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "integer",
+                      "value": "1"
+                    },
+                    {
+                      "type": "integer",
+                      "value": "1"
+                    }
+                  ]
+                ]
+              },
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "integer",
+                      "value": "1"
+                    },
+                    {
+                      "type": "integer",
+                      "value": "1"
+                    }
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-invalid-0/decode",
+      "description": "rfc9581.extended-time-invalid-0",
+      "category": "roadmap",
+      "inputHex": "d903e980",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "929734953b9fd49c98323da32e2ddc01755eadc4c236e3c32b1ba4aee949deac"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-invalid-1/decode",
+      "description": "rfc9581.extended-time-invalid-1",
+      "category": "roadmap",
+      "inputHex": "d903e9a0",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "0fe76f2bc4493cdb59d6f0c400279d254435c3da1600e599f96fb5e5274631c6"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-invalid-2/decode",
+      "description": "rfc9581.extended-time-invalid-2",
+      "category": "roadmap",
+      "inputHex": "d903e9a2010004820001",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "be566f6738e28b8e0af5a27296825e4aa797c44710853dffcb82349784febef1"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-invalid-3/decode",
+      "description": "rfc9581.extended-time-invalid-3",
+      "category": "roadmap",
+      "inputHex": "d903e9a201000000",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "2e2048d1ff461c36945bf434de03d3f5850f910d7597e57db5fe6b2aa5ce7056"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-invalid-4/decode",
+      "description": "rfc9581.extended-time-invalid-4",
+      "category": "roadmap",
+      "inputHex": "d903e9a20100186300",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "d39fc469498c16f9a59ede94829066b3a855213d22f371c51462dbdb95954063"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-invalid-5/decode",
+      "description": "rfc9581.extended-time-invalid-5",
+      "category": "roadmap",
+      "inputHex": "d903e9a201000101",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "9893f37ba54b4304cd17b0a92f585fa8a2fc7260194412ae77dee4417b0a670b"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-invalid-6/decode",
+      "description": "rfc9581.extended-time-invalid-6",
+      "category": "roadmap",
+      "inputHex": "d903e9a20100f501",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "f02681c9f969c07fe380f866f9fff843f170d3e5356d7e70a3eacda2be0d5557"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-invalid-7/decode",
+      "description": "rfc9581.extended-time-invalid-7",
+      "category": "roadmap",
+      "inputHex": "d903e9a3010022012501",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "33662da34e890adddf2bf61aedc77504d5ec4ba21da2d75d85d18ad4df60bb1b"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-invalid-8/decode",
+      "description": "rfc9581.extended-time-invalid-8",
+      "category": "roadmap",
+      "inputHex": "d903e9a201f900002201",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "cfc232b67a35e858b16eff56d2caa3aded7e60422b3a9f6a4a3a9bb3794e7a99"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-invalid-9/decode",
+      "description": "rfc9581.extended-time-invalid-9",
+      "category": "roadmap",
+      "inputHex": "d903e9a2048200012201",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "ee17781fbb497ca677bde11667bc43bbce171e4f6b594522a2adb2daa443b8ac"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-invalid-10/decode",
+      "description": "rfc9581.extended-time-invalid-10",
+      "category": "roadmap",
+      "inputHex": "d903e9a201002220",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "2057f9f6e1098e93ffecf28e9b1eb32d3e5e843b1bea28026531a2f183d213a3"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-invalid-11/decode",
+      "description": "rfc9581.extended-time-invalid-11",
+      "category": "roadmap",
+      "inputHex": "d903e9a3010020000d01",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "6c501cd3eeef4af8a9ab4b9b116be05eb3a708d18545cb28943e6b252ec8f411"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-invalid-12/decode",
+      "description": "rfc9581.extended-time-invalid-12",
+      "category": "roadmap",
+      "inputHex": "d903e9a201002c20",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "4ed87c3491e07621d2d6e2c11db8c578b70b1ee08340dcc5335cc06d63f1cdc1"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-invalid-13/decode",
+      "description": "rfc9581.extended-time-invalid-13",
+      "category": "roadmap",
+      "inputHex": "d903e9a10482f9000001",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "d73beaca2191a6e0a58c3992e6483d769034f10cb05a2de4d1f08b8881535f75"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-invalid-14/decode",
+      "description": "rfc9581.extended-time-invalid-14",
+      "category": "roadmap",
+      "inputHex": "d903e9a1058200f93c00",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "63a92029b0fd694d1f63c11cc27a9f7e0c53e83574535a1349cbcb4bfaaf116c"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-invalid-15/decode",
+      "description": "rfc9581.extended-time-invalid-15",
+      "category": "roadmap",
+      "inputHex": "d903e9a1048100",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "440c0e1070a452109e929f535e7fa05be51f3d8355600b3126452c0d38da8306"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-invalid-16/decode",
+      "description": "rfc9581.extended-time-invalid-16",
+      "category": "roadmap",
+      "inputHex": "d903e9a2010021190100",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "dc1f2df1460f6562775c2baf78415089a997da3a3ec847cb0a76359115834e7d"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-invalid-17/decode",
+      "description": "rfc9581.extended-time-invalid-17",
+      "category": "roadmap",
+      "inputHex": "d903e9a20100241a00010000",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "9f6dd39fb378f385f54df1337477e98dcebc485f2146dc8144008f5446684745"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-invalid-18/decode",
+      "description": "rfc9581.extended-time-invalid-18",
+      "category": "roadmap",
+      "inputHex": "d903e9a20100266130",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "eb19fbe371400cdfab64a510b54a9e0158708fda00eba140044d2151fa977b14"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-invalid-19/decode",
+      "description": "rfc9581.extended-time-invalid-19",
+      "category": "roadmap",
+      "inputHex": "d903e9a201000a662b32343a3030",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "0cc623e64d57585e1039d1f03b7b6191dee17d2bb793743f6888ec2b60a9d63d"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-invalid-20/decode",
+      "description": "rfc9581.extended-time-invalid-20",
+      "category": "roadmap",
+      "inputHex": "d903e9a201000a64612f2e2e",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "8c7d4cc41acfac72c482bd41b4e5ac9e391e64f5241cd1741cdd7bf62535a0fc"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-invalid-21/decode",
+      "description": "rfc9581.extended-time-invalid-21",
+      "category": "roadmap",
+      "inputHex": "d903e9a201000a662b30313a3630",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "ef4eb610e9cbb8dff173c1d2e6bf637d700f06f39200a72b9871cb15c8af33b2"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-invalid-22/decode",
+      "description": "rfc9581.extended-time-invalid-22",
+      "category": "roadmap",
+      "inputHex": "d903e9a301000a635554432963555443",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "0e3b7efc3eb74e94f9eb40ed100c94bf4236d260ab20827dc86fe5cb0a375f61"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-invalid-23/decode",
+      "description": "rfc9581.extended-time-invalid-23",
+      "category": "roadmap",
+      "inputHex": "d903e9a301000ba164752d636161782aa164752d63616178",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "74708b72400ca1e1c34d449ad8c2df86dfa9c738f6b6b93ec0e11086f811e740"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-invalid-24/decode",
+      "description": "rfc9581.extended-time-invalid-24",
+      "category": "roadmap",
+      "inputHex": "d903e9a201000ba16555707065726178",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "4f037f0498ed82997b5531d3568846debed898c4d38d1fc66b8895d8328683be"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-invalid-25/decode",
+      "description": "rfc9581.extended-time-invalid-25",
+      "category": "roadmap",
+      "inputHex": "d903e9a201000ba164752d6361816178",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "8d29f5ab3d2c7fa31ee3560553b950eee37b1439bf4cc883459f5332c22f4814"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-invalid-26/decode",
+      "description": "rfc9581.extended-time-invalid-26",
+      "category": "roadmap",
+      "inputHex": "d903eb83f6f6a10101",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "2e0b4b492d6ded0ae48c78c3404f2ac93ca7275cdf714ef0c3e5bb1717c16136"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-invalid-27/decode",
+      "description": "rfc9581.extended-time-invalid-27",
+      "category": "roadmap",
+      "inputHex": "d903eb83a10100a10101a10101",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "47cd4e509885c2745d1b0ad4946be90f7abbab8c3b890172b002b5abfe9b3fc3"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-invalid-28/decode",
+      "description": "rfc9581.extended-time-invalid-28",
+      "category": "roadmap",
+      "inputHex": "d903eb82a10100f6",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "ab0ab855d3fd8361f9c2776d8006dd91ecbd1a4197b4ba69d1881b3396dd3559"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-invalid-29/decode",
+      "description": "rfc9581.extended-time-invalid-29",
+      "category": "roadmap",
+      "inputHex": "d903eb83a10100f6f6",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "e85e61b60d4afdd2430649e55eb857ea0fed130efa9d57afad9c951182368ea8"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9581.extended-time-invalid-30/decode",
+      "description": "rfc9581.extended-time-invalid-30",
+      "category": "roadmap",
+      "inputHex": "d903eb82d903e9a10100a10101",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9581.extended-time"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
+        "bytesSha256": "e140d40b22ff674d29491400f02ef9e596b0887b27426303b0f0fef395bbf06e"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operation": "decode"
+    }
+  ]
+}

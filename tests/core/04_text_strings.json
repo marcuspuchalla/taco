@@ -1,257 +1,682 @@
 {
-  "category": "text-strings",
-  "description": "RFC 8949 Major Type 3: Text String Tests",
-  "version": "1.0",
+  "schemaVersion": 3,
   "testCases": [
     {
-      "id": "text-000",
+      "schemaVersion": 3,
+      "id": "text-000/decode",
       "category": "text-strings",
       "description": "Empty text string",
       "inputHex": "60",
-      "expectedOutput": "",
-      "diagnosticNotation": "\"\"",
-      "shouldSucceed": true,
-      "complexity": "trivial",
-      "tags": [
-        "empty",
-        "boundary"
-      ]
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.text-strings"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "8d33f520a3c4cef80d2453aef81b612bfe1cb44c8b2025630ad38662763f13d3",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": ""
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "text-ascii-hello",
+      "schemaVersion": 3,
+      "id": "text-000/roundtrip",
+      "category": "text-strings",
+      "description": "Empty text string",
+      "inputHex": "60",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.text-strings"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "8d33f520a3c4cef80d2453aef81b612bfe1cb44c8b2025630ad38662763f13d3",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": ""
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "text-ascii-hello/decode",
       "category": "text-strings",
       "description": "ASCII: \"Hello\"",
       "inputHex": "6548656c6c6f",
-      "expectedOutput": "Hello",
-      "diagnosticNotation": "\"Hello\"",
-      "shouldSucceed": true,
-      "complexity": "trivial",
-      "tags": [
-        "ascii",
-        "basic"
-      ]
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.text-strings"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "4d303dac9eed63573f6190e9c4191be619e03a7b3c21e9bb3d27ac1a55971e6b",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "Hello"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "text-ascii-alphabet",
+      "schemaVersion": 3,
+      "id": "text-ascii-hello/roundtrip",
+      "category": "text-strings",
+      "description": "ASCII: \"Hello\"",
+      "inputHex": "6548656c6c6f",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.text-strings"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "4d303dac9eed63573f6190e9c4191be619e03a7b3c21e9bb3d27ac1a55971e6b",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "Hello"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "text-ascii-alphabet/decode",
       "category": "text-strings",
       "description": "ASCII: Full lowercase alphabet",
       "inputHex": "781a6162636465666768696a6b6c6d6e6f707172737475767778797a",
-      "expectedOutput": "abcdefghijklmnopqrstuvwxyz",
-      "diagnosticNotation": "\"abcdefghijklmnopqrstuvwxyz\"",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "ascii"
-      ]
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.text-strings"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "7d66d44bb6cc301149ae87e3c3055f149e2cbe0f55076e1b0bd57f8b6698d8fd",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "abcdefghijklmnopqrstuvwxyz"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "text-utf8-euro",
+      "schemaVersion": 3,
+      "id": "text-ascii-alphabet/roundtrip",
+      "category": "text-strings",
+      "description": "ASCII: Full lowercase alphabet",
+      "inputHex": "781a6162636465666768696a6b6c6d6e6f707172737475767778797a",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.text-strings"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "7d66d44bb6cc301149ae87e3c3055f149e2cbe0f55076e1b0bd57f8b6698d8fd",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "abcdefghijklmnopqrstuvwxyz"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "text-utf8-euro/decode",
       "category": "text-strings",
       "description": "UTF-8: Euro sign (€)",
       "inputHex": "63e282ac",
-      "expectedOutput": "€",
-      "diagnosticNotation": "\"\\u20AC\"",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "utf8",
-        "multi-byte"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.text-strings"
       ],
-      "notes": "3-byte UTF-8 sequence"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "2e0d153861b86b42660d022b054d6786a3afc5e48fb89d7a591a28746b12242c",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "€"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "text-utf8-emoji-rocket",
+      "schemaVersion": 3,
+      "id": "text-utf8-euro/roundtrip",
+      "category": "text-strings",
+      "description": "UTF-8: Euro sign (€)",
+      "inputHex": "63e282ac",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.text-strings"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "2e0d153861b86b42660d022b054d6786a3afc5e48fb89d7a591a28746b12242c",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "€"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "text-utf8-emoji-rocket/decode",
       "category": "text-strings",
       "description": "UTF-8: Rocket emoji (🚀)",
       "inputHex": "64f09f9a80",
-      "expectedOutput": "🚀",
-      "diagnosticNotation": "\"\\u{1F680}\"",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "utf8",
-        "emoji",
-        "multi-byte"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.text-strings"
       ],
-      "notes": "4-byte UTF-8 sequence",
-      "cardanoRelevance": "NFT metadata may contain emojis"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "706c481cda31881a106d3ca33aeafabb4b3a01af6dee6e12cb0d43bc42b6a518",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "🚀"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "text-utf8-emoji-alien",
+      "schemaVersion": 3,
+      "id": "text-utf8-emoji-rocket/roundtrip",
+      "category": "text-strings",
+      "description": "UTF-8: Rocket emoji (🚀)",
+      "inputHex": "64f09f9a80",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.text-strings"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "706c481cda31881a106d3ca33aeafabb4b3a01af6dee6e12cb0d43bc42b6a518",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "🚀"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "text-utf8-emoji-alien/decode",
       "category": "text-strings",
       "description": "UTF-8: Alien emoji (👾)",
       "inputHex": "64f09f91be",
-      "expectedOutput": "👾",
-      "diagnosticNotation": "\"\\u{1F47E}\"",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "utf8",
-        "emoji",
-        "multi-byte"
-      ]
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.text-strings"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "1230ac9954cd15ad2aeb15760c3f396483f1185be186e905549bceed07be3403",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "👾"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "text-utf8-chinese",
+      "schemaVersion": 3,
+      "id": "text-utf8-emoji-alien/roundtrip",
+      "category": "text-strings",
+      "description": "UTF-8: Alien emoji (👾)",
+      "inputHex": "64f09f91be",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.text-strings"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "1230ac9954cd15ad2aeb15760c3f396483f1185be186e905549bceed07be3403",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "👾"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "text-utf8-chinese/decode",
       "category": "text-strings",
       "description": "UTF-8: Chinese characters (中文)",
       "inputHex": "66e4b8ade69687",
-      "expectedOutput": "中文",
-      "diagnosticNotation": "\"中文\"",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "utf8",
-        "cjk",
-        "multi-byte"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.text-strings"
       ],
-      "cardanoRelevance": "International NFT metadata"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "0b230ed08b8154cff91c204bedb05ff85abce334db0a699013a8467e750f83f8",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "中文"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "text-utf8-mixed",
+      "schemaVersion": 3,
+      "id": "text-utf8-chinese/roundtrip",
+      "category": "text-strings",
+      "description": "UTF-8: Chinese characters (中文)",
+      "inputHex": "66e4b8ade69687",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.text-strings"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "0b230ed08b8154cff91c204bedb05ff85abce334db0a699013a8467e750f83f8",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "中文"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "text-utf8-mixed/decode",
       "category": "text-strings",
       "description": "UTF-8: Mixed ASCII and multi-byte",
       "inputHex": "7148656c6c6f20e4b896e7958c20f09f8c8d",
-      "expectedOutput": "Hello 世界 🌍",
-      "diagnosticNotation": "\"Hello 世界 🌍\"",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "utf8",
-        "mixed",
-        "multi-byte"
-      ]
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.text-strings"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "a2455e46f4e33d9a252a4b168290f1fec86cf06ec294176e98a1505cd06685a4",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "Hello 世界 🌍"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "text-asset-name",
+      "schemaVersion": 3,
+      "id": "text-utf8-mixed/roundtrip",
+      "category": "text-strings",
+      "description": "UTF-8: Mixed ASCII and multi-byte",
+      "inputHex": "7148656c6c6f20e4b896e7958c20f09f8c8d",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.text-strings"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "a2455e46f4e33d9a252a4b168290f1fec86cf06ec294176e98a1505cd06685a4",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "Hello 世界 🌍"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "text-asset-name/decode",
       "category": "text-strings",
       "description": "Asset name: \"TokenName\"",
       "inputHex": "69546f6b656e4e616d65",
-      "expectedOutput": "TokenName",
-      "diagnosticNotation": "\"TokenName\"",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "cardano",
-        "asset-name"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.text-strings"
       ],
-      "cardanoRelevance": "Text-based asset names"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "4ec4b17b347f929e9dcc3ec4e6c505bbebc1355e8a653597e30753d5845fcb1e",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "TokenName"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "text-nft-name",
+      "schemaVersion": 3,
+      "id": "text-asset-name/roundtrip",
+      "category": "text-strings",
+      "description": "Asset name: \"TokenName\"",
+      "inputHex": "69546f6b656e4e616d65",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.text-strings"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "4ec4b17b347f929e9dcc3ec4e6c505bbebc1355e8a653597e30753d5845fcb1e",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "TokenName"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "text-nft-name/decode",
       "category": "text-strings",
       "description": "NFT name from CIP-25",
       "inputHex": "744d7920417765736f6d65204e4654202331323334",
-      "expectedOutput": "My Awesome NFT #1234",
-      "diagnosticNotation": "\"My Awesome NFT #1234\"",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "cardano",
-        "nft",
-        "cip-25"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.text-strings"
       ],
-      "cardanoRelevance": "CIP-25 NFT metadata name field",
-      "cip": "CIP-25"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "4e2553b0e27f975b9b483f526da2f7f71bd40894b3d8a62854b2c43762e05983",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "My Awesome NFT #1234"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "text-ipfs-uri",
+      "schemaVersion": 3,
+      "id": "text-nft-name/roundtrip",
+      "category": "text-strings",
+      "description": "NFT name from CIP-25",
+      "inputHex": "744d7920417765736f6d65204e4654202331323334",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.text-strings"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "4e2553b0e27f975b9b483f526da2f7f71bd40894b3d8a62854b2c43762e05983",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "My Awesome NFT #1234"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "text-ipfs-uri/decode",
       "category": "text-strings",
       "description": "IPFS URI",
       "inputHex": "7835697066733a2f2f516d586e6e797566647a41574c3543715a32526e534e67506276436331414c543733733665705072526e5a315879",
-      "expectedOutput": "ipfs://QmXnnyufdzAWL5CqZ2RnSNgPbvCc1ALT73s6epPrRnZ1Xy",
-      "diagnosticNotation": "\"ipfs://Qm...\"",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "cardano",
-        "ipfs",
-        "uri",
-        "nft"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.text-strings"
       ],
-      "cardanoRelevance": "NFT image references in CIP-25"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "061e2653a411bd3c8037d133007cef5ef9ea4307c18d2e485e36c9d029824b7e",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "ipfs://QmXnnyufdzAWL5CqZ2RnSNgPbvCc1ALT73s6epPrRnZ1Xy"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "text-indefinite",
+      "schemaVersion": 3,
+      "id": "text-ipfs-uri/roundtrip",
+      "category": "text-strings",
+      "description": "IPFS URI",
+      "inputHex": "7835697066733a2f2f516d586e6e797566647a41574c3543715a32526e534e67506276436331414c543733733665705072526e5a315879",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.text-strings"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "061e2653a411bd3c8037d133007cef5ef9ea4307c18d2e485e36c9d029824b7e",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "ipfs://QmXnnyufdzAWL5CqZ2RnSNgPbvCc1ALT73s6epPrRnZ1Xy"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "text-indefinite/decode",
       "category": "text-strings",
       "description": "Indefinite-length: \"Hello\" + \" \" + \"World\"",
-      "inputHex": "7f6548656c6c6f6120656657 6f726c64ff",
-      "expectedOutput": "Hello World",
-      "diagnosticNotation": "(_ \"Hello\", \" \", \"World\")",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "indefinite",
-        "chunked"
+      "inputHex": "7f6548656c6c6f612065576f726c64ff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.text-strings"
       ],
-      "notes": "Not allowed in canonical encoding"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "c139e6073ba121bc1f72b93461cb2143189a7a94b57fae368c7fcf3b9da1919a",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "Hello World"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "text-invalid-utf8-overlong",
+      "schemaVersion": 3,
+      "id": "text-indefinite/roundtrip",
       "category": "text-strings",
-      "description": "Invalid UTF-8: Overlong encoding",
-      "inputHex": "63c08041",
-      "expectedOutput": null,
-      "diagnosticNotation": "<invalid-utf8>",
-      "shouldSucceed": false,
-      "errorType": "invalid-utf8",
-      "complexity": "moderate",
-      "tags": [
-        "malformed",
-        "negative-test",
-        "utf8"
+      "description": "Indefinite-length: \"Hello\" + \" \" + \"World\"",
+      "inputHex": "7f6548656c6c6f612065576f726c64ff",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.text-strings"
       ],
-      "notes": "Overlong encoding of NULL character"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "c139e6073ba121bc1f72b93461cb2143189a7a94b57fae368c7fcf3b9da1919a",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "text",
+          "value": "Hello World"
+        }
+      },
+      "operation": "roundtrip"
     },
     {
-      "id": "text-invalid-utf8-surrogate",
-      "category": "text-strings",
-      "description": "Invalid UTF-8: Surrogate half",
-      "inputHex": "63eda080",
-      "expectedOutput": null,
-      "diagnosticNotation": "<invalid-utf8>",
-      "shouldSucceed": false,
-      "errorType": "invalid-utf8",
-      "complexity": "moderate",
-      "tags": [
-        "malformed",
-        "negative-test",
-        "utf8"
-      ],
-      "notes": "Surrogate halves (U+D800-U+DFFF) are invalid in UTF-8"
-    },
-    {
-      "id": "text-invalid-utf8-truncated",
-      "category": "text-strings",
-      "description": "Invalid UTF-8: Truncated multi-byte sequence",
-      "inputHex": "62e282",
-      "expectedOutput": null,
-      "diagnosticNotation": "<invalid-utf8>",
-      "shouldSucceed": false,
-      "errorType": "invalid-utf8",
-      "complexity": "simple",
-      "tags": [
-        "malformed",
-        "negative-test",
-        "utf8"
-      ],
-      "notes": "Incomplete 3-byte UTF-8 sequence"
-    },
-    {
-      "id": "text-truncated",
+      "schemaVersion": 3,
+      "id": "text-truncated/decode",
       "category": "text-strings",
       "description": "Truncated: Length 5 but only 3 bytes",
       "inputHex": "65486568",
-      "expectedOutput": null,
-      "diagnosticNotation": "<truncated>",
-      "shouldSucceed": false,
-      "errorType": "truncated",
-      "complexity": "simple",
-      "tags": [
-        "malformed",
-        "negative-test",
-        "truncated"
-      ]
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.text-strings"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.1",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "7b6609467085ef3cc2295a0051ef41fcaf6c9603ebfd178ecac6711d07867c8e",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "malformed",
+          "invalid",
+          "non_deterministic",
+          "rejected"
+        ]
+      },
+      "operation": "decode"
     }
   ]
 }

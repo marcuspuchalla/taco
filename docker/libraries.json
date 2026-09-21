@@ -1,0 +1,32 @@
+{
+  "node": [
+    "node-nachos",
+    "node-cbor2",
+    "node-borc",
+    "node-cbor-x",
+    "node-cbor",
+    "node-cbor-js",
+    "node-cbor-redux",
+    "node-tiny-cbor",
+    "node-cbor-sync",
+    "node-cborg",
+    "node-dag-cbor",
+    "node-harmonic-cbor",
+    "node-stablelib-cbor",
+    "node-oslo-cbor",
+    "node-strica-cbors",
+    "node-cardano-csl",
+    "node-cardano-cml"
+  ],
+  "native": [
+    "python-cbor2",
+    "rust-ciborium",
+    "go-cbor",
+    "c-libcbor",
+    "java-cbor",
+    "csharp-cbor",
+    "php-cbor",
+    "ruby-cbor",
+    "perl-cbor"
+  ]
+}

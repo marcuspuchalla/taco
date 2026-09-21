@@ -144,6 +144,16 @@ export interface CIP25Metadata {
  * Core test case structure
  */
 export interface CBORTestCase {
+  schemaVersion?: 3;
+  operation?: 'decode' | 'roundtrip' | 'byte-roundtrip' | 'encode' | 'deterministic' | 'stream-decode' | 'cddl-validate' | 'cip21-validate' | 'cose-verify';
+  profile?: string;
+  requirementIds?: string[];
+  origin?: Record<string, unknown>;
+  expected?: { success: boolean; value?: unknown; errorCodes?: string[] };
+  anyOf?: Array<{ success: boolean; value?: unknown; errorCodes?: string[] }>;
+  encodeInput?: unknown;
+  expectedHex?: string;
+  options?: Record<string, unknown>;
   /** Unique test identifier */
   id: string;
 
@@ -247,7 +257,8 @@ export interface CBOREncoder {
   encode(value: unknown): Uint8Array;
 
   /** Decode CBOR bytes to value */
-  decode(bytes: Uint8Array): unknown;
+  decode(bytes: Uint8Array, options?: Record<string, unknown>): unknown;
+  profiles?: string[];
 
   /** Encode value to canonical CBOR (optional) */
   encodeCanonical?(value: unknown): Uint8Array;

@@ -1,0 +1,1379 @@
+{
+  "schemaVersion": 3,
+  "testCases": [
+    {
+      "schemaVersion": 3,
+      "id": "witness-vkey-simple",
+      "category": "witnesses",
+      "description": "VKey witness: [vkey, signature]",
+      "inputHex": "82582000112233445566778899aabbccddeeff00112233445566778899aabbccddeeff5840000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.witnesses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "7e0ab4d36d657653e953490a68d338a2d69768ab5f8a0392f487d4bdc4980c57",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "bytes",
+              "value": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff"
+            },
+            {
+              "type": "bytes",
+              "value": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "witness-vkey-set",
+      "category": "witnesses",
+      "description": "VKey witness set (multiple signatures)",
+      "inputHex": "d9010282825820aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa5840000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f825820bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb5840404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.witnesses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "a39f9f265009f4d103dc93d2b272c8a452ae38090d9a5edad4646064207c8a58",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "258",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "bytes",
+                    "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  },
+                  {
+                    "type": "bytes",
+                    "value": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+                  }
+                ]
+              },
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "bytes",
+                    "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                  },
+                  {
+                    "type": "bytes",
+                    "value": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "witness-native-script-pubkey",
+      "category": "witnesses",
+      "description": "Native script: require signature (type 0)",
+      "inputHex": "82008200581caaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.witnesses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "345283c10d9fae5d08a8196cd19a1699fd50e62c7810da70ce71b0a380bfcace",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "0"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "0"
+                },
+                {
+                  "type": "bytes",
+                  "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "witness-native-script-all",
+      "category": "witnesses",
+      "description": "Native script: require all signatures (type 1)",
+      "inputHex": "820182820058201111111111111111111111111111111111111111111111111111111111111111820058202222222222222222222222222222222222222222222222222222222222222222",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.witnesses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "a90d62cb6d131e8faad2b40ef2ca11fcb91ce546d833402f03a93534e15a5ff6",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "1"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "array",
+                  "value": [
+                    {
+                      "type": "integer",
+                      "value": "0"
+                    },
+                    {
+                      "type": "bytes",
+                      "value": "1111111111111111111111111111111111111111111111111111111111111111"
+                    }
+                  ]
+                },
+                {
+                  "type": "array",
+                  "value": [
+                    {
+                      "type": "integer",
+                      "value": "0"
+                    },
+                    {
+                      "type": "bytes",
+                      "value": "2222222222222222222222222222222222222222222222222222222222222222"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "witness-native-script-any",
+      "category": "witnesses",
+      "description": "Native script: require any signature (type 2)",
+      "inputHex": "820282820058203333333333333333333333333333333333333333333333333333333333333333820058204444444444444444444444444444444444444444444444444444444444444444",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.witnesses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "5ff8dfc527ba6391043f5e4c15a122cc02e386c47a67ad2fcae69621dea4054f",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "2"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "array",
+                  "value": [
+                    {
+                      "type": "integer",
+                      "value": "0"
+                    },
+                    {
+                      "type": "bytes",
+                      "value": "3333333333333333333333333333333333333333333333333333333333333333"
+                    }
+                  ]
+                },
+                {
+                  "type": "array",
+                  "value": [
+                    {
+                      "type": "integer",
+                      "value": "0"
+                    },
+                    {
+                      "type": "bytes",
+                      "value": "4444444444444444444444444444444444444444444444444444444444444444"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "witness-native-script-n-of-k",
+      "category": "witnesses",
+      "description": "Native script: require N of K signatures (type 3)",
+      "inputHex": "8203820283820058205555555555555555555555555555555555555555555555555555555555555555820058206666666666666666666666666666666666666666666666666666666666666666820058207777777777777777777777777777777777777777777777777777777777777777",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.witnesses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "d696c8ebb3196a7c7b0a21f23748f508fb4cae9ab6ffa20d5c432f7c7793d69e",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "3"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "2"
+                },
+                {
+                  "type": "array",
+                  "value": [
+                    {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "integer",
+                          "value": "0"
+                        },
+                        {
+                          "type": "bytes",
+                          "value": "5555555555555555555555555555555555555555555555555555555555555555"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "integer",
+                          "value": "0"
+                        },
+                        {
+                          "type": "bytes",
+                          "value": "6666666666666666666666666666666666666666666666666666666666666666"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "integer",
+                          "value": "0"
+                        },
+                        {
+                          "type": "bytes",
+                          "value": "7777777777777777777777777777777777777777777777777777777777777777"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "witness-native-script-timelock-before",
+      "category": "witnesses",
+      "description": "Native script: invalid before slot (type 4)",
+      "inputHex": "82041a05f5e100",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.witnesses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "c4335dae934207c0993036fc05fc36e1afcac829ea4dac19076c501576f52139",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "4"
+            },
+            {
+              "type": "integer",
+              "value": "100000000"
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "witness-native-script-timelock-after",
+      "category": "witnesses",
+      "description": "Native script: invalid after slot (type 5)",
+      "inputHex": "82051a0bebc200",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.witnesses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "331bb1f67beb4f3df7a17cdb162e6ae7bd7f12a7d18b86992e2bfa8efad56044",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "5"
+            },
+            {
+              "type": "integer",
+              "value": "200000000"
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "witness-native-script-nested",
+      "category": "witnesses",
+      "description": "Native script: nested all + any + timelock",
+      "inputHex": "82018382005820888888888888888888888888888888888888888888888888888888888888888882028282005820999999999999999999999999999999999999999999999999999999999999999982015820000000000000000000000000000000000000000000000000000000000000000082041a05f5e100",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.witnesses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "a508fdd79760737d51cf28433e45bd4f4355a2a15a3933d30fa5dfa3ace42348",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "1"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "array",
+                  "value": [
+                    {
+                      "type": "integer",
+                      "value": "0"
+                    },
+                    {
+                      "type": "bytes",
+                      "value": "8888888888888888888888888888888888888888888888888888888888888888"
+                    }
+                  ]
+                },
+                {
+                  "type": "array",
+                  "value": [
+                    {
+                      "type": "integer",
+                      "value": "2"
+                    },
+                    {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "integer",
+                              "value": "0"
+                            },
+                            {
+                              "type": "bytes",
+                              "value": "9999999999999999999999999999999999999999999999999999999999999999"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "integer",
+                              "value": "1"
+                            },
+                            {
+                              "type": "bytes",
+                              "value": "0000000000000000000000000000000000000000000000000000000000000000"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "array",
+                  "value": [
+                    {
+                      "type": "integer",
+                      "value": "4"
+                    },
+                    {
+                      "type": "integer",
+                      "value": "100000000"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "witness-plutus-v1-script",
+      "category": "witnesses",
+      "description": "Plutus V1 script witness",
+      "inputHex": "4701000022200101",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.witnesses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "17326f6e8dbd952933f0e2271ea2a1aaab743ef8d17885d92c17106a3d207eb2",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "01000022200101"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "witness-plutus-v2-script",
+      "category": "witnesses",
+      "description": "Plutus V2 script witness",
+      "inputHex": "46020000222000",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.witnesses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "792c09ed0855a97fc5ef63479eab4d6869b30de20596845fc4e55ec09e58210c",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "020000222000"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "witness-plutus-v3-script",
+      "category": "witnesses",
+      "description": "Plutus V3 script witness",
+      "inputHex": "46030000222000",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.witnesses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "78fa116c6db8910005447f488fb6b2ea50019bd7ded3b84f577ed1f6b4153b51",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "030000222000"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "witness-redeemer-spend",
+      "category": "witnesses",
+      "description": "Redeemer for spending script UTxO",
+      "inputHex": "840000d879811903e8821a000493e01a77359400",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.witnesses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "6f2d52b2fac8baae979cb46e4658ee6624422df5cddfe55da77156ad8a82d669",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "0"
+            },
+            {
+              "type": "integer",
+              "value": "0"
+            },
+            {
+              "type": "tag",
+              "tag": "121",
+              "value": {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "integer",
+                    "value": "1000"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "300000"
+                },
+                {
+                  "type": "integer",
+                  "value": "2000000000"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "witness-redeemer-mint",
+      "category": "witnesses",
+      "description": "Redeemer for minting tokens",
+      "inputHex": "840100d879811907d0821a00061a801ab2d05e00",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.witnesses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "a52aa1353c7ff7791b7acc021d4f177d5a62772df72ad957e4e0232955949ded",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "1"
+            },
+            {
+              "type": "integer",
+              "value": "0"
+            },
+            {
+              "type": "tag",
+              "tag": "121",
+              "value": {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "integer",
+                    "value": "2000"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "400000"
+                },
+                {
+                  "type": "integer",
+                  "value": "3000000000"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "witness-redeemer-cert",
+      "category": "witnesses",
+      "description": "Redeemer for certificate",
+      "inputHex": "840201d87981190bb8821a0007a1201aee6b2800",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.witnesses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "8d9dc77a8165db4c295c4060a85342c11a61e2a083ce9d8d22ab00fe2c2362dd",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "2"
+            },
+            {
+              "type": "integer",
+              "value": "1"
+            },
+            {
+              "type": "tag",
+              "tag": "121",
+              "value": {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "integer",
+                    "value": "3000"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "500000"
+                },
+                {
+                  "type": "integer",
+                  "value": "4000000000"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "witness-redeemer-reward",
+      "category": "witnesses",
+      "description": "Redeemer for reward withdrawal",
+      "inputHex": "840300d879811903e8821a000493e01a77359400",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.witnesses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "674b52b485914616b86eb84b05caba1ff2479ac6ff94ddb0f7ac0657aa3464f3",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "3"
+            },
+            {
+              "type": "integer",
+              "value": "0"
+            },
+            {
+              "type": "tag",
+              "tag": "121",
+              "value": {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "integer",
+                    "value": "1000"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "300000"
+                },
+                {
+                  "type": "integer",
+                  "value": "2000000000"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "witness-redeemer-vote",
+      "category": "witnesses",
+      "description": "Redeemer for voting (Conway)",
+      "inputHex": "840400d87981191388821a000927c01b000000012a05f200",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.witnesses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "5b8b6aa46251c7d6b3a5a4912ae81555d378d31b71c3f03e5d899d170ea8b9ea",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "4"
+            },
+            {
+              "type": "integer",
+              "value": "0"
+            },
+            {
+              "type": "tag",
+              "tag": "121",
+              "value": {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "integer",
+                    "value": "5000"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "600000"
+                },
+                {
+                  "type": "integer",
+                  "value": "5000000000"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "witness-redeemer-propose",
+      "category": "witnesses",
+      "description": "Redeemer for governance proposal (Conway)",
+      "inputHex": "840500d87981191770821a000aae601b0000000165a0bc00",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.witnesses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "dfca7b2823d34bfac22725655a2093cf04249b47ca577d6d2c233b1d370d4690",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "5"
+            },
+            {
+              "type": "integer",
+              "value": "0"
+            },
+            {
+              "type": "tag",
+              "tag": "121",
+              "value": {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "integer",
+                    "value": "6000"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "700000"
+                },
+                {
+                  "type": "integer",
+                  "value": "6000000000"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "witness-datum-inline",
+      "category": "witnesses",
+      "description": "Inline datum in witness set",
+      "inputHex": "d87981182a",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.witnesses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "9d6fc66c80e640e591d87c16f447ef2684f8b10f3aaf5236b55206bb870a37a5",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "121",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "integer",
+                "value": "42"
+              }
+            ]
+          }
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "witness-datum-complex",
+      "category": "witnesses",
+      "description": "Complex nested Plutus Data datum",
+      "inputHex": "d8798283010203a1436b65794576616c7565",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.witnesses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "0cbea9ef6e67e03e9e8c0a9f31dc6e736606e98b1743f012d998f13c0505a18c",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "121",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "integer",
+                    "value": "1"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "2"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "3"
+                  }
+                ]
+              },
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "bytes",
+                      "value": "6b6579"
+                    },
+                    {
+                      "type": "bytes",
+                      "value": "76616c7565"
+                    }
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "witness-set-complete",
+      "category": "witnesses",
+      "description": "Complete witness set with all fields",
+      "inputHex": "a30081825820aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa583f0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f01818200581cbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb0581840000d879811864821927101a000f4240",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.witnesses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "c4ac6b0d0233344b81d890bb4befe78dcda74e5912e1cb291d180205b237bbe7",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "bytes",
+                        "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                      },
+                      {
+                        "type": "bytes",
+                        "value": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "integer",
+                        "value": "0"
+                      },
+                      {
+                        "type": "bytes",
+                        "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "5"
+              },
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "integer",
+                        "value": "0"
+                      },
+                      {
+                        "type": "integer",
+                        "value": "0"
+                      },
+                      {
+                        "type": "tag",
+                        "tag": "121",
+                        "value": {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "integer",
+                              "value": "100"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "type": "array",
+                        "value": [
+                          {
+                            "type": "integer",
+                            "value": "10000"
+                          },
+                          {
+                            "type": "integer",
+                            "value": "1000000"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "witness-bootstrap-byron",
+      "category": "witnesses",
+      "description": "Byron bootstrap witness",
+      "inputHex": "84582000112233445566778899aabbccddeeff00112233445566778899aabbccddeeff5840000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f5820aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa410a",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.witnesses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "c99f470b77fd9e65fa6c6bc8c4d27b1d08622e8573147a5026486b24af21631d",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "bytes",
+              "value": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff"
+            },
+            {
+              "type": "bytes",
+              "value": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+            },
+            {
+              "type": "bytes",
+              "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "type": "bytes",
+              "value": "0a"
+            }
+          ]
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "witness-script-hash",
+      "category": "witnesses",
+      "description": "Script hash for native script",
+      "inputHex": "581ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.witnesses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "6962593024ff8083e40a38d78bd30d4128a6f08b2f447bf3bf63f7661d8dc533",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "witness-plutus-script-hash",
+      "category": "witnesses",
+      "description": "Script hash for Plutus script",
+      "inputHex": "581cdddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.witnesses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "21a23517bfb115e75beb6cd4d9d705ff6f42f54268953e4e1eb9f3f1a5233513",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        }
+      },
+      "operations": [
+        "decode",
+        "roundtrip"
+      ]
+    }
+  ]
+}

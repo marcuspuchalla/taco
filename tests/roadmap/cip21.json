@@ -1,0 +1,1891 @@
+{
+  "schemaVersion": 3,
+  "testCases": [
+    {
+      "schemaVersion": 3,
+      "id": "cip21-body/cip21-validate",
+      "description": "cip21-body",
+      "category": "roadmap",
+      "inputHex": "a30081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d40",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "84a6fc152c6d7c112c8f071b9679148bbcc567f18d9b5fbfbdcc40b64f410e76"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-transaction/cip21-validate",
+      "description": "cip21-transaction",
+      "category": "roadmap",
+      "inputHex": "84a30081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d40a0f5f6",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "c1807b755be74f77b5ff9dc8e1cd5c8d0af6da74d1fc9385a8162a62e7132d80"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-legacy-envelope/cip21-validate",
+      "description": "cip21-legacy-envelope",
+      "category": "roadmap",
+      "inputHex": "83a30081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d40a0f6",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "78e3f397efd0d7d3f23b14a8c66f80405b77a0d26b43ddaac7afb1c7b1df9bc3"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-empty-body/cip21-validate",
+      "description": "cip21-empty-body",
+      "category": "roadmap",
+      "inputHex": "a0",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "c19a797fa1fd590cd2e5b42d1cf5f246e29b91684e2f87404b81dc345c7a56a0"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-input-type/cip21-validate",
+      "description": "cip21-input-type",
+      "category": "roadmap",
+      "inputHex": "a3006178018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d40",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "e669afbe31e9a6a81072c2259bf4bc614710524e6633d5fd546942682bc33908"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-negative-output/cip21-validate",
+      "description": "cip21-negative-output",
+      "category": "roadmap",
+      "inputHex": "a30081825820000000000000000000000000000000000000000000000000000000000000000000018182581d610000000000000000000000000000000000000000000000000000000020021a00030d40",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "47dd34594e496775d91957c5a5c70ff6bb89e60b33605791f797d6f3e9d4f8bd"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-network/cip21-validate",
+      "description": "cip21-network",
+      "category": "roadmap",
+      "inputHex": "a40081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d400f02",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "db05c4e01b573d644517a7b01e5d2614914e8aab955b13ac3c66eea87b45700f"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-short-input-hash/cip21-validate",
+      "description": "cip21-short-input-hash",
+      "category": "roadmap",
+      "inputHex": "a3008182581f0000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d40",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "2d91bdf29f7008662db4d316b8f3bf65add2030272f3edbe9bfdebc063875ed9"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-input-index/cip21-validate",
+      "description": "cip21-input-index",
+      "category": "roadmap",
+      "inputHex": "a3008182582000000000000000000000000000000000000000000000000000000000000000001a00010000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d40",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "d363d0acabe14393d8ec64e0497daf93f955be2803ebc840af591a3a022b4eab"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-short-aux-hash/cip21-validate",
+      "description": "cip21-short-aux-hash",
+      "category": "roadmap",
+      "inputHex": "a40081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d4007581f00000000000000000000000000000000000000000000000000000000000000",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "4870366b7cacb1d180b30a86004b61a8e3344b4a9439d0023a08acf2df06878a"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-unknown-field/cip21-validate",
+      "description": "cip21-unknown-field",
+      "category": "roadmap",
+      "inputHex": "a40081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d401903e701",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "ec39aeae65061304b2ea0a7d9eb6d24c5d3dc4d2fcb13d63fe2948e187990e59"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-unsupported-field-6/cip21-validate",
+      "description": "cip21-unsupported-field-6",
+      "category": "roadmap",
+      "inputHex": "a40081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d400680",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "c5c77547982d5d8a34010fa6f99ec40ed3252e9ea923b405dc9fffbd147d6faa"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-unsupported-field-20/cip21-validate",
+      "description": "cip21-unsupported-field-20",
+      "category": "roadmap",
+      "inputHex": "a40081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d401480",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "c32a4440bc6e83972a99eaac686f24b0d5b59e612b11eba47f8239183d8437c1"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-empty-field-4/cip21-validate",
+      "description": "cip21-empty-field-4",
+      "category": "roadmap",
+      "inputHex": "a40081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d400480",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "ef4f9513be7a8f36fc881692c174a385615f4b539473ebe2dd0a705c36cd625d"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-empty-field-5/cip21-validate",
+      "description": "cip21-empty-field-5",
+      "category": "roadmap",
+      "inputHex": "a40081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d4005a0",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "1c839088ecb3cefcb65d55b658ae8f56329037baa183631830222ab6abe4b2e2"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-empty-field-9/cip21-validate",
+      "description": "cip21-empty-field-9",
+      "category": "roadmap",
+      "inputHex": "a40081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d4009a0",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "517d441532830294f23d1b0eccf1c5b20cfaf41569b9a281a5eade9e535bf210"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-empty-field-13/cip21-validate",
+      "description": "cip21-empty-field-13",
+      "category": "roadmap",
+      "inputHex": "a40081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d400d80",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "8a9a77a1ae79ed7690b4d709b772fd2ae247d02c0d47de1d272841218ecc66f5"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-empty-field-14/cip21-validate",
+      "description": "cip21-empty-field-14",
+      "category": "roadmap",
+      "inputHex": "a40081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d400e80",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "3d7f3567de5b704bdfbaab5f0cfd8ee33eca7772a985f8cc5ae64232dd5f9b87"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-empty-field-18/cip21-validate",
+      "description": "cip21-empty-field-18",
+      "category": "roadmap",
+      "inputHex": "a40081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d401280",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "4094308fa8949f6dfe91e50636fff957cc9dc5d87af02be656a0c0f2b2e847b7"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-empty-field-19/cip21-validate",
+      "description": "cip21-empty-field-19",
+      "category": "roadmap",
+      "inputHex": "a40081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d4013a0",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "46c269efbb4d8ff12de754a28cb64edd74f4289e1d1deb3cfc27a9c94007b4bf"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-unsupported-cert-5/cip21-validate",
+      "description": "cip21-unsupported-cert-5",
+      "category": "roadmap",
+      "inputHex": "a40081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d4004818105",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "8de2369570b7bfa6a73d0408e8b1869019cb59ae2192ff48454dd3dcec006e53"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-unsupported-cert-6/cip21-validate",
+      "description": "cip21-unsupported-cert-6",
+      "category": "roadmap",
+      "inputHex": "a40081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d4004818106",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "f74e6e2d8bee0391722732c72b84374729abf28996c95cd996760e792401224f"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-unsupported-cert-10/cip21-validate",
+      "description": "cip21-unsupported-cert-10",
+      "category": "roadmap",
+      "inputHex": "a40081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d400481840a8200581c00000000000000000000000000000000000000000000000000000000581c000000000000000000000000000000000000000000000000000000008102",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "731bac1618b962cf5d45b8d6de2272552439143746695911ce11afcfd6cdeb59"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-unsupported-cert-11/cip21-validate",
+      "description": "cip21-unsupported-cert-11",
+      "category": "roadmap",
+      "inputHex": "a40081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d400481840b8200581c00000000000000000000000000000000000000000000000000000000581c0000000000000000000000000000000000000000000000000000000000",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "2b15e672580e464e6d68020a9c55659362ada98c438243a33ede678b3628fa46"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-unsupported-cert-12/cip21-validate",
+      "description": "cip21-unsupported-cert-12",
+      "category": "roadmap",
+      "inputHex": "a40081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d400481840c8200581c00000000000000000000000000000000000000000000000000000000810200",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "ed09742e97b6ba69ffbf5ddd2260e6edb56dfbd50bc05f5507572f9864d4ff7d"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-unsupported-cert-13/cip21-validate",
+      "description": "cip21-unsupported-cert-13",
+      "category": "roadmap",
+      "inputHex": "a40081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d400481850d8200581c00000000000000000000000000000000000000000000000000000000581c00000000000000000000000000000000000000000000000000000000810200",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "ad063586877df731d556b21dd92a7c19ea36fced2fa721d4bcfb9cdd821127e2"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-empty-required/cip21-validate",
+      "description": "cip21-empty-required",
+      "category": "roadmap",
+      "inputHex": "a300800180021a00030d40",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "09f9d718d4abd3d2ea83528b0299047dfae8c552c3fa180bbb8a4f440beb9c9a"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-empty-assets/cip21-validate",
+      "description": "cip21-empty-assets",
+      "category": "roadmap",
+      "inputHex": "a30081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000008201a0021a00030d40",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "32218c25f114aee5277d3708e6e19f6b5763e9963e7f842eb1d8765d91d23b97"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-empty-token-map/cip21-validate",
+      "description": "cip21-empty-token-map",
+      "category": "roadmap",
+      "inputHex": "a40081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d4009a1581c00000000000000000000000000000000000000000000000000000000a0",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "24db08cb8346e7bd724e08bcca81549b7ec42661eb4ad93c5ad65e1cbd177739"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-sets-tagged/cip21-validate",
+      "description": "cip21-sets-tagged",
+      "category": "roadmap",
+      "inputHex": "84a400d9010281825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d400ed9010281581c00000000000000000000000000000000000000000000000000000000a100d90102818258200000000000000000000000000000000000000000000000000000000000000000584000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000f5f6",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "c5860741e91fb3d86ccf31eb9333e1b1073f64aed26399e7a486a9eb3fce4156"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-sets-mixed/cip21-validate",
+      "description": "cip21-sets-mixed",
+      "category": "roadmap",
+      "inputHex": "84a300d9010281825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d40a100818258200000000000000000000000000000000000000000000000000000000000000000584000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000f5f6",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "a09703ca612524c143d1c7f25f470723df4c28d7fe50d6dc2b53573658fad849"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-set-duplicates/cip21-validate",
+      "description": "cip21-set-duplicates",
+      "category": "roadmap",
+      "inputHex": "a30082825820000000000000000000000000000000000000000000000000000000000000000000825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d40",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "acf844f36266244d3190a55e6cf0f01597266c7225a1eb1be9db6bba57c029c7"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-pool-registration/cip21-validate",
+      "description": "cip21-pool-registration",
+      "category": "roadmap",
+      "inputHex": "a40081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d4004818a03581c0000000000000000000000000000000000000000000000000000000058200000000000000000000000000000000000000000000000000000000000000000001a1443fd00d81e82010a581d000000000000000000000000000000000000000000000000000000000081581c0000000000000000000000000000000000000000000000000000000080f6",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "6e86e726b9bc85753dca3a9fcb3bd3a356947934b0972930797cea4b94a64bec"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-pool-forbids-5/cip21-validate",
+      "description": "cip21-pool-forbids-5",
+      "category": "roadmap",
+      "inputHex": "a50081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d4004818a03581c0000000000000000000000000000000000000000000000000000000058200000000000000000000000000000000000000000000000000000000000000000001a1443fd00d81e82010a581d000000000000000000000000000000000000000000000000000000000081581c0000000000000000000000000000000000000000000000000000000080f605a1581d000000000000000000000000000000000000000000000000000000000001",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "601c74a6d4f66ef4d3757714fce064430cb4cdf39b7f09d61ec0b6864241d799"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-pool-forbids-9/cip21-validate",
+      "description": "cip21-pool-forbids-9",
+      "category": "roadmap",
+      "inputHex": "a50081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d4004818a03581c0000000000000000000000000000000000000000000000000000000058200000000000000000000000000000000000000000000000000000000000000000001a1443fd00d81e82010a581d000000000000000000000000000000000000000000000000000000000081581c0000000000000000000000000000000000000000000000000000000080f609a1581c00000000000000000000000000000000000000000000000000000000a1410001",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "94df2e1fa80daf5c4f10522c59dea08570f3453d5dbc9ebe58cb6e38c3aac076"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-pool-forbids-11/cip21-validate",
+      "description": "cip21-pool-forbids-11",
+      "category": "roadmap",
+      "inputHex": "a50081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d4004818a03581c0000000000000000000000000000000000000000000000000000000058200000000000000000000000000000000000000000000000000000000000000000001a1443fd00d81e82010a581d000000000000000000000000000000000000000000000000000000000081581c0000000000000000000000000000000000000000000000000000000080f60b58200000000000000000000000000000000000000000000000000000000000000000",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "6e2f10c6087e89d257a2608b1238a90faaef6504763af99bb4c9978aa376d459"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-pool-forbids-13/cip21-validate",
+      "description": "cip21-pool-forbids-13",
+      "category": "roadmap",
+      "inputHex": "a50081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d4004818a03581c0000000000000000000000000000000000000000000000000000000058200000000000000000000000000000000000000000000000000000000000000000001a1443fd00d81e82010a581d000000000000000000000000000000000000000000000000000000000081581c0000000000000000000000000000000000000000000000000000000080f60d81825820000000000000000000000000000000000000000000000000000000000000000000",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "5875dddf69ac4cd08ad166746557d5bc71d387ff6681e2804e3a6000569141fe"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-pool-forbids-14/cip21-validate",
+      "description": "cip21-pool-forbids-14",
+      "category": "roadmap",
+      "inputHex": "a50081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d4004818a03581c0000000000000000000000000000000000000000000000000000000058200000000000000000000000000000000000000000000000000000000000000000001a1443fd00d81e82010a581d000000000000000000000000000000000000000000000000000000000081581c0000000000000000000000000000000000000000000000000000000080f60e81581c00000000000000000000000000000000000000000000000000000000",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "740e4b44551aca363116ba685d975ec94e6fb054084cbb6900fc869e5df153f8"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-pool-forbids-16/cip21-validate",
+      "description": "cip21-pool-forbids-16",
+      "category": "roadmap",
+      "inputHex": "a50081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d4004818a03581c0000000000000000000000000000000000000000000000000000000058200000000000000000000000000000000000000000000000000000000000000000001a1443fd00d81e82010a581d000000000000000000000000000000000000000000000000000000000081581c0000000000000000000000000000000000000000000000000000000080f61082581d610000000000000000000000000000000000000000000000000000000001",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "4ec870a7ac1c97b78d4faa5d4a217b63bd393db6f8820ae99f08be17439bcb03"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-pool-forbids-17/cip21-validate",
+      "description": "cip21-pool-forbids-17",
+      "category": "roadmap",
+      "inputHex": "a50081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d4004818a03581c0000000000000000000000000000000000000000000000000000000058200000000000000000000000000000000000000000000000000000000000000000001a1443fd00d81e82010a581d000000000000000000000000000000000000000000000000000000000081581c0000000000000000000000000000000000000000000000000000000080f61101",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "edf1035c056d639662a3a3d87ca2f8d91e92e99e490f8c4220872f872e59186b"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-pool-forbids-18/cip21-validate",
+      "description": "cip21-pool-forbids-18",
+      "category": "roadmap",
+      "inputHex": "a50081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d4004818a03581c0000000000000000000000000000000000000000000000000000000058200000000000000000000000000000000000000000000000000000000000000000001a1443fd00d81e82010a581d000000000000000000000000000000000000000000000000000000000081581c0000000000000000000000000000000000000000000000000000000080f61281825820000000000000000000000000000000000000000000000000000000000000000001",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "d932a5561cf37502b9c467c49ea6a486fd9bd974eaab0d84517a430743dd4496"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-pool-forbids-19/cip21-validate",
+      "description": "cip21-pool-forbids-19",
+      "category": "roadmap",
+      "inputHex": "a50081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d4004818a03581c0000000000000000000000000000000000000000000000000000000058200000000000000000000000000000000000000000000000000000000000000000001a1443fd00d81e82010a581d000000000000000000000000000000000000000000000000000000000081581c0000000000000000000000000000000000000000000000000000000080f613a18200581c00000000000000000000000000000000000000000000000000000000a18258200000000000000000000000000000000000000000000000000000000000000000008201f6",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "8b3e1bc5f3d04fb4e71d4c54b68946be35c0b2668df4a0c4bb77d80a7c20df08"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-pool-forbids-21/cip21-validate",
+      "description": "cip21-pool-forbids-21",
+      "category": "roadmap",
+      "inputHex": "a50081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d4004818a03581c0000000000000000000000000000000000000000000000000000000058200000000000000000000000000000000000000000000000000000000000000000001a1443fd00d81e82010a581d000000000000000000000000000000000000000000000000000000000081581c0000000000000000000000000000000000000000000000000000000080f61501",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "ef3121678469544756709c1612b3abdf0de879241eeeeec27c31381d77a661e2"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-pool-forbids-22/cip21-validate",
+      "description": "cip21-pool-forbids-22",
+      "category": "roadmap",
+      "inputHex": "a50081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d4004818a03581c0000000000000000000000000000000000000000000000000000000058200000000000000000000000000000000000000000000000000000000000000000001a1443fd00d81e82010a581d000000000000000000000000000000000000000000000000000000000081581c0000000000000000000000000000000000000000000000000000000080f61601",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "d38ede36d17dcb5e45dae4dea686ed5b8d642e01cd858338d1b0a3bfb9be0ab5"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-pool-other-cert/cip21-validate",
+      "description": "cip21-pool-other-cert",
+      "category": "roadmap",
+      "inputHex": "a40081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d4004828a03581c0000000000000000000000000000000000000000000000000000000058200000000000000000000000000000000000000000000000000000000000000000001a1443fd00d81e82010a581d000000000000000000000000000000000000000000000000000000000081581c0000000000000000000000000000000000000000000000000000000080f682008200581c00000000000000000000000000000000000000000000000000000000",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "eab9eaa98b9675d4842600e6cd85295e843e667fb134393fa7bd1e3bbdeac8fc"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-pool-output-datum/cip21-validate",
+      "description": "cip21-pool-output-datum",
+      "category": "roadmap",
+      "inputHex": "a40081825820000000000000000000000000000000000000000000000000000000000000000000018183581d61000000000000000000000000000000000000000000000000000000000158200000000000000000000000000000000000000000000000000000000000000000021a00030d4004818a03581c0000000000000000000000000000000000000000000000000000000058200000000000000000000000000000000000000000000000000000000000000000001a1443fd00d81e82010a581d000000000000000000000000000000000000000000000000000000000081581c0000000000000000000000000000000000000000000000000000000080f6",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "d290891f1da467d018e250564db1110aebfe5a162c550d1f7258d8347dfb7dd3"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-pool-margin-1-0/cip21-validate",
+      "description": "cip21-pool-margin-1-0",
+      "category": "roadmap",
+      "inputHex": "a40081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d4004818a03581c0000000000000000000000000000000000000000000000000000000058200000000000000000000000000000000000000000000000000000000000000000001a1443fd00d81e820100581d000000000000000000000000000000000000000000000000000000000081581c0000000000000000000000000000000000000000000000000000000080f6",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "cf12363ee2778cbbd6e021ba74df29a0e695bdec614914a05eb888076ea9c8b9"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-pool-margin-11-10/cip21-validate",
+      "description": "cip21-pool-margin-11-10",
+      "category": "roadmap",
+      "inputHex": "a40081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d4004818a03581c0000000000000000000000000000000000000000000000000000000058200000000000000000000000000000000000000000000000000000000000000000001a1443fd00d81e820b0a581d000000000000000000000000000000000000000000000000000000000081581c0000000000000000000000000000000000000000000000000000000080f6",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "5c05a0cbf7d33dabe001bd38bf93f64c0405227cd9e6135099ab79c2f8ef483b"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-supported-certificates/cip21-validate",
+      "description": "cip21-supported-certificates",
+      "category": "roadmap",
+      "inputHex": "a40081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d40048482008200581c0000000000000000000000000000000000000000000000000000000083028200581c00000000000000000000000000000000000000000000000000000000581c0000000000000000000000000000000000000000000000000000000083098200581c00000000000000000000000000000000000000000000000000000000810284108200581c000000000000000000000000000000000000000000000000000000001a1dcd6500f6",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "c473166f210ef0c40fe78feb53da3fd6d7b8298d14247bdf17dfcc025f55a26f"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-inline-datum-reference-script/cip21-validate",
+      "description": "cip21-inline-datum-reference-script",
+      "category": "roadmap",
+      "inputHex": "a300818258200000000000000000000000000000000000000000000000000000000000000000000181a400581d61000000000000000000000000000000000000000000000000000000000101028201d81843d8798003d818582282008200581c00000000000000000000000000000000000000000000000000000000021a00030d40",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "6c7c28a277ab1aa3643214d1dc4f001830eefc4613a3cf78ad5365f2c8b88a71"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-empty-output-data-2/cip21-validate",
+      "description": "cip21-empty-output-data-2",
+      "category": "roadmap",
+      "inputHex": "a300818258200000000000000000000000000000000000000000000000000000000000000000000181a300581d61000000000000000000000000000000000000000000000000000000000101028201d81840021a00030d40",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "411cd471a9a7555aae6d11bb389d8fcc05b3e914955e44d19f13da5c7028d090"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-empty-output-data-3/cip21-validate",
+      "description": "cip21-empty-output-data-3",
+      "category": "roadmap",
+      "inputHex": "a300818258200000000000000000000000000000000000000000000000000000000000000000000181a300581d6100000000000000000000000000000000000000000000000000000000010103d81840021a00030d40",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "ccb7e015d92a6f86bf0d29d1be0f6b5dbc639850f629426dac4124337aa20559"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-uint64-coin/cip21-validate",
+      "description": "cip21-uint64-coin",
+      "category": "roadmap",
+      "inputHex": "a30081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021bffffffffffffffff",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "8958979ee854158797832cd807edc4a2b6f9fd33e11ea2f9f21d8264d0e4e5bd"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-bignum-coin/cip21-validate",
+      "description": "cip21-bignum-coin",
+      "category": "roadmap",
+      "inputHex": "a30081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f424002c249010000000000000000",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "4b1911a5a8b9c523090a40a923088070f0b864cbbb1f581e0bc02fd7419a3176"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-int64-min/cip21-validate",
+      "description": "cip21-int64-min",
+      "category": "roadmap",
+      "inputHex": "a40081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d4009a1581c00000000000000000000000000000000000000000000000000000000a1403b7fffffffffffffff",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "d93d5a223471238f50995310f6ae46d800c15cb163d130287e9d8b5db6706a48"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-below-int64/cip21-validate",
+      "description": "cip21-below-int64",
+      "category": "roadmap",
+      "inputHex": "a40081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d4009a1581c00000000000000000000000000000000000000000000000000000000a1403b8000000000000000",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "33a30d2a8053e4a1c348812ca1bc8635f845d6a4a6129c053bd5d12464c8b368"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-single-vote/cip21-validate",
+      "description": "cip21-single-vote",
+      "category": "roadmap",
+      "inputHex": "a40081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d4013a18200581c00000000000000000000000000000000000000000000000000000000a18258200000000000000000000000000000000000000000000000000000000000000000008201f6",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "987f7835de7e24600ace1f1de22dad04894bdf2e7a2bb8a6aa5e35f83322a41a"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-multiple-voters/cip21-validate",
+      "description": "cip21-multiple-voters",
+      "category": "roadmap",
+      "inputHex": "a40081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d4013a28200581c00000000000000000000000000000000000000000000000000000000a18258200000000000000000000000000000000000000000000000000000000000000000008201f68200581c01010101010101010101010101010101010101010101010101010101a18258200101010101010101010101010101010101010101010101010101010101010101008201f6",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "e41e188074e7016a54243a1b8052204b94b908e9c53818091a1d1bab0e632f9f"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-multiple-votes/cip21-validate",
+      "description": "cip21-multiple-votes",
+      "category": "roadmap",
+      "inputHex": "a40081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d4013a18200581c00000000000000000000000000000000000000000000000000000000a28258200000000000000000000000000000000000000000000000000000000000000000008201f68258200202020202020202020202020202020202020202020202020202020202020202018200f6",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "b4dfcff91c41ffe50bcea78346a32007817cec9ce4afb2372b4044a5f6064d13"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-catalyst-tuple/cip21-validate",
+      "description": "cip21-catalyst-tuple",
+      "category": "roadmap",
+      "inputHex": "84a30081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d40a0f582a119ef64a1015820000000000000000000000000000000000000000000000000000000000000000080",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "f40867ed653643049c416bc22d1d26eac79a3802166e6b20d0e03ea04b0f46fc"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {
+        "catalystRegistration": true
+      },
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-ordinary-metadata/cip21-validate",
+      "description": "cip21-ordinary-metadata",
+      "category": "roadmap",
+      "inputHex": "84a30081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d40a0f5a119ef64a10158200000000000000000000000000000000000000000000000000000000000000000",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "afd43c006246df3d746c12d239dd7a2b746a0897e7bfa287c09f074406485278"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-catalyst-map/cip21-validate",
+      "description": "cip21-catalyst-map",
+      "category": "roadmap",
+      "inputHex": "84a30081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d40a0f5a119ef64a10158200000000000000000000000000000000000000000000000000000000000000000",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "afd43c006246df3d746c12d239dd7a2b746a0897e7bfa287c09f074406485278"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "catalystRegistration": true
+      },
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-catalyst-scripts/cip21-validate",
+      "description": "cip21-catalyst-scripts",
+      "category": "roadmap",
+      "inputHex": "84a30081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d40a0f582a119ef64a10158200000000000000000000000000000000000000000000000000000000000000000818200581c00000000000000000000000000000000000000000000000000000000",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "dc47a40caca6975013d6dd7f96e181f0cc73f6a381fff06f4d6a3831b9e282d3"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "catalystRegistration": true
+      },
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-catalyst-body/cip21-validate",
+      "description": "cip21-catalyst-body",
+      "category": "roadmap",
+      "inputHex": "a30081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d40",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "84a6fc152c6d7c112c8f071b9679148bbcc567f18d9b5fbfbdcc40b64f410e76"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {
+        "catalystRegistration": true
+      },
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-nonpreferred/cip21-validate",
+      "description": "cip21-nonpreferred",
+      "category": "roadmap",
+      "inputHex": "b8030081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d40",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "7040122350452ba7f92d407e553380fae5de6889a298677a50f3b6c742e46365"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-indefinite/cip21-validate",
+      "description": "cip21-indefinite",
+      "category": "roadmap",
+      "inputHex": "bf0081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d40ff",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "0868cd02504efd4afb56650b474e5313a1453dd2e8e8d53b31d14bb00d783cc0"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-trailing/cip21-validate",
+      "description": "cip21-trailing",
+      "category": "roadmap",
+      "inputHex": "a30081825820000000000000000000000000000000000000000000000000000000000000000000018182581d61000000000000000000000000000000000000000000000000000000001a000f4240021a00030d4000",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "5d00c611cbdf8eac74a9fc190b402c9822ba352c0d24925f8565d4578362d77a"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip21-unsorted/cip21-validate",
+      "description": "cip21-unsorted",
+      "category": "roadmap",
+      "inputHex": "a3021a00030d40018182581d61000000000000000000000000000000000000000000000000000000001a000f42400081825820000000000000000000000000000000000000000000000000000000000000000000",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "cardano.cip21-validation"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://cips.cardano.org/cip/CIP-0021",
+        "bytesSha256": "a8af0f57f0d4d6dba30fda7c96b199828973ef182261a2926349e3bfd7df8737"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "options": {},
+      "operation": "cip21-validate"
+    }
+  ]
+}

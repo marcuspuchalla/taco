@@ -13,6 +13,42 @@ const LANGUAGE = 'nodejs';
 const MAX_BODY_SIZE = 10 * 1024 * 1024; // 10MB limit
 
 /**
+ * Byte-string map keys become bare lowercase hex (see docker/PROTOCOL.md).
+ */
+function mapKeyToString(k) {
+  if (typeof k === 'object' && k !== null) {
+    const safe = toJsonSafe(k);
+    if (safe && typeof safe === 'object' && typeof safe.__cbor_bytes__ === 'string') {
+      return safe.__cbor_bytes__.toLowerCase();
+    }
+    return JSON.stringify(safe);
+  }
+  return String(k);
+}
+
+/**
+ * Emit a tag marker. Bignum tags (2/3) carry the DECIMAL string of the
+ * unsigned magnitude on the wire (see docker/PROTOCOL.md "Bignums").
+ */
+function tagToMarker(tag, inner) {
+  const t = Number(tag);
+  if (t === 2 || t === 3) {
+    let buf = null;
+    if (Buffer.isBuffer(inner) || inner instanceof Uint8Array) buf = Buffer.from(inner);
+    else if (inner instanceof ArrayBuffer) buf = Buffer.from(inner);
+    if (buf !== null) {
+      const magnitude = buf.length === 0 ? 0n : BigInt('0x' + buf.toString('hex'));
+      return { __cbor_tag__: t, __cbor_value__: magnitude.toString() };
+    }
+    if (typeof inner === 'bigint') {
+      const magnitude = t === 2 ? inner : (-1n - inner);
+      return { __cbor_tag__: t, __cbor_value__: magnitude.toString() };
+    }
+  }
+  return { __cbor_tag__: t, __cbor_value__: toJsonSafe(inner) };
+}
+
+/**
  * Convert JavaScript value to JSON-safe format with type markers
  */
 function toJsonSafe(value) {
@@ -50,19 +86,24 @@ function toJsonSafe(value) {
     return Number(value);
   }
 
+  // borc decodes bignums (tags 2/3) and >2^53 integers to bignumber.js
+  // BigNumber instances; emit them as decimal strings/numbers.
+  if (value && typeof value === 'object' && value._isBigNumber === true) {
+    const str = value.toFixed();
+    const num = Number(str);
+    return Number.isSafeInteger(num) ? num : str;
+  }
+
   // Handle borc Tagged values
   if (value && typeof value === 'object' && value.tag !== undefined && value.value !== undefined) {
-    return {
-      __cbor_tag__: Number(value.tag),
-      __cbor_value__: toJsonSafe(value.value)
-    };
+    return tagToMarker(value.tag, value.value);
   }
 
   // Handle Map objects
   if (value instanceof Map) {
     const obj = {};
     for (const [k, v] of value) {
-      const key = typeof k === 'object' ? JSON.stringify(toJsonSafe(k)) : String(k);
+      const key = mapKeyToString(k);
       obj[key] = toJsonSafe(v);
     }
     return obj;

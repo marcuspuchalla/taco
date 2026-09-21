@@ -1,0 +1,1017 @@
+{
+  "schemaVersion": 3,
+  "testCases": [
+    {
+      "schemaVersion": 3,
+      "id": "stream-0-1",
+      "description": "stream-0-1",
+      "category": "roadmap",
+      "inputHex": "0161619f0102ff",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc8742.incremental-streaming"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8742.html",
+        "bytesSha256": "d2fdd27033710131fbd4c7468dae1a9be43b4243fd9fb23073be9844933b8742"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "1"
+            },
+            {
+              "type": "text",
+              "value": "a"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "1"
+                },
+                {
+                  "type": "integer",
+                  "value": "2"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "stream-decode"
+      ],
+      "options": {
+        "chunkSizes": [
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "stream-0-2-3-1",
+      "description": "stream-0-2-3-1",
+      "category": "roadmap",
+      "inputHex": "0161619f0102ff",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc8742.incremental-streaming"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8742.html",
+        "bytesSha256": "d2fdd27033710131fbd4c7468dae1a9be43b4243fd9fb23073be9844933b8742"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "1"
+            },
+            {
+              "type": "text",
+              "value": "a"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "1"
+                },
+                {
+                  "type": "integer",
+                  "value": "2"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "stream-decode"
+      ],
+      "options": {
+        "chunkSizes": [
+          2,
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "stream-0-8192",
+      "description": "stream-0-8192",
+      "category": "roadmap",
+      "inputHex": "0161619f0102ff",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc8742.incremental-streaming"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8742.html",
+        "bytesSha256": "d2fdd27033710131fbd4c7468dae1a9be43b4243fd9fb23073be9844933b8742"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "1"
+            },
+            {
+              "type": "text",
+              "value": "a"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "1"
+                },
+                {
+                  "type": "integer",
+                  "value": "2"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operations": [
+        "stream-decode"
+      ],
+      "options": {
+        "chunkSizes": [
+          8192
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "stream-1-1",
+      "description": "stream-1-1",
+      "category": "roadmap",
+      "inputHex": "d8184101f93e00f6",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc8742.incremental-streaming"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8742.html",
+        "bytesSha256": "f50e352bb9b2f5eb060c4c04a460cee4ad16d63043514f0ac898d738466b347e"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "tag",
+              "tag": "24",
+              "value": {
+                "type": "bytes",
+                "value": "01"
+              }
+            },
+            {
+              "type": "float",
+              "value": "1.5"
+            },
+            {
+              "type": "simple",
+              "value": 22
+            }
+          ]
+        }
+      },
+      "operations": [
+        "stream-decode"
+      ],
+      "options": {
+        "chunkSizes": [
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "stream-1-2-3-1",
+      "description": "stream-1-2-3-1",
+      "category": "roadmap",
+      "inputHex": "d8184101f93e00f6",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc8742.incremental-streaming"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8742.html",
+        "bytesSha256": "f50e352bb9b2f5eb060c4c04a460cee4ad16d63043514f0ac898d738466b347e"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "tag",
+              "tag": "24",
+              "value": {
+                "type": "bytes",
+                "value": "01"
+              }
+            },
+            {
+              "type": "float",
+              "value": "1.5"
+            },
+            {
+              "type": "simple",
+              "value": 22
+            }
+          ]
+        }
+      },
+      "operations": [
+        "stream-decode"
+      ],
+      "options": {
+        "chunkSizes": [
+          2,
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "stream-1-8192",
+      "description": "stream-1-8192",
+      "category": "roadmap",
+      "inputHex": "d8184101f93e00f6",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc8742.incremental-streaming"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8742.html",
+        "bytesSha256": "f50e352bb9b2f5eb060c4c04a460cee4ad16d63043514f0ac898d738466b347e"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "tag",
+              "tag": "24",
+              "value": {
+                "type": "bytes",
+                "value": "01"
+              }
+            },
+            {
+              "type": "float",
+              "value": "1.5"
+            },
+            {
+              "type": "simple",
+              "value": 22
+            }
+          ]
+        }
+      },
+      "operations": [
+        "stream-decode"
+      ],
+      "options": {
+        "chunkSizes": [
+          8192
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "stream-2-1",
+      "description": "stream-2-1",
+      "category": "roadmap",
+      "inputHex": "5f4201024103ff7f62686960ff",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc8742.incremental-streaming"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8742.html",
+        "bytesSha256": "b892b7c37c3af63860bd24029f959ad70a97feeaa158f0b775e14342cb6dacc5"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "bytes",
+              "value": "010203"
+            },
+            {
+              "type": "text",
+              "value": "hi"
+            }
+          ]
+        }
+      },
+      "operations": [
+        "stream-decode"
+      ],
+      "options": {
+        "chunkSizes": [
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "stream-2-2-3-1",
+      "description": "stream-2-2-3-1",
+      "category": "roadmap",
+      "inputHex": "5f4201024103ff7f62686960ff",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc8742.incremental-streaming"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8742.html",
+        "bytesSha256": "b892b7c37c3af63860bd24029f959ad70a97feeaa158f0b775e14342cb6dacc5"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "bytes",
+              "value": "010203"
+            },
+            {
+              "type": "text",
+              "value": "hi"
+            }
+          ]
+        }
+      },
+      "operations": [
+        "stream-decode"
+      ],
+      "options": {
+        "chunkSizes": [
+          2,
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "stream-2-8192",
+      "description": "stream-2-8192",
+      "category": "roadmap",
+      "inputHex": "5f4201024103ff7f62686960ff",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc8742.incremental-streaming"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8742.html",
+        "bytesSha256": "b892b7c37c3af63860bd24029f959ad70a97feeaa158f0b775e14342cb6dacc5"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "bytes",
+              "value": "010203"
+            },
+            {
+              "type": "text",
+              "value": "hi"
+            }
+          ]
+        }
+      },
+      "operations": [
+        "stream-decode"
+      ],
+      "options": {
+        "chunkSizes": [
+          8192
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "stream-3-1",
+      "description": "stream-3-1",
+      "category": "roadmap",
+      "inputHex": "",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc8742.incremental-streaming"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8742.html",
+        "bytesSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": []
+        }
+      },
+      "operations": [
+        "stream-decode"
+      ],
+      "options": {
+        "chunkSizes": [
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "stream-3-2-3-1",
+      "description": "stream-3-2-3-1",
+      "category": "roadmap",
+      "inputHex": "",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc8742.incremental-streaming"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8742.html",
+        "bytesSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": []
+        }
+      },
+      "operations": [
+        "stream-decode"
+      ],
+      "options": {
+        "chunkSizes": [
+          2,
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "stream-3-8192",
+      "description": "stream-3-8192",
+      "category": "roadmap",
+      "inputHex": "",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc8742.incremental-streaming"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8742.html",
+        "bytesSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": []
+        }
+      },
+      "operations": [
+        "stream-decode"
+      ],
+      "options": {
+        "chunkSizes": [
+          8192
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "stream-invalid-0",
+      "description": "stream-invalid-0",
+      "category": "roadmap",
+      "inputHex": "18",
+      "profile": "rfc8949",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc8742.incremental-streaming"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8742.html",
+        "bytesSha256": "452ba1ddef80246c48be7690193c76c1d61185906be9401014fe14f1be64b74f"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operations": [
+        "stream-decode"
+      ],
+      "options": {
+        "chunkSizes": [
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "stream-invalid-1",
+      "description": "stream-invalid-1",
+      "category": "roadmap",
+      "inputHex": "1b0000",
+      "profile": "rfc8949",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc8742.incremental-streaming"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8742.html",
+        "bytesSha256": "46f3d6dfd4b04ad2f326ae5751667c1b0daaa0a3b63faa0b8e086f8b72566380"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operations": [
+        "stream-decode"
+      ],
+      "options": {
+        "chunkSizes": [
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "stream-invalid-2",
+      "description": "stream-invalid-2",
+      "category": "roadmap",
+      "inputHex": "430102",
+      "profile": "rfc8949",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc8742.incremental-streaming"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8742.html",
+        "bytesSha256": "67c717e03e49f05317e3f9e8916cead63fd585e4ec0d7bca049e9684b2a672fd"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operations": [
+        "stream-decode"
+      ],
+      "options": {
+        "chunkSizes": [
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "stream-invalid-3",
+      "description": "stream-invalid-3",
+      "category": "roadmap",
+      "inputHex": "9f01",
+      "profile": "rfc8949",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc8742.incremental-streaming"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8742.html",
+        "bytesSha256": "d0080e01719e7c35d847992ac0153a9df8bd19eabb3ba426cecc9380298d040c"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operations": [
+        "stream-decode"
+      ],
+      "options": {
+        "chunkSizes": [
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "stream-invalid-4",
+      "description": "stream-invalid-4",
+      "category": "roadmap",
+      "inputHex": "bf0102",
+      "profile": "rfc8949",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc8742.incremental-streaming"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8742.html",
+        "bytesSha256": "96c05070d9c1def137d9cc9016164888c54b7624331e11ab9bf6843648a9d0b8"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operations": [
+        "stream-decode"
+      ],
+      "options": {
+        "chunkSizes": [
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "stream-invalid-5",
+      "description": "stream-invalid-5",
+      "category": "roadmap",
+      "inputHex": "c0",
+      "profile": "rfc8949",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc8742.incremental-streaming"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8742.html",
+        "bytesSha256": "e4ff5e7d7a7f08e9800a3e25cb774533cb20040df30b6ba10f956f9acd0eb3f7"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operations": [
+        "stream-decode"
+      ],
+      "options": {
+        "chunkSizes": [
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "stream-invalid-6",
+      "description": "stream-invalid-6",
+      "category": "roadmap",
+      "inputHex": "7f6261",
+      "profile": "rfc8949",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc8742.incremental-streaming"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8742.html",
+        "bytesSha256": "c1e0e6c7a9d0ebc1453249b860fde51daa8a0a9e27771fba16092ee843e952d3"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operations": [
+        "stream-decode"
+      ],
+      "options": {
+        "chunkSizes": [
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "stream-invalid-7",
+      "description": "stream-invalid-7",
+      "category": "roadmap",
+      "inputHex": "ff",
+      "profile": "rfc8949",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc8742.incremental-streaming"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8742.html",
+        "bytesSha256": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operations": [
+        "stream-decode"
+      ],
+      "options": {
+        "chunkSizes": [
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "stream-invalid-8",
+      "description": "stream-invalid-8",
+      "category": "roadmap",
+      "inputHex": "bf01ff",
+      "profile": "rfc8949",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc8742.incremental-streaming"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8742.html",
+        "bytesSha256": "df4029701d754bf10a265981f77b394eb05dceb1b54830f7057f9ca0f07613ed"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operations": [
+        "stream-decode"
+      ],
+      "options": {
+        "chunkSizes": [
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "stream-invalid-9",
+      "description": "stream-invalid-9",
+      "category": "roadmap",
+      "inputHex": "5f6161ff",
+      "profile": "rfc8949",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc8742.incremental-streaming"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8742.html",
+        "bytesSha256": "33f8eee97d0650548f52e5441cb1dc70f0b87e5635100b83a67fba0deef9934c"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operations": [
+        "stream-decode"
+      ],
+      "options": {
+        "chunkSizes": [
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "stream-invalid-10",
+      "description": "stream-invalid-10",
+      "category": "roadmap",
+      "inputHex": "7f7fffff",
+      "profile": "rfc8949",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc8742.incremental-streaming"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8742.html",
+        "bytesSha256": "dde5bcff31e3b2e6085239af1da9827447d0705e8500092ab6bdf699d819c231"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operations": [
+        "stream-decode"
+      ],
+      "options": {
+        "chunkSizes": [
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "stream-invalid-11",
+      "description": "stream-invalid-11",
+      "category": "roadmap",
+      "inputHex": "1c",
+      "profile": "rfc8949",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc8742.incremental-streaming"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8742.html",
+        "bytesSha256": "bd4fc42a21f1f860a1030e6eba23d53ecab71bd19297ab6c074381d4ecee0018"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operations": [
+        "stream-decode"
+      ],
+      "options": {
+        "chunkSizes": [
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "stream-invalid-12",
+      "description": "stream-invalid-12",
+      "category": "roadmap",
+      "inputHex": "df",
+      "profile": "rfc8949",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc8742.incremental-streaming"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8742.html",
+        "bytesSha256": "2ea970ff63aec5d7a014ca6447ec743d3ba37450b85ebdcbb582b089b0194fa2"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operations": [
+        "stream-decode"
+      ],
+      "options": {
+        "chunkSizes": [
+          1
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "stream-invalid-13",
+      "description": "stream-invalid-13",
+      "category": "roadmap",
+      "inputHex": "f818",
+      "profile": "rfc8949",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc8742.incremental-streaming"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8742.html",
+        "bytesSha256": "209d9f5a949df2fddac7421214ed872f0f7dd7f793881c9b77cc409e0b0a5b35"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "rejected",
+          "malformed",
+          "non_deterministic"
+        ]
+      },
+      "operations": [
+        "stream-decode"
+      ],
+      "options": {
+        "chunkSizes": [
+          1
+        ]
+      }
+    }
+  ]
+}

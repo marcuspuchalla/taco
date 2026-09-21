@@ -1,479 +1,2829 @@
 {
-  "category": "tx-body-fields",
-  "description": "Cardano Transaction Body Field Tests",
-  "version": "1.0",
+  "schemaVersion": 3,
   "testCases": [
     {
-      "id": "tx-body-field-ttl",
+      "schemaVersion": 3,
+      "id": "tx-body-field-ttl/decode",
       "category": "tx-body-fields",
       "description": "Transaction body with TTL (time to live)",
       "inputHex": "a4008001800200031a05f5e100",
-      "expectedOutput": {
-        "0": [],
-        "1": [],
-        "2": 0,
-        "3": 100000000
-      },
-      "diagnosticNotation": "{0: [], 1: [], 2: 0, 3: 100000000}",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "cardano",
-        "tx-body",
-        "ttl",
-        "expiry"
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
       ],
-      "cardanoRelevance": "Field 3: TTL (invalid_hereafter) - slot after which tx is invalid",
-      "notes": "TTL prevents transaction replay after specified slot"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "3f9f5b4396937623c39d8db32b6cbb62d02a73f022190741fde02aeaaea97fa4",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "3"
+              },
+              {
+                "type": "integer",
+                "value": "100000000"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tx-body-field-certs",
+      "schemaVersion": 3,
+      "id": "tx-body-field-ttl/roundtrip",
+      "category": "tx-body-fields",
+      "description": "Transaction body with TTL (time to live)",
+      "inputHex": "a4008001800200031a05f5e100",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "3f9f5b4396937623c39d8db32b6cbb62d02a73f022190741fde02aeaaea97fa4",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "3"
+              },
+              {
+                "type": "integer",
+                "value": "100000000"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-body-field-certs/decode",
       "category": "tx-body-fields",
       "description": "Transaction body with certificates",
       "inputHex": "a4008001800200048182008200581c11111111111111111111111111111111111111111111111111111111",
-      "expectedOutput": {
-        "0": [],
-        "1": [],
-        "2": 0,
-        "4": [
-          [
-            0,
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "fae3f63576bd8972f39284e944c5a4888bb5b9d18ff7f3bc6b1d5c91d1246586",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
             [
-              0,
-              "11111111111111111111111111111111111111111111111111111111"
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "4"
+              },
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "integer",
+                        "value": "0"
+                      },
+                      {
+                        "type": "array",
+                        "value": [
+                          {
+                            "type": "integer",
+                            "value": "0"
+                          },
+                          {
+                            "type": "bytes",
+                            "value": "11111111111111111111111111111111111111111111111111111111"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
             ]
           ]
-        ]
+        }
       },
-      "diagnosticNotation": "{0: [], 1: [], 2: 0, 4: [[0, [0, h'E1C6...']]]}",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "cardano",
-        "tx-body",
-        "certificates",
-        "staking"
-      ],
-      "cardanoRelevance": "Field 4: Certificates for stake operations",
-      "notes": "Stake registration certificate"
+      "operation": "decode"
     },
     {
-      "id": "tx-body-field-withdrawals",
+      "schemaVersion": 3,
+      "id": "tx-body-field-certs/roundtrip",
+      "category": "tx-body-fields",
+      "description": "Transaction body with certificates",
+      "inputHex": "a4008001800200048182008200581c11111111111111111111111111111111111111111111111111111111",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "fae3f63576bd8972f39284e944c5a4888bb5b9d18ff7f3bc6b1d5c91d1246586",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "4"
+              },
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "integer",
+                        "value": "0"
+                      },
+                      {
+                        "type": "array",
+                        "value": [
+                          {
+                            "type": "integer",
+                            "value": "0"
+                          },
+                          {
+                            "type": "bytes",
+                            "value": "11111111111111111111111111111111111111111111111111111111"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-body-field-withdrawals/decode",
       "category": "tx-body-fields",
       "description": "Transaction body with reward withdrawals",
       "inputHex": "a400800180020005a1581de1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1a000f4240",
-      "expectedOutput": {
-        "0": [],
-        "1": [],
-        "2": 0,
-        "5": {
-          "e1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": 1000000
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "fd83507c8d862800df6cfd69f0d7544bb62480043ecd3a8acfbfb38f7fc85b0e",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "5"
+              },
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "bytes",
+                      "value": "e1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                    },
+                    {
+                      "type": "integer",
+                      "value": "1000000"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
         }
       },
-      "diagnosticNotation": "{0: [], 1: [], 2: 0, 5: {h'E1E1...': 1000000}}",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "cardano",
-        "tx-body",
-        "withdrawals",
-        "rewards"
-      ],
-      "cardanoRelevance": "Field 5: Withdrawals of staking rewards",
-      "notes": "Map of reward account -> amount to withdraw"
+      "operation": "decode"
     },
     {
-      "id": "tx-body-field-update",
+      "schemaVersion": 3,
+      "id": "tx-body-field-withdrawals/roundtrip",
+      "category": "tx-body-fields",
+      "description": "Transaction body with reward withdrawals",
+      "inputHex": "a400800180020005a1581de1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1a000f4240",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "fd83507c8d862800df6cfd69f0d7544bb62480043ecd3a8acfbfb38f7fc85b0e",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "5"
+              },
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "bytes",
+                      "value": "e1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                    },
+                    {
+                      "type": "integer",
+                      "value": "1000000"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-body-field-update/decode",
       "category": "tx-body-fields",
       "description": "Transaction body with protocol parameter update",
       "inputHex": "a40080018002000682a0a0",
-      "expectedOutput": {
-        "0": [],
-        "1": [],
-        "2": 0,
-        "6": [
-          {},
-          {}
-        ]
-      },
-      "diagnosticNotation": "{0: [], 1: [], 2: 0, 6: 258({0: {}})}",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "cardano",
-        "tx-body",
-        "update",
-        "protocol-params"
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
       ],
-      "cardanoRelevance": "Field 6: Protocol parameter update proposal",
-      "notes": "Used by genesis delegates to propose updates"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "22c6d4ce9c8a0ae8f8a5937371138d93fb957e6705071aab81bf4a0ecdedd24f",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "6"
+              },
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "map",
+                    "value": []
+                  },
+                  {
+                    "type": "map",
+                    "value": []
+                  }
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tx-body-field-auxiliary-hash",
+      "schemaVersion": 3,
+      "id": "tx-body-field-update/roundtrip",
+      "category": "tx-body-fields",
+      "description": "Transaction body with protocol parameter update",
+      "inputHex": "a40080018002000682a0a0",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "22c6d4ce9c8a0ae8f8a5937371138d93fb957e6705071aab81bf4a0ecdedd24f",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "6"
+              },
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "map",
+                    "value": []
+                  },
+                  {
+                    "type": "map",
+                    "value": []
+                  }
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-body-field-auxiliary-hash/decode",
       "category": "tx-body-fields",
       "description": "Transaction body with auxiliary data hash",
       "inputHex": "a4008001800200075820aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "expectedOutput": {
-        "0": [],
-        "1": [],
-        "2": 0,
-        "7": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-      },
-      "diagnosticNotation": "{0: [], 1: [], 2: 0, 7: h'7777...'}",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "cardano",
-        "tx-body",
-        "auxiliary-data",
-        "metadata"
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
       ],
-      "cardanoRelevance": "Field 7: Hash of auxiliary data (metadata)",
-      "notes": "32-byte Blake2b-256 hash of auxiliary data"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "a47b38d99ec88e93a9e8b22c1e28b92edd88b9ecff5617603072c0bec06b3f9d",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "7"
+              },
+              {
+                "type": "bytes",
+                "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tx-body-field-validity-start",
+      "schemaVersion": 3,
+      "id": "tx-body-field-auxiliary-hash/roundtrip",
+      "category": "tx-body-fields",
+      "description": "Transaction body with auxiliary data hash",
+      "inputHex": "a4008001800200075820aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "a47b38d99ec88e93a9e8b22c1e28b92edd88b9ecff5617603072c0bec06b3f9d",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "7"
+              },
+              {
+                "type": "bytes",
+                "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-body-field-validity-start/decode",
       "category": "tx-body-fields",
       "description": "Transaction body with validity interval start (Allegra)",
       "inputHex": "a4008001800200081a02faf080",
-      "expectedOutput": {
-        "0": [],
-        "1": [],
-        "2": 0,
-        "8": 50000000
-      },
-      "diagnosticNotation": "{0: [], 1: [], 2: 0, 8: 60000000}",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "cardano",
-        "tx-body",
-        "validity-start",
-        "allegra"
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
       ],
-      "cardanoRelevance": "Field 8: Validity interval start (invalid_before) - Allegra era",
-      "notes": "Tx invalid before this slot - enables time ranges"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "9407ef6a5cf98e5db956762c9457505dd2bbf22763598320c23c02afde54450c",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "8"
+              },
+              {
+                "type": "integer",
+                "value": "50000000"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tx-body-field-mint",
+      "schemaVersion": 3,
+      "id": "tx-body-field-validity-start/roundtrip",
+      "category": "tx-body-fields",
+      "description": "Transaction body with validity interval start (Allegra)",
+      "inputHex": "a4008001800200081a02faf080",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "9407ef6a5cf98e5db956762c9457505dd2bbf22763598320c23c02afde54450c",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "8"
+              },
+              {
+                "type": "integer",
+                "value": "50000000"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-body-field-mint/decode",
       "category": "tx-body-fields",
       "description": "Transaction body with token minting",
       "inputHex": "a400800180020009a1581ccccccccccccccccccccccccccccccccccccccccccccccccccccccccca145546f6b656e1903e8",
-      "expectedOutput": {
-        "0": [],
-        "1": [],
-        "2": 0,
-        "9": {
-          "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
-            "546f6b656e": 1000
-          }
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "bb634b95a1d913d0eb3a14ed8650ac36ae99037d079e782037d394d099f4787f",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "9"
+              },
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "bytes",
+                      "value": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+                    },
+                    {
+                      "type": "map",
+                      "value": [
+                        [
+                          {
+                            "type": "bytes",
+                            "value": "546f6b656e"
+                          },
+                          {
+                            "type": "integer",
+                            "value": "1000"
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
         }
       },
-      "diagnosticNotation": "{0: [], 1: [], 2: 0, 9: {h'DD...': {h'Token': 1}}}",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "cardano",
-        "tx-body",
-        "mint",
-        "native-assets",
-        "mary"
-      ],
-      "cardanoRelevance": "Field 9: Minting/burning native tokens - Mary era",
-      "notes": "Positive values = mint, negative = burn"
+      "operation": "decode"
     },
     {
-      "id": "tx-body-field-script-data-hash",
+      "schemaVersion": 3,
+      "id": "tx-body-field-mint/roundtrip",
+      "category": "tx-body-fields",
+      "description": "Transaction body with token minting",
+      "inputHex": "a400800180020009a1581ccccccccccccccccccccccccccccccccccccccccccccccccccccccccca145546f6b656e1903e8",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "bb634b95a1d913d0eb3a14ed8650ac36ae99037d079e782037d394d099f4787f",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "9"
+              },
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "bytes",
+                      "value": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+                    },
+                    {
+                      "type": "map",
+                      "value": [
+                        [
+                          {
+                            "type": "bytes",
+                            "value": "546f6b656e"
+                          },
+                          {
+                            "type": "integer",
+                            "value": "1000"
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-body-field-script-data-hash/decode",
       "category": "tx-body-fields",
       "description": "Transaction body with script data hash (Alonzo)",
       "inputHex": "a40080018002000b5820dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
-      "expectedOutput": {
-        "0": [],
-        "1": [],
-        "2": 0,
-        "11": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
-      },
-      "diagnosticNotation": "{0: [], 1: [], 2: 0, 11: h'6666...'}",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "cardano",
-        "tx-body",
-        "script-data-hash",
-        "alonzo",
-        "plutus"
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
       ],
-      "cardanoRelevance": "Field 11: Script data hash (redeemers + datums) - Alonzo era",
-      "notes": "Hash ensures integrity of Plutus script data"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "cb2bb86ce592040e1fee79c6e8a9488830472fe539730f09397bd47a0f3a39ec",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "11"
+              },
+              {
+                "type": "bytes",
+                "value": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tx-body-field-collateral-inputs",
+      "schemaVersion": 3,
+      "id": "tx-body-field-script-data-hash/roundtrip",
+      "category": "tx-body-fields",
+      "description": "Transaction body with script data hash (Alonzo)",
+      "inputHex": "a40080018002000b5820dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "cb2bb86ce592040e1fee79c6e8a9488830472fe539730f09397bd47a0f3a39ec",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "11"
+              },
+              {
+                "type": "bytes",
+                "value": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-body-field-collateral-inputs/decode",
       "category": "tx-body-fields",
       "description": "Transaction body with collateral inputs (Alonzo)",
       "inputHex": "a40080018002000d81825820eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee00",
-      "expectedOutput": {
-        "0": [],
-        "1": [],
-        "2": 0,
-        "13": [
-          [
-            "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
-            0
-          ]
-        ]
-      },
-      "diagnosticNotation": "{0: [], 1: [], 2: 0, 13: 258([[h'CC...', 1]])}",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "cardano",
-        "tx-body",
-        "collateral",
-        "alonzo",
-        "plutus"
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
       ],
-      "cardanoRelevance": "Field 13: Collateral inputs for failed Plutus scripts - Alonzo era",
-      "notes": "Collateral paid if script fails validation"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "a7e958ba92443d2b5b8d8426eec1272a5b621796ff2d63d7c3776af4f7958293",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "13"
+              },
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "bytes",
+                        "value": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+                      },
+                      {
+                        "type": "integer",
+                        "value": "0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tx-body-field-required-signers",
+      "schemaVersion": 3,
+      "id": "tx-body-field-collateral-inputs/roundtrip",
+      "category": "tx-body-fields",
+      "description": "Transaction body with collateral inputs (Alonzo)",
+      "inputHex": "a40080018002000d81825820eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee00",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "a7e958ba92443d2b5b8d8426eec1272a5b621796ff2d63d7c3776af4f7958293",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "13"
+              },
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "bytes",
+                        "value": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+                      },
+                      {
+                        "type": "integer",
+                        "value": "0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-body-field-required-signers/decode",
       "category": "tx-body-fields",
       "description": "Transaction body with required signers (Alonzo)",
       "inputHex": "a40080018002000e82581c11111111111111111111111111111111111111111111111111111111581c22222222222222222222222222222222222222222222222222222222",
-      "expectedOutput": {
-        "0": [],
-        "1": [],
-        "2": 0,
-        "14": [
-          "11111111111111111111111111111111111111111111111111111111",
-          "22222222222222222222222222222222222222222222222222222222"
-        ]
-      },
-      "diagnosticNotation": "{0: [], 1: [], 2: 0, 14: 258([h'1111...', h'2222...'])}",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "cardano",
-        "tx-body",
-        "required-signers",
-        "alonzo",
-        "plutus"
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
       ],
-      "cardanoRelevance": "Field 14: Required signers for Plutus scripts - Alonzo era",
-      "notes": "Key hashes that must sign (visible to Plutus scripts)"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "59e63be4e6c19a26f6d619ee1c5aa308eb266de1bf7cd6fc22ce124821777715",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "14"
+              },
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "bytes",
+                    "value": "11111111111111111111111111111111111111111111111111111111"
+                  },
+                  {
+                    "type": "bytes",
+                    "value": "22222222222222222222222222222222222222222222222222222222"
+                  }
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tx-body-field-network-id",
+      "schemaVersion": 3,
+      "id": "tx-body-field-required-signers/roundtrip",
+      "category": "tx-body-fields",
+      "description": "Transaction body with required signers (Alonzo)",
+      "inputHex": "a40080018002000e82581c11111111111111111111111111111111111111111111111111111111581c22222222222222222222222222222222222222222222222222222222",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "59e63be4e6c19a26f6d619ee1c5aa308eb266de1bf7cd6fc22ce124821777715",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "14"
+              },
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "bytes",
+                    "value": "11111111111111111111111111111111111111111111111111111111"
+                  },
+                  {
+                    "type": "bytes",
+                    "value": "22222222222222222222222222222222222222222222222222222222"
+                  }
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-body-field-network-id/decode",
       "category": "tx-body-fields",
       "description": "Transaction body with network ID (Alonzo)",
       "inputHex": "a40080018002000f01",
-      "expectedOutput": {
-        "0": [],
-        "1": [],
-        "2": 0,
-        "15": 1
-      },
-      "diagnosticNotation": "{0: [], 1: [], 2: 0, 15: 1}",
-      "shouldSucceed": true,
-      "complexity": "trivial",
-      "tags": [
-        "cardano",
-        "tx-body",
-        "network-id",
-        "alonzo"
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
       ],
-      "cardanoRelevance": "Field 15: Network ID (0=testnet, 1=mainnet) - Alonzo era",
-      "notes": "Prevents transaction replay across networks"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "862616962025ae72319c8a44370b23075ee6b568ab6e958d0552d2c768522e18",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "15"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tx-body-field-collateral-return",
+      "schemaVersion": 3,
+      "id": "tx-body-field-network-id/roundtrip",
+      "category": "tx-body-fields",
+      "description": "Transaction body with network ID (Alonzo)",
+      "inputHex": "a40080018002000f01",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "862616962025ae72319c8a44370b23075ee6b568ab6e958d0552d2c768522e18",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "15"
+              },
+              {
+                "type": "integer",
+                "value": "1"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-body-field-collateral-return/decode",
       "category": "tx-body-fields",
       "description": "Transaction body with collateral return output (Babbage)",
       "inputHex": "a40080018002001082581d61aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1a004c4b40",
-      "expectedOutput": {
-        "0": [],
-        "1": [],
-        "2": 0,
-        "16": [
-          "61aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-          5000000
-        ]
-      },
-      "diagnosticNotation": "{0: [], 1: [], 2: 0, 16: [h'0179...', 10000000]}",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "cardano",
-        "tx-body",
-        "collateral-return",
-        "babbage",
-        "plutus"
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
       ],
-      "cardanoRelevance": "Field 16: Collateral return output - Babbage era",
-      "notes": "Change from collateral inputs (if script succeeds)"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "22cf3218ab4bb31aa31fbf1e6703a4b7203ff86884765f70ddcf56294e47b284",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "16"
+              },
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "bytes",
+                    "value": "61aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "5000000"
+                  }
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tx-body-field-total-collateral",
+      "schemaVersion": 3,
+      "id": "tx-body-field-collateral-return/roundtrip",
+      "category": "tx-body-fields",
+      "description": "Transaction body with collateral return output (Babbage)",
+      "inputHex": "a40080018002001082581d61aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1a004c4b40",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "22cf3218ab4bb31aa31fbf1e6703a4b7203ff86884765f70ddcf56294e47b284",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "16"
+              },
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "bytes",
+                    "value": "61aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "5000000"
+                  }
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-body-field-total-collateral/decode",
       "category": "tx-body-fields",
       "description": "Transaction body with total collateral amount (Babbage)",
       "inputHex": "a4008001800200111a004c4b40",
-      "expectedOutput": {
-        "0": [],
-        "1": [],
-        "2": 0,
-        "17": 5000000
-      },
-      "diagnosticNotation": "{0: [], 1: [], 2: 0, 17: 5000000}",
-      "shouldSucceed": true,
-      "complexity": "trivial",
-      "tags": [
-        "cardano",
-        "tx-body",
-        "total-collateral",
-        "babbage",
-        "plutus"
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
       ],
-      "cardanoRelevance": "Field 17: Total collateral amount - Babbage era",
-      "notes": "Exact collateral taken if script fails"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "7e4a1ffbbed72805d5f5f9e9f2f473c396504d1087fc88386e267da47f81e6cd",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "17"
+              },
+              {
+                "type": "integer",
+                "value": "5000000"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tx-body-field-reference-inputs",
+      "schemaVersion": 3,
+      "id": "tx-body-field-total-collateral/roundtrip",
+      "category": "tx-body-fields",
+      "description": "Transaction body with total collateral amount (Babbage)",
+      "inputHex": "a4008001800200111a004c4b40",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "7e4a1ffbbed72805d5f5f9e9f2f473c396504d1087fc88386e267da47f81e6cd",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "17"
+              },
+              {
+                "type": "integer",
+                "value": "5000000"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-body-field-reference-inputs/decode",
       "category": "tx-body-fields",
       "description": "Transaction body with reference inputs (Babbage)",
       "inputHex": "a400800180020012d9010281825820ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01",
-      "expectedOutput": {
-        "0": [],
-        "1": [],
-        "2": 0,
-        "18": [
-          [
-            "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-            1
-          ]
-        ]
-      },
-      "diagnosticNotation": "{0: [], 1: [], 2: 0, 18: [[h'EE...', 2]]}",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "cardano",
-        "tx-body",
-        "reference-inputs",
-        "babbage",
-        "plutus"
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
       ],
-      "cardanoRelevance": "Field 18: Reference inputs (read-only) - Babbage era",
-      "notes": "Inputs read for datums/scripts without spending"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "b5751aac87d68287b5f995288bbd21cea231a355b5115fb6facbb21831bbb6ec",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "18"
+              },
+              {
+                "type": "tag",
+                "tag": "258",
+                "value": {
+                  "type": "array",
+                  "value": [
+                    {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "bytes",
+                          "value": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+                        },
+                        {
+                          "type": "integer",
+                          "value": "1"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tx-body-field-voting-procedures",
+      "schemaVersion": 3,
+      "id": "tx-body-field-reference-inputs/roundtrip",
+      "category": "tx-body-fields",
+      "description": "Transaction body with reference inputs (Babbage)",
+      "inputHex": "a400800180020012d9010281825820ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "b5751aac87d68287b5f995288bbd21cea231a355b5115fb6facbb21831bbb6ec",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "18"
+              },
+              {
+                "type": "tag",
+                "tag": "258",
+                "value": {
+                  "type": "array",
+                  "value": [
+                    {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "bytes",
+                          "value": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+                        },
+                        {
+                          "type": "integer",
+                          "value": "1"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-body-field-voting-procedures/decode",
       "category": "tx-body-fields",
       "description": "Transaction body with voting procedures (Conway)",
       "inputHex": "a400800180020013a18200581cbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbba15820aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa00",
-      "expectedOutput": {
-        "0": [],
-        "1": [],
-        "2": 0,
-        "19": {
-          "0,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": {
-            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": 0
-          }
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "d167a63ac34c638763751e54edb0a2469b4a6be52b58a41b7f40c47d115f9dfc",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "19"
+              },
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "integer",
+                          "value": "0"
+                        },
+                        {
+                          "type": "bytes",
+                          "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "map",
+                      "value": [
+                        [
+                          {
+                            "type": "bytes",
+                            "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                          },
+                          {
+                            "type": "integer",
+                            "value": "0"
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
         }
       },
-      "diagnosticNotation": "{0: [], 1: [], 2: 0, 19: {1000000: {}}}",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "cardano",
-        "tx-body",
-        "voting",
-        "conway",
-        "governance"
-      ],
-      "cardanoRelevance": "Field 19: Voting procedures - Conway era governance",
-      "notes": "Map of voter -> vote on governance actions"
+      "operation": "decode"
     },
     {
-      "id": "tx-body-field-proposal-procedures",
+      "schemaVersion": 3,
+      "id": "tx-body-field-voting-procedures/roundtrip",
+      "category": "tx-body-fields",
+      "description": "Transaction body with voting procedures (Conway)",
+      "inputHex": "a400800180020013a18200581cbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbba15820aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa00",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "d167a63ac34c638763751e54edb0a2469b4a6be52b58a41b7f40c47d115f9dfc",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "19"
+              },
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "integer",
+                          "value": "0"
+                        },
+                        {
+                          "type": "bytes",
+                          "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "map",
+                      "value": [
+                        [
+                          {
+                            "type": "bytes",
+                            "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                          },
+                          {
+                            "type": "integer",
+                            "value": "0"
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-body-field-proposal-procedures/decode",
       "category": "tx-body-fields",
       "description": "Transaction body with governance proposals (Conway)",
       "inputHex": "a40080018002001480",
-      "expectedOutput": {
-        "0": [],
-        "1": [],
-        "2": 0,
-        "20": []
-      },
-      "diagnosticNotation": "{0: [], 1: [], 2: 0, 20: []}",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "cardano",
-        "tx-body",
-        "proposals",
-        "conway",
-        "governance"
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
       ],
-      "cardanoRelevance": "Field 20: Proposal procedures - Conway era governance",
-      "notes": "List of governance proposals"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "57a46999c0f5d5269288d6f11411950b483ed1707e03a3ac197ee2f0db0af900",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "20"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tx-body-field-treasury-donation",
+      "schemaVersion": 3,
+      "id": "tx-body-field-proposal-procedures/roundtrip",
+      "category": "tx-body-fields",
+      "description": "Transaction body with governance proposals (Conway)",
+      "inputHex": "a40080018002001480",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "57a46999c0f5d5269288d6f11411950b483ed1707e03a3ac197ee2f0db0af900",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "20"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-body-field-treasury-donation/decode",
       "category": "tx-body-fields",
       "description": "Transaction body with treasury donation (Conway)",
       "inputHex": "a4008001800200151a000f4240",
-      "expectedOutput": {
-        "0": [],
-        "1": [],
-        "2": 0,
-        "21": 1000000
-      },
-      "diagnosticNotation": "{0: [], 1: [], 2: 0, 21: 100000}",
-      "shouldSucceed": true,
-      "complexity": "trivial",
-      "tags": [
-        "cardano",
-        "tx-body",
-        "treasury",
-        "conway",
-        "governance"
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
       ],
-      "cardanoRelevance": "Field 21: Treasury donation - Conway era",
-      "notes": "Positive ADA amount donated to protocol treasury"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "7b0038bfa0c088e16e886df3adef097b1e2ec66add0d651e91825c4c5f8b1c04",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "21"
+              },
+              {
+                "type": "integer",
+                "value": "1000000"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tx-body-complete-all-fields",
+      "schemaVersion": 3,
+      "id": "tx-body-field-treasury-donation/roundtrip",
+      "category": "tx-body-fields",
+      "description": "Transaction body with treasury donation (Conway)",
+      "inputHex": "a4008001800200151a000f4240",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "7b0038bfa0c088e16e886df3adef097b1e2ec66add0d651e91825c4c5f8b1c04",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "0"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "21"
+              },
+              {
+                "type": "integer",
+                "value": "1000000"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-body-complete-all-fields/decode",
       "category": "tx-body-fields",
       "description": "Transaction body with all 22 fields",
       "inputHex": "a500d9010281825820aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa00018182581e61bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1a00989680021a00029810031a000186a00819c350",
-      "expectedOutput": {
-        "0": [
-          [
-            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-            0
-          ]
-        ],
-        "1": [
-          [
-            "61bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-            10000000
-          ]
-        ],
-        "2": 170000,
-        "3": 100000,
-        "8": 50000
-      },
-      "diagnosticNotation": "{0: [], 1: [], 2: 0, 3: 100000000, 4: [], 5: {h'E1': 1000000}, 7: h'77', ...}",
-      "shouldSucceed": true,
-      "complexity": "extreme",
-      "tags": [
-        "cardano",
-        "tx-body",
-        "complete",
-        "all-fields"
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
       ],
-      "cardanoRelevance": "Complete transaction body with all 22 possible fields",
-      "notes": "Demonstrates full transaction body structure across all eras"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "b3ec1fe105ff8632f321a0a8bfd4199eaa27474a38be5759264bb766824420af",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "tag",
+                "tag": "258",
+                "value": {
+                  "type": "array",
+                  "value": [
+                    {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "bytes",
+                          "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                        },
+                        {
+                          "type": "integer",
+                          "value": "0"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "bytes",
+                        "value": "61bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                      },
+                      {
+                        "type": "integer",
+                        "value": "10000000"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "170000"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "3"
+              },
+              {
+                "type": "integer",
+                "value": "100000"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "8"
+              },
+              {
+                "type": "integer",
+                "value": "50000"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-body-complete-all-fields/roundtrip",
+      "category": "tx-body-fields",
+      "description": "Transaction body with all 22 fields",
+      "inputHex": "a500d9010281825820aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa00018182581e61bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1a00989680021a00029810031a000186a00819c350",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.tx-body-fields"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "b3ec1fe105ff8632f321a0a8bfd4199eaa27474a38be5759264bb766824420af",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "tag",
+                "tag": "258",
+                "value": {
+                  "type": "array",
+                  "value": [
+                    {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "bytes",
+                          "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                        },
+                        {
+                          "type": "integer",
+                          "value": "0"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "bytes",
+                        "value": "61bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                      },
+                      {
+                        "type": "integer",
+                        "value": "10000000"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "170000"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "3"
+              },
+              {
+                "type": "integer",
+                "value": "100000"
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "8"
+              },
+              {
+                "type": "integer",
+                "value": "50000"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
     }
   ]
 }

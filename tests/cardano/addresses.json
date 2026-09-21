@@ -1,302 +1,903 @@
 {
-  "category": "addresses",
-  "description": "Cardano Address Format Tests",
-  "version": "1.0",
+  "schemaVersion": 3,
   "testCases": [
     {
-      "id": "addr-shelley-base-keyhash-keyhash",
+      "schemaVersion": 3,
+      "id": "addr-shelley-base-keyhash-keyhash/decode",
       "category": "addresses",
       "description": "Shelley base address: payment keyhash + stake keyhash (mainnet)",
       "inputHex": "583901aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-      "expectedOutput": "01aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-      "diagnosticNotation": "h'0179DF6C1244E0D5E1B1CCDD63F9E1C6B8F8C4E6D0C2A8F6E4D2C0B8E1C6B8F8C4E6D0C2A8F6E4D2C0B879DF6C1244E0D5E1B1CCDD'",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "cardano",
-        "address",
-        "shelley",
-        "base-address",
-        "mainnet"
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.addresses"
       ],
-      "cardanoRelevance": "Most common Shelley address type - payment + staking",
-      "notes": "Header 0x01: base address, payment keyhash, stake keyhash, mainnet. 57 bytes total (1 + 28 + 28)"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "6c5a89496ee3c5e95ff886e99c22e907fd68c94706778cbaa9cee89640e6ba7e",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "01aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "addr-shelley-base-keyhash-scripthash",
+      "schemaVersion": 3,
+      "id": "addr-shelley-base-keyhash-keyhash/roundtrip",
+      "category": "addresses",
+      "description": "Shelley base address: payment keyhash + stake keyhash (mainnet)",
+      "inputHex": "583901aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.addresses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "6c5a89496ee3c5e95ff886e99c22e907fd68c94706778cbaa9cee89640e6ba7e",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "01aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "addr-shelley-base-keyhash-scripthash/decode",
       "category": "addresses",
       "description": "Shelley base address: payment keyhash + stake scripthash",
       "inputHex": "583903aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-      "expectedOutput": "03aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-      "diagnosticNotation": "h'0379DF6C...'",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "cardano",
-        "address",
-        "shelley",
-        "base-address",
-        "script-stake"
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.addresses"
       ],
-      "cardanoRelevance": "Base address with script-based staking",
-      "notes": "Header 0x03: payment keyhash, stake scripthash, mainnet"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "d6313565fffb7d8af8945cc818f70d593e8d561ec44fcc9840fbd493858a98a1",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "03aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "addr-shelley-base-scripthash-keyhash",
+      "schemaVersion": 3,
+      "id": "addr-shelley-base-keyhash-scripthash/roundtrip",
+      "category": "addresses",
+      "description": "Shelley base address: payment keyhash + stake scripthash",
+      "inputHex": "583903aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.addresses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "d6313565fffb7d8af8945cc818f70d593e8d561ec44fcc9840fbd493858a98a1",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "03aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "addr-shelley-base-scripthash-keyhash/decode",
       "category": "addresses",
       "description": "Shelley base address: payment scripthash + stake keyhash",
       "inputHex": "583902aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-      "expectedOutput": "02aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-      "diagnosticNotation": "h'0279DF6C...'",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "cardano",
-        "address",
-        "shelley",
-        "base-address",
-        "script-payment"
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.addresses"
       ],
-      "cardanoRelevance": "Plutus script address with regular staking",
-      "notes": "Header 0x02: payment scripthash, stake keyhash, mainnet"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "87aa2d48bef7be5356bc8ee1d16533d02f924e8c00d6a352838048321504c7f7",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "02aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "addr-shelley-base-scripthash-scripthash",
+      "schemaVersion": 3,
+      "id": "addr-shelley-base-scripthash-keyhash/roundtrip",
+      "category": "addresses",
+      "description": "Shelley base address: payment scripthash + stake keyhash",
+      "inputHex": "583902aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.addresses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "87aa2d48bef7be5356bc8ee1d16533d02f924e8c00d6a352838048321504c7f7",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "02aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "addr-shelley-base-scripthash-scripthash/decode",
       "category": "addresses",
       "description": "Shelley base address: payment scripthash + stake scripthash",
       "inputHex": "583904aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-      "expectedOutput": "04aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-      "diagnosticNotation": "h'0479DF6C...'",
-      "shouldSucceed": true,
-      "complexity": "complex",
-      "tags": [
-        "cardano",
-        "address",
-        "shelley",
-        "base-address",
-        "script-payment",
-        "script-stake"
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.addresses"
       ],
-      "cardanoRelevance": "Fully script-based address (rare)",
-      "notes": "Header 0x04: payment scripthash, stake scripthash, mainnet"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "bb47f0ca3841a2a0b64814328cce57e66888994564d9bd4b7afefec89fb1b1a0",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "04aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "addr-shelley-base-testnet",
+      "schemaVersion": 3,
+      "id": "addr-shelley-base-scripthash-scripthash/roundtrip",
+      "category": "addresses",
+      "description": "Shelley base address: payment scripthash + stake scripthash",
+      "inputHex": "583904aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.addresses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "bb47f0ca3841a2a0b64814328cce57e66888994564d9bd4b7afefec89fb1b1a0",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "04aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "addr-shelley-base-testnet/decode",
       "category": "addresses",
       "description": "Shelley base address on testnet",
       "inputHex": "583900aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-      "expectedOutput": "00aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-      "diagnosticNotation": "h'0079DF6C...'",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "cardano",
-        "address",
-        "shelley",
-        "base-address",
-        "testnet"
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.addresses"
       ],
-      "cardanoRelevance": "Testnet base address (addr_test...)",
-      "notes": "Header 0x00: base address, payment keyhash, stake keyhash, testnet"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "b768fc6ca7904b23822eff6dfab472908cbb5ae5c9b169426903dd42ae31433b",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "00aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "addr-enterprise-keyhash-mainnet",
+      "schemaVersion": 3,
+      "id": "addr-shelley-base-testnet/roundtrip",
+      "category": "addresses",
+      "description": "Shelley base address on testnet",
+      "inputHex": "583900aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.addresses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "b768fc6ca7904b23822eff6dfab472908cbb5ae5c9b169426903dd42ae31433b",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "00aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "addr-enterprise-keyhash-mainnet/decode",
       "category": "addresses",
       "description": "Enterprise address with payment keyhash (mainnet)",
       "inputHex": "581d61aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "expectedOutput": "61aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "diagnosticNotation": "h'6179DF6C1244E0D5E1B1CCDD63F9E1C6B8F8C4E6D0C2A8F6E4D2C0B8'",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "cardano",
-        "address",
-        "enterprise",
-        "mainnet",
-        "no-staking"
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.addresses"
       ],
-      "cardanoRelevance": "Enterprise address - no staking rewards",
-      "notes": "Header 0x61: enterprise, payment keyhash, mainnet. 29 bytes total (1 + 28)"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "8819c6483b3098a9bece3587cbdd7e8d9a06481080246ccd3a420d7c38925d3d",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "61aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "addr-enterprise-scripthash-mainnet",
+      "schemaVersion": 3,
+      "id": "addr-enterprise-keyhash-mainnet/roundtrip",
+      "category": "addresses",
+      "description": "Enterprise address with payment keyhash (mainnet)",
+      "inputHex": "581d61aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.addresses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "8819c6483b3098a9bece3587cbdd7e8d9a06481080246ccd3a420d7c38925d3d",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "61aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "addr-enterprise-scripthash-mainnet/decode",
       "category": "addresses",
       "description": "Enterprise address with payment scripthash",
       "inputHex": "581d62aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "expectedOutput": "62aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "diagnosticNotation": "h'6279DF6C...'",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "cardano",
-        "address",
-        "enterprise",
-        "script",
-        "plutus"
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.addresses"
       ],
-      "cardanoRelevance": "Script-based enterprise address",
-      "notes": "Header 0x62: enterprise, payment scripthash, mainnet"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "d4068e416d417f4b18626ce118bd5f08e37a14aac9d80f48e4ba3e368d5a5a98",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "62aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "addr-enterprise-testnet",
+      "schemaVersion": 3,
+      "id": "addr-enterprise-scripthash-mainnet/roundtrip",
+      "category": "addresses",
+      "description": "Enterprise address with payment scripthash",
+      "inputHex": "581d62aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.addresses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "d4068e416d417f4b18626ce118bd5f08e37a14aac9d80f48e4ba3e368d5a5a98",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "62aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "addr-enterprise-testnet/decode",
       "category": "addresses",
       "description": "Enterprise address on testnet",
       "inputHex": "581d60aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "expectedOutput": "60aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "diagnosticNotation": "h'6079DF6C...'",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "cardano",
-        "address",
-        "enterprise",
-        "testnet"
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.addresses"
       ],
-      "cardanoRelevance": "Testnet enterprise address",
-      "notes": "Header 0x60: enterprise, payment keyhash, testnet"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "7289f376d37036e859fb59cd42b2f3625ff84f3853b0e36773f98fee9d9aaea8",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "60aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "addr-reward-keyhash-mainnet",
+      "schemaVersion": 3,
+      "id": "addr-enterprise-testnet/roundtrip",
+      "category": "addresses",
+      "description": "Enterprise address on testnet",
+      "inputHex": "581d60aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.addresses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "7289f376d37036e859fb59cd42b2f3625ff84f3853b0e36773f98fee9d9aaea8",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "60aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "addr-reward-keyhash-mainnet/decode",
       "category": "addresses",
       "description": "Reward address with stake keyhash (mainnet)",
       "inputHex": "581de1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "expectedOutput": "e1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "diagnosticNotation": "h'E179DF6C1244E0D5E1B1CCDD63F9E1C6B8F8C4E6D0C2A8F6E4D2C0B8'",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "cardano",
-        "address",
-        "reward",
-        "staking",
-        "mainnet"
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.addresses"
       ],
-      "cardanoRelevance": "Stake address for receiving rewards (stake1...)",
-      "notes": "Header 0xe1: reward, stake keyhash, mainnet. 29 bytes total (1 + 28)"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "e7b8188211dbe9e6273daa8fa4d37afd689ef90fcf4c316268cfbe472e14bd97",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "e1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "addr-reward-scripthash-mainnet",
+      "schemaVersion": 3,
+      "id": "addr-reward-keyhash-mainnet/roundtrip",
+      "category": "addresses",
+      "description": "Reward address with stake keyhash (mainnet)",
+      "inputHex": "581de1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.addresses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "e7b8188211dbe9e6273daa8fa4d37afd689ef90fcf4c316268cfbe472e14bd97",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "e1aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "addr-reward-scripthash-mainnet/decode",
       "category": "addresses",
       "description": "Reward address with stake scripthash",
       "inputHex": "581de2aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "expectedOutput": "e2aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "diagnosticNotation": "h'E279DF6C...'",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "cardano",
-        "address",
-        "reward",
-        "script",
-        "staking"
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.addresses"
       ],
-      "cardanoRelevance": "Script-based reward address",
-      "notes": "Header 0xe2: reward, stake scripthash, mainnet"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "ffe198c546ee495eb591bf244c4e8bc247f8a5d778349f9fac1b6f5d6c65d644",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "e2aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "addr-reward-testnet",
+      "schemaVersion": 3,
+      "id": "addr-reward-scripthash-mainnet/roundtrip",
+      "category": "addresses",
+      "description": "Reward address with stake scripthash",
+      "inputHex": "581de2aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.addresses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "ffe198c546ee495eb591bf244c4e8bc247f8a5d778349f9fac1b6f5d6c65d644",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "e2aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "addr-reward-testnet/decode",
       "category": "addresses",
       "description": "Reward address on testnet",
       "inputHex": "581de0aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "expectedOutput": "e0aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "diagnosticNotation": "h'E079DF6C...'",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "cardano",
-        "address",
-        "reward",
-        "testnet"
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.addresses"
       ],
-      "cardanoRelevance": "Testnet reward address (stake_test...)",
-      "notes": "Header 0xe0: reward, stake keyhash, testnet"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "05f4d7ec1d1ae2dffafff3e7509e02822532654b94467dd4d3cdf2bc63483366",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "e0aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "addr-pointer-simple",
+      "schemaVersion": 3,
+      "id": "addr-reward-testnet/roundtrip",
+      "category": "addresses",
+      "description": "Reward address on testnet",
+      "inputHex": "581de0aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.addresses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "05f4d7ec1d1ae2dffafff3e7509e02822532654b94467dd4d3cdf2bc63483366",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "e0aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "addr-pointer-simple/decode",
       "category": "addresses",
       "description": "Pointer address: payment keyhash + slot/tx/cert pointer",
       "inputHex": "582045aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa828301",
-      "expectedOutput": "45aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa828301",
-      "diagnosticNotation": "h'45179DF6C...828301'",
-      "shouldSucceed": true,
-      "complexity": "complex",
-      "tags": [
-        "cardano",
-        "address",
-        "pointer",
-        "mainnet"
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.addresses"
       ],
-      "cardanoRelevance": "Pointer address references stake registration on-chain",
-      "notes": "Header 0x45: pointer, payment keyhash, mainnet. Pointer: slot=131, tx=3, cert=1"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "51c29cda01d927e01ef019dab767c955337c85339a5413f5fa4fda5e322aa0e2",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "45aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa828301"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "addr-byron-mainnet",
+      "schemaVersion": 3,
+      "id": "addr-pointer-simple/roundtrip",
+      "category": "addresses",
+      "description": "Pointer address: payment keyhash + slot/tx/cert pointer",
+      "inputHex": "582045aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa828301",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.addresses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "51c29cda01d927e01ef019dab767c955337c85339a5413f5fa4fda5e322aa0e2",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "45aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa828301"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "addr-byron-mainnet/decode",
       "category": "addresses",
       "description": "Byron mainnet address (CBOR-in-CBOR with tag 24)",
       "inputHex": "830081d818582b83581c9e1c71de652ec8b85fec296f0685ca3988781c94a2e1a5d89d92f45fa0001a0d0c25611a004c4b40a0",
-      "expectedOutput": [
-        0,
-        [
-          "83581c9e1c71de652ec8b85fec296f0685ca3988781c94a2e1a5d89d92f45fa0001a0d0c25611a004c4b40"
-        ],
-        {}
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.addresses"
       ],
-      "diagnosticNotation": "h'82D81858...4C4B40'",
-      "shouldSucceed": true,
-      "complexity": "extreme",
-      "tags": [
-        "cardano",
-        "address",
-        "byron",
-        "legacy",
-        "mainnet"
-      ],
-      "cardanoRelevance": "Byron-era address format (still valid)",
-      "notes": "Byron addresses use tag 24 (CBOR-in-CBOR), much longer and more complex"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "6dfc3e8df04bb4eb747fab517394f389a70cd1c2a7daa0b74317afdf568c029c",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "0"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "tag",
+                  "tag": "24",
+                  "value": {
+                    "type": "bytes",
+                    "value": "83581c9e1c71de652ec8b85fec296f0685ca3988781c94a2e1a5d89d92f45fa0001a0d0c25611a004c4b40"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "map",
+              "value": []
+            }
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "addr-byron-testnet",
+      "schemaVersion": 3,
+      "id": "addr-byron-mainnet/roundtrip",
+      "category": "addresses",
+      "description": "Byron mainnet address (CBOR-in-CBOR with tag 24)",
+      "inputHex": "830081d818582b83581c9e1c71de652ec8b85fec296f0685ca3988781c94a2e1a5d89d92f45fa0001a0d0c25611a004c4b40a0",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.addresses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "6dfc3e8df04bb4eb747fab517394f389a70cd1c2a7daa0b74317afdf568c029c",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "0"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "tag",
+                  "tag": "24",
+                  "value": {
+                    "type": "bytes",
+                    "value": "83581c9e1c71de652ec8b85fec296f0685ca3988781c94a2e1a5d89d92f45fa0001a0d0c25611a004c4b40"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "map",
+              "value": []
+            }
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "addr-byron-testnet/decode",
       "category": "addresses",
       "description": "Byron testnet address",
       "inputHex": "830081d818582a83581cbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbba0001a45fe7ac51a0098968a0",
-      "expectedOutput": [
-        0,
-        [
-          "83581cbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbba0001a45fe7ac51a0098968"
-        ],
-        {}
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.addresses"
       ],
-      "diagnosticNotation": "h'82D81858...989680'",
-      "shouldSucceed": true,
-      "complexity": "extreme",
-      "tags": [
-        "cardano",
-        "address",
-        "byron",
-        "legacy",
-        "testnet"
-      ],
-      "cardanoRelevance": "Byron-era testnet address",
-      "notes": "Byron testnet addresses (Daedalus/Yoroi legacy)"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "6724c19ab372f6390b08aa6c1493877f7e2fd662faf0910c70c4932a1b4a7a27",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "0"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "tag",
+                  "tag": "24",
+                  "value": {
+                    "type": "bytes",
+                    "value": "83581cbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbba0001a45fe7ac51a0098968"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "map",
+              "value": []
+            }
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "addr-script-native",
+      "schemaVersion": 3,
+      "id": "addr-byron-testnet/roundtrip",
+      "category": "addresses",
+      "description": "Byron testnet address",
+      "inputHex": "830081d818582a83581cbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbba0001a45fe7ac51a0098968a0",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.addresses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "6724c19ab372f6390b08aa6c1493877f7e2fd662faf0910c70c4932a1b4a7a27",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "0"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "tag",
+                  "tag": "24",
+                  "value": {
+                    "type": "bytes",
+                    "value": "83581cbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbba0001a45fe7ac51a0098968"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "map",
+              "value": []
+            }
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "addr-script-native/decode",
       "category": "addresses",
       "description": "Native script address (multisig, timelock)",
       "inputHex": "581d71aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "expectedOutput": "71aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "diagnosticNotation": "h'7179DF6C...'",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "cardano",
-        "address",
-        "script",
-        "native-script",
-        "multisig"
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.addresses"
       ],
-      "cardanoRelevance": "Native script address for multisig/timelock",
-      "notes": "Header 0x71: script hash derived from native script (pre-Plutus)"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "cffd0528d2f785f20c1278390a1282547c35f98f8fc533ebcfd2474265639ff4",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "71aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "addr-script-native/roundtrip",
+      "category": "addresses",
+      "description": "Native script address (multisig, timelock)",
+      "inputHex": "581d71aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.addresses"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "cffd0528d2f785f20c1278390a1282547c35f98f8fc533ebcfd2474265639ff4",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "bytes",
+          "value": "71aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "operation": "roundtrip"
     }
   ]
 }

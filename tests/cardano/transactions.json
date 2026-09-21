@@ -1,525 +1,2153 @@
 {
-  "category": "transactions",
-  "description": "Cardano Transaction Component Tests",
-  "version": "1.0",
+  "schemaVersion": 3,
   "testCases": [
     {
-      "id": "tx-input-simple",
+      "schemaVersion": 3,
+      "id": "tx-input-simple/decode",
       "category": "transactions",
       "description": "Transaction input: [txHash, index]",
       "inputHex": "825820aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa00",
-      "expectedOutput": [
-        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-        0
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
       ],
-      "diagnosticNotation": "[h'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA', 0]",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "cardano",
-        "transaction",
-        "input"
-      ],
-      "cardanoRelevance": "Transaction input structure (UTxO reference)"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "76ad440363de69b60171ce698dc446fd045d37f76722f0f48ec2544d57cd6eab",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "bytes",
+              "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "type": "integer",
+              "value": "0"
+            }
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tx-input-set",
+      "schemaVersion": 3,
+      "id": "tx-input-simple/roundtrip",
+      "category": "transactions",
+      "description": "Transaction input: [txHash, index]",
+      "inputHex": "825820aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa00",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "76ad440363de69b60171ce698dc446fd045d37f76722f0f48ec2544d57cd6eab",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "bytes",
+              "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "type": "integer",
+              "value": "0"
+            }
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-input-set/decode",
       "category": "transactions",
       "description": "Transaction inputs as set (tag 258)",
       "inputHex": "d9010282825820aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa00825820bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb01",
-      "expectedOutput": [
-        [
-          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-          0
-        ],
-        [
-          "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-          1
-        ]
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
       ],
-      "diagnosticNotation": "258([[h'AA...', 0], [h'BB...', 1]])",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "cardano",
-        "transaction",
-        "input",
-        "set",
-        "tag-258"
-      ],
-      "cardanoRelevance": "Transaction body field 0: inputs (set)"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "545bac94c973b69c87707a9a3b1bafff4adc8af5d4b41964bc6b442b3498e7a6",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "258",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "bytes",
+                    "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "bytes",
+                    "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "1"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "multi-asset-ada-only",
+      "schemaVersion": 3,
+      "id": "tx-input-set/roundtrip",
+      "category": "transactions",
+      "description": "Transaction inputs as set (tag 258)",
+      "inputHex": "d9010282825820aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa00825820bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb01",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "545bac94c973b69c87707a9a3b1bafff4adc8af5d4b41964bc6b442b3498e7a6",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "258",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "bytes",
+                    "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "bytes",
+                    "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "1"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "multi-asset-ada-only/decode",
       "category": "transactions",
       "description": "Value: ADA only (2 ADA)",
       "inputHex": "1a001e8480",
-      "expectedOutput": 2000000,
-      "diagnosticNotation": "2000000",
-      "shouldSucceed": true,
-      "complexity": "trivial",
-      "tags": [
-        "cardano",
-        "value",
-        "ada"
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
       ],
-      "cardanoRelevance": "Pure ADA value (no native assets)"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "fe09c74d8b22251d7da0f2472325862b202ebcc618883abe92575ab0e30d8480",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "2000000"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "multi-asset-single-token",
+      "schemaVersion": 3,
+      "id": "multi-asset-ada-only/roundtrip",
+      "category": "transactions",
+      "description": "Value: ADA only (2 ADA)",
+      "inputHex": "1a001e8480",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "fe09c74d8b22251d7da0f2472325862b202ebcc618883abe92575ab0e30d8480",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "integer",
+          "value": "2000000"
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "multi-asset-single-token/decode",
       "category": "transactions",
       "description": "Value: ADA + single native token",
       "inputHex": "821a001e8480a1581ccccccccccccccccccccccccccccccccccccccccccccccccccccccccca145546f6b656e1864",
-      "expectedOutput": [
-        2000000,
-        {
-          "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
-            "546f6b656e": 100
-          }
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "3f98b4805c1ecdbe1d9add5a194f00fb6966d5f11cb67c78cb3e6eaf97d81b18",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "2000000"
+            },
+            {
+              "type": "map",
+              "value": [
+                [
+                  {
+                    "type": "bytes",
+                    "value": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+                  },
+                  {
+                    "type": "map",
+                    "value": [
+                      [
+                        {
+                          "type": "bytes",
+                          "value": "546f6b656e"
+                        },
+                        {
+                          "type": "integer",
+                          "value": "100"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
         }
-      ],
-      "diagnosticNotation": "[2000000, {h'CC...': {h'Token': 100}}]",
-      "shouldSucceed": true,
-      "complexity": "complex",
-      "tags": [
-        "cardano",
-        "value",
-        "multi-asset",
-        "native-token"
-      ],
-      "cardanoRelevance": "Multi-asset value: coin + policy -> asset -> amount"
+      },
+      "operation": "decode"
     },
     {
-      "id": "multi-asset-multiple-tokens",
+      "schemaVersion": 3,
+      "id": "multi-asset-single-token/roundtrip",
+      "category": "transactions",
+      "description": "Value: ADA + single native token",
+      "inputHex": "821a001e8480a1581ccccccccccccccccccccccccccccccccccccccccccccccccccccccccca145546f6b656e1864",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "3f98b4805c1ecdbe1d9add5a194f00fb6966d5f11cb67c78cb3e6eaf97d81b18",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "2000000"
+            },
+            {
+              "type": "map",
+              "value": [
+                [
+                  {
+                    "type": "bytes",
+                    "value": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+                  },
+                  {
+                    "type": "map",
+                    "value": [
+                      [
+                        {
+                          "type": "bytes",
+                          "value": "546f6b656e"
+                        },
+                        {
+                          "type": "integer",
+                          "value": "100"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "multi-asset-multiple-tokens/decode",
       "category": "transactions",
       "description": "Value: ADA + multiple tokens from same policy",
       "inputHex": "821a000f4240a1581cdddddddddddddddddddddddddddddddddddddddddddddddddddddddda246546f6b656e41183246546f6b656e42184b",
-      "expectedOutput": [
-        1000000,
-        {
-          "dddddddddddddddddddddddddddddddddddddddddddddddddddddddd": {
-            "546f6b656e41": 50,
-            "546f6b656e42": 75
-          }
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "bd25de1aa0a9cad723cb55069806bf8dd20db4d652ff199dd855435026b46791",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "1000000"
+            },
+            {
+              "type": "map",
+              "value": [
+                [
+                  {
+                    "type": "bytes",
+                    "value": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+                  },
+                  {
+                    "type": "map",
+                    "value": [
+                      [
+                        {
+                          "type": "bytes",
+                          "value": "546f6b656e41"
+                        },
+                        {
+                          "type": "integer",
+                          "value": "50"
+                        }
+                      ],
+                      [
+                        {
+                          "type": "bytes",
+                          "value": "546f6b656e42"
+                        },
+                        {
+                          "type": "integer",
+                          "value": "75"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
         }
-      ],
-      "diagnosticNotation": "[1000000, {h'DD...': {h'TokenA': 50, h'TokenB': 75}}]",
-      "shouldSucceed": true,
-      "complexity": "complex",
-      "tags": [
-        "cardano",
-        "value",
-        "multi-asset",
-        "multiple-tokens"
-      ],
-      "cardanoRelevance": "Multiple assets from same policy ID"
+      },
+      "operation": "decode"
     },
     {
-      "id": "multi-asset-multiple-policies",
+      "schemaVersion": 3,
+      "id": "multi-asset-multiple-tokens/roundtrip",
+      "category": "transactions",
+      "description": "Value: ADA + multiple tokens from same policy",
+      "inputHex": "821a000f4240a1581cdddddddddddddddddddddddddddddddddddddddddddddddddddddddda246546f6b656e41183246546f6b656e42184b",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "bd25de1aa0a9cad723cb55069806bf8dd20db4d652ff199dd855435026b46791",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "1000000"
+            },
+            {
+              "type": "map",
+              "value": [
+                [
+                  {
+                    "type": "bytes",
+                    "value": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+                  },
+                  {
+                    "type": "map",
+                    "value": [
+                      [
+                        {
+                          "type": "bytes",
+                          "value": "546f6b656e41"
+                        },
+                        {
+                          "type": "integer",
+                          "value": "50"
+                        }
+                      ],
+                      [
+                        {
+                          "type": "bytes",
+                          "value": "546f6b656e42"
+                        },
+                        {
+                          "type": "integer",
+                          "value": "75"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "multi-asset-multiple-policies/decode",
       "category": "transactions",
       "description": "Value: Multiple policies with tokens",
       "inputHex": "821a004c4b40a2581ceeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeea1444e46543101581cffffffffffffffffffffffffffffffffffffffffffffffffffffffffa1434654311903e8",
-      "expectedOutput": [
-        5000000,
-        {
-          "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee": {
-            "4e465431": 1
-          },
-          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffff": {
-            "465431": 1000
-          }
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "1e79325556a21d9e0c87e4ff668e8ea0500e9bfe9d461b7962322673caa64eb5",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "5000000"
+            },
+            {
+              "type": "map",
+              "value": [
+                [
+                  {
+                    "type": "bytes",
+                    "value": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+                  },
+                  {
+                    "type": "map",
+                    "value": [
+                      [
+                        {
+                          "type": "bytes",
+                          "value": "4e465431"
+                        },
+                        {
+                          "type": "integer",
+                          "value": "1"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "type": "bytes",
+                    "value": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+                  },
+                  {
+                    "type": "map",
+                    "value": [
+                      [
+                        {
+                          "type": "bytes",
+                          "value": "465431"
+                        },
+                        {
+                          "type": "integer",
+                          "value": "1000"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
         }
-      ],
-      "diagnosticNotation": "[5000000, {h'EE...': {h'NFT1': 1}, h'FF...': {h'FT1': 1000}}]",
-      "shouldSucceed": true,
-      "complexity": "extreme",
-      "tags": [
-        "cardano",
-        "value",
-        "multi-asset",
-        "multiple-policies"
-      ],
-      "cardanoRelevance": "Value with multiple policy IDs and assets"
+      },
+      "operation": "decode"
     },
     {
-      "id": "tx-output-shelley-ada-only",
+      "schemaVersion": 3,
+      "id": "multi-asset-multiple-policies/roundtrip",
+      "category": "transactions",
+      "description": "Value: Multiple policies with tokens",
+      "inputHex": "821a004c4b40a2581ceeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeea1444e46543101581cffffffffffffffffffffffffffffffffffffffffffffffffffffffffa1434654311903e8",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "1e79325556a21d9e0c87e4ff668e8ea0500e9bfe9d461b7962322673caa64eb5",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "5000000"
+            },
+            {
+              "type": "map",
+              "value": [
+                [
+                  {
+                    "type": "bytes",
+                    "value": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+                  },
+                  {
+                    "type": "map",
+                    "value": [
+                      [
+                        {
+                          "type": "bytes",
+                          "value": "4e465431"
+                        },
+                        {
+                          "type": "integer",
+                          "value": "1"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "type": "bytes",
+                    "value": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+                  },
+                  {
+                    "type": "map",
+                    "value": [
+                      [
+                        {
+                          "type": "bytes",
+                          "value": "465431"
+                        },
+                        {
+                          "type": "integer",
+                          "value": "1000"
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-output-shelley-ada-only/decode",
       "category": "transactions",
       "description": "Shelley transaction output: [address, coin]",
       "inputHex": "82581d0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff1a001e8480",
-      "expectedOutput": [
-        "0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff",
-        2000000
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
       ],
-      "diagnosticNotation": "[h'0179DF6C1244E0D5E1B1CCDD63F9E1C6B8F8C4E6D0C2A8F6E4D2C0B8', 2000000]",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "cardano",
-        "transaction",
-        "output",
-        "shelley",
-        "ada-only"
-      ],
-      "cardanoRelevance": "Standard Shelley-era transaction output with ADA only",
-      "rfcSection": "Array (major type 4)",
-      "notes": "Pre-Mary format: [address, coin]. Address starts with 0x01 (base address mainnet)"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "89c8af1c2ab31fd5afda5f8c29038403959d31bfff3b5081b7fdbbddc5b9f9bc",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "bytes",
+              "value": "0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff"
+            },
+            {
+              "type": "integer",
+              "value": "2000000"
+            }
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tx-output-shelley-multi-asset",
+      "schemaVersion": 3,
+      "id": "tx-output-shelley-ada-only/roundtrip",
+      "category": "transactions",
+      "description": "Shelley transaction output: [address, coin]",
+      "inputHex": "82581d0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff1a001e8480",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "89c8af1c2ab31fd5afda5f8c29038403959d31bfff3b5081b7fdbbddc5b9f9bc",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "bytes",
+              "value": "0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff"
+            },
+            {
+              "type": "integer",
+              "value": "2000000"
+            }
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-output-shelley-multi-asset/decode",
       "category": "transactions",
       "description": "Shelley output with native tokens: [address, [coin, multiasset]]",
       "inputHex": "82581d0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff821a001e8480a1581ccccccccccccccccccccccccccccccccccccccccccccccccccccccccca145546f6b656e1864",
-      "expectedOutput": [
-        "0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff",
-        [
-          2000000,
-          {
-            "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
-              "546f6b656e": 100
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "6751212680f9cac858332fbe4424f804b6999fde564e85c41a7f0b09268ca8f0",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "bytes",
+              "value": "0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "2000000"
+                },
+                {
+                  "type": "map",
+                  "value": [
+                    [
+                      {
+                        "type": "bytes",
+                        "value": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+                      },
+                      {
+                        "type": "map",
+                        "value": [
+                          [
+                            {
+                              "type": "bytes",
+                              "value": "546f6b656e"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "100"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
             }
-          }
-        ]
-      ],
-      "diagnosticNotation": "[h'0179DF...', [2000000, {h'CC...': {h'Token': 100}}]]",
-      "shouldSucceed": true,
-      "complexity": "complex",
-      "tags": [
-        "cardano",
-        "transaction",
-        "output",
-        "shelley",
-        "multi-asset",
-        "native-tokens"
-      ],
-      "cardanoRelevance": "Mary-era output with native tokens (NFTs, fungible tokens)",
-      "notes": "Post-Mary format: [address, value] where value=[coin, multiasset_map]"
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tx-output-babbage-inline-datum",
+      "schemaVersion": 3,
+      "id": "tx-output-shelley-multi-asset/roundtrip",
+      "category": "transactions",
+      "description": "Shelley output with native tokens: [address, [coin, multiasset]]",
+      "inputHex": "82581d0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff821a001e8480a1581ccccccccccccccccccccccccccccccccccccccccccccccccccccccccca145546f6b656e1864",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "6751212680f9cac858332fbe4424f804b6999fde564e85c41a7f0b09268ca8f0",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "bytes",
+              "value": "0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "2000000"
+                },
+                {
+                  "type": "map",
+                  "value": [
+                    [
+                      {
+                        "type": "bytes",
+                        "value": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+                      },
+                      {
+                        "type": "map",
+                        "value": [
+                          [
+                            {
+                              "type": "bytes",
+                              "value": "546f6b656e"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "100"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-output-babbage-inline-datum/decode",
       "category": "transactions",
       "description": "Babbage output with inline datum: [address, value, [1, data]]",
       "inputHex": "83581d0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff1a001e8480820118c8",
-      "expectedOutput": [
-        "0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff",
-        2000000,
-        [
-          1,
-          200
-        ]
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
       ],
-      "diagnosticNotation": "[h'0179DF...', 2000000, [1, 200]]",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "cardano",
-        "transaction",
-        "output",
-        "babbage",
-        "inline-datum",
-        "plutus"
-      ],
-      "cardanoRelevance": "Babbage-era output with inline datum (alternative 1)",
-      "notes": "Inline datum option: [1, data] - datum embedded directly in output"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "ea427d6a609bd2b4097f04c11f17e0379fc398cc2628cabf3f5db63cea6d8120",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "bytes",
+              "value": "0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff"
+            },
+            {
+              "type": "integer",
+              "value": "2000000"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "1"
+                },
+                {
+                  "type": "integer",
+                  "value": "200"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tx-output-babbage-datum-hash",
+      "schemaVersion": 3,
+      "id": "tx-output-babbage-inline-datum/roundtrip",
+      "category": "transactions",
+      "description": "Babbage output with inline datum: [address, value, [1, data]]",
+      "inputHex": "83581d0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff1a001e8480820118c8",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "ea427d6a609bd2b4097f04c11f17e0379fc398cc2628cabf3f5db63cea6d8120",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "bytes",
+              "value": "0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff"
+            },
+            {
+              "type": "integer",
+              "value": "2000000"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "1"
+                },
+                {
+                  "type": "integer",
+                  "value": "200"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-output-babbage-datum-hash/decode",
       "category": "transactions",
       "description": "Babbage output with datum hash: [address, value, [0, hash32]]",
       "inputHex": "83581d0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff1a001e8480820058209999999999999999999999999999999999999999999999999999999999999999",
-      "expectedOutput": [
-        "0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff",
-        2000000,
-        [
-          0,
-          "9999999999999999999999999999999999999999999999999999999999999999"
-        ]
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
       ],
-      "diagnosticNotation": "[h'0179DF...', 2000000, [0, h'9999...']]",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "cardano",
-        "transaction",
-        "output",
-        "babbage",
-        "datum-hash",
-        "plutus"
-      ],
-      "cardanoRelevance": "Babbage-era output with datum hash (alternative 0)",
-      "notes": "Datum hash option: [0, hash32] - references datum in witness set"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "acc7da69ed8310b60279f37b6c859c7798fa6d465d62161a5429ad4184e82454",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "bytes",
+              "value": "0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff"
+            },
+            {
+              "type": "integer",
+              "value": "2000000"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "0"
+                },
+                {
+                  "type": "bytes",
+                  "value": "9999999999999999999999999999999999999999999999999999999999999999"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tx-output-babbage-script-ref",
+      "schemaVersion": 3,
+      "id": "tx-output-babbage-datum-hash/roundtrip",
+      "category": "transactions",
+      "description": "Babbage output with datum hash: [address, value, [0, hash32]]",
+      "inputHex": "83581d0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff1a001e8480820058209999999999999999999999999999999999999999999999999999999999999999",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "acc7da69ed8310b60279f37b6c859c7798fa6d465d62161a5429ad4184e82454",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "bytes",
+              "value": "0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff"
+            },
+            {
+              "type": "integer",
+              "value": "2000000"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "0"
+                },
+                {
+                  "type": "bytes",
+                  "value": "9999999999999999999999999999999999999999999999999999999999999999"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-output-babbage-script-ref/decode",
       "category": "transactions",
       "description": "Babbage output with script reference",
       "inputHex": "84581d0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff1a001e84808200582099999999999999999999999999999999999999999999999999999999999999998201484d01000022200101",
-      "expectedOutput": [
-        "0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff",
-        2000000,
-        [
-          0,
-          "9999999999999999999999999999999999999999999999999999999999999999"
-        ],
-        [
-          1,
-          "4d01000022200101"
-        ]
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
       ],
-      "diagnosticNotation": "[h'0179DF...', 2000000, [0, h'9999...'], [1, h'4D01...']]",
-      "shouldSucceed": true,
-      "complexity": "complex",
-      "tags": [
-        "cardano",
-        "transaction",
-        "output",
-        "babbage",
-        "script-reference",
-        "plutus"
-      ],
-      "cardanoRelevance": "Babbage-era output with reference script attached",
-      "notes": "Script reference: [tag, script_bytes] - allows script reuse"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "6ba7597d2830ad5915f0653ade20044923bca0dc42cd94a3f384ac9df218a86f",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "bytes",
+              "value": "0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff"
+            },
+            {
+              "type": "integer",
+              "value": "2000000"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "0"
+                },
+                {
+                  "type": "bytes",
+                  "value": "9999999999999999999999999999999999999999999999999999999999999999"
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "1"
+                },
+                {
+                  "type": "bytes",
+                  "value": "4d01000022200101"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tx-output-babbage-no-datum",
+      "schemaVersion": 3,
+      "id": "tx-output-babbage-script-ref/roundtrip",
+      "category": "transactions",
+      "description": "Babbage output with script reference",
+      "inputHex": "84581d0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff1a001e84808200582099999999999999999999999999999999999999999999999999999999999999998201484d01000022200101",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "6ba7597d2830ad5915f0653ade20044923bca0dc42cd94a3f384ac9df218a86f",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "bytes",
+              "value": "0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff"
+            },
+            {
+              "type": "integer",
+              "value": "2000000"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "0"
+                },
+                {
+                  "type": "bytes",
+                  "value": "9999999999999999999999999999999999999999999999999999999999999999"
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "1"
+                },
+                {
+                  "type": "bytes",
+                  "value": "4d01000022200101"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-output-babbage-no-datum/decode",
       "category": "transactions",
       "description": "Babbage output without datum (backward compatible)",
       "inputHex": "82581d0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff1a004c4b40",
-      "expectedOutput": [
-        "0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff",
-        5000000
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
       ],
-      "diagnosticNotation": "[h'0179DF...', 5000000]",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "cardano",
-        "transaction",
-        "output",
-        "babbage",
-        "backward-compatible"
-      ],
-      "cardanoRelevance": "Babbage accepts Shelley format (no datum/script)",
-      "notes": "Backward compatible: Babbage can use [address, value] format"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "0c685da2b030f7e7863a003008fff5ad39e082cf6ba3a77eecbb9f15aa25973b",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "bytes",
+              "value": "0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff"
+            },
+            {
+              "type": "integer",
+              "value": "5000000"
+            }
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tx-output-byron-address",
+      "schemaVersion": 3,
+      "id": "tx-output-babbage-no-datum/roundtrip",
+      "category": "transactions",
+      "description": "Babbage output without datum (backward compatible)",
+      "inputHex": "82581d0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff1a004c4b40",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "0c685da2b030f7e7863a003008fff5ad39e082cf6ba3a77eecbb9f15aa25973b",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "bytes",
+              "value": "0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff"
+            },
+            {
+              "type": "integer",
+              "value": "5000000"
+            }
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-output-byron-address/decode",
       "category": "transactions",
       "description": "Output to Byron-era address",
-      "inputHex": "82584c82d818584283581c9e1c71de652ec8b85fec296f0685ca3988781c94a2e1a5d89d92f45fa0001a0d0c25611a004c4b40001a1443fd00a166636172646966",
-      "expectedOutput": [
-        "82d818584283581c9e1c71de652ec8b85fec296f0685ca3988781c94a2e1a5d89d92f45fa0001a0d0c25611a004c4b40",
-        5000000
+      "inputHex": "82582b82d818584283581c9e1c71de652ec8b85fec296f0685ca3988781c94a2e1a5d89d92f45fa0001a0d0c25611a004c4b40",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
       ],
-      "diagnosticNotation": "[h'82D81858...', 5000000]",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "cardano",
-        "transaction",
-        "output",
-        "byron",
-        "legacy-address"
-      ],
-      "cardanoRelevance": "Byron-era address format (still valid in current era)",
-      "notes": "Byron addresses are CBOR-in-CBOR (tag 24), much longer"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "3b954c8751e5d6eb5891ea5572c115138707ef02a45ab7af18f1adcab09453dc",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "bytes",
+              "value": "82d818584283581c9e1c71de652ec8b85fec296f0685ca3988781c94a2e1a5d89d92f45fa0001a0d0c2561"
+            },
+            {
+              "type": "integer",
+              "value": "5000000"
+            }
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tx-output-min-lovelace",
+      "schemaVersion": 3,
+      "id": "tx-output-byron-address/roundtrip",
+      "category": "transactions",
+      "description": "Output to Byron-era address",
+      "inputHex": "82582b82d818584283581c9e1c71de652ec8b85fec296f0685ca3988781c94a2e1a5d89d92f45fa0001a0d0c25611a004c4b40",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "3b954c8751e5d6eb5891ea5572c115138707ef02a45ab7af18f1adcab09453dc",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "bytes",
+              "value": "82d818584283581c9e1c71de652ec8b85fec296f0685ca3988781c94a2e1a5d89d92f45fa0001a0d0c2561"
+            },
+            {
+              "type": "integer",
+              "value": "5000000"
+            }
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-output-min-lovelace/decode",
       "category": "transactions",
       "description": "Output with minimum ADA (1 lovelace)",
       "inputHex": "82581d0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff01",
-      "expectedOutput": [
-        "0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff",
-        1
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
       ],
-      "diagnosticNotation": "[h'0179DF...', 1]",
-      "shouldSucceed": true,
-      "complexity": "trivial",
-      "tags": [
-        "cardano",
-        "transaction",
-        "output",
-        "min-utxo"
-      ],
-      "cardanoRelevance": "Minimum UTxO value boundary test",
-      "notes": "Protocol requires minimum ADA per UTxO (varies by era/content)"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "edcbd54e6e2753dc866e58f158e6b446c1379aab5431bf308bbf4799b963e5fc",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "bytes",
+              "value": "0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff"
+            },
+            {
+              "type": "integer",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tx-output-max-lovelace",
+      "schemaVersion": 3,
+      "id": "tx-output-min-lovelace/roundtrip",
+      "category": "transactions",
+      "description": "Output with minimum ADA (1 lovelace)",
+      "inputHex": "82581d0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff01",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "edcbd54e6e2753dc866e58f158e6b446c1379aab5431bf308bbf4799b963e5fc",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "bytes",
+              "value": "0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff"
+            },
+            {
+              "type": "integer",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-output-max-lovelace/decode",
       "category": "transactions",
       "description": "Output with maximum ADA (45 billion)",
       "inputHex": "82581d0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8fffb4363fbe85edc9000",
-      "expectedOutput": [
-        "0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff",
-        45000000000000000
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
       ],
-      "diagnosticNotation": "[h'0179DF...', 45000000000000000]",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "cardano",
-        "transaction",
-        "output",
-        "max-supply",
-        "boundary"
-      ],
-      "cardanoRelevance": "Maximum possible ADA supply boundary test",
-      "notes": "Total ADA supply is ~45 billion (45e15 lovelace)"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "eb24208abb853d0ff87eb3afc095c780ae762a33d2dbe68765dbb062f632b38a",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "bytes",
+              "value": "0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff"
+            },
+            {
+              "type": "float",
+              "value": "45000000000000000"
+            }
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tx-output-enterprise-address",
+      "schemaVersion": 3,
+      "id": "tx-output-max-lovelace/roundtrip",
+      "category": "transactions",
+      "description": "Output with maximum ADA (45 billion)",
+      "inputHex": "82581d0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8fffb4363fbe85edc9000",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "eb24208abb853d0ff87eb3afc095c780ae762a33d2dbe68765dbb062f632b38a",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "bytes",
+              "value": "0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff"
+            },
+            {
+              "type": "float",
+              "value": "45000000000000000"
+            }
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-output-enterprise-address/decode",
       "category": "transactions",
       "description": "Output to enterprise address (no staking)",
       "inputHex": "82581c6161e1c6b8f8c4e6d0c2a8f6e4d2c0b879df6c1244e0d5e1b1ccddff1a00989680",
-      "expectedOutput": [
-        "6161e1c6b8f8c4e6d0c2a8f6e4d2c0b879df6c1244e0d5e1b1ccddff",
-        10000000
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
       ],
-      "diagnosticNotation": "[h'61E1C6...', 10000000]",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "cardano",
-        "transaction",
-        "output",
-        "enterprise-address"
-      ],
-      "cardanoRelevance": "Enterprise address (payment credential only, no stake)",
-      "notes": "Enterprise addresses start with 0x61 (addr_vkh...) don't participate in staking"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "d62b27d1512a27ae227c6e18e27833c3cf8edb34fbc3372c1499e1ce4a4ba6aa",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "bytes",
+              "value": "6161e1c6b8f8c4e6d0c2a8f6e4d2c0b879df6c1244e0d5e1b1ccddff"
+            },
+            {
+              "type": "integer",
+              "value": "10000000"
+            }
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tx-output-reward-address",
+      "schemaVersion": 3,
+      "id": "tx-output-enterprise-address/roundtrip",
+      "category": "transactions",
+      "description": "Output to enterprise address (no staking)",
+      "inputHex": "82581c6161e1c6b8f8c4e6d0c2a8f6e4d2c0b879df6c1244e0d5e1b1ccddff1a00989680",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "d62b27d1512a27ae227c6e18e27833c3cf8edb34fbc3372c1499e1ce4a4ba6aa",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "bytes",
+              "value": "6161e1c6b8f8c4e6d0c2a8f6e4d2c0b879df6c1244e0d5e1b1ccddff"
+            },
+            {
+              "type": "integer",
+              "value": "10000000"
+            }
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-output-reward-address/decode",
       "category": "transactions",
       "description": "Output to reward account address",
       "inputHex": "82581be1e1c6b8f8c4e6d0c2a8f6e4d2c0b879df6c1244e0d5e1b1ccddff1a000f4240",
-      "expectedOutput": [
-        "e1e1c6b8f8c4e6d0c2a8f6e4d2c0b879df6c1244e0d5e1b1ccddff",
-        1000000
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
       ],
-      "diagnosticNotation": "[h'E1E1C6...', 1000000]",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "cardano",
-        "transaction",
-        "output",
-        "reward-address",
-        "staking"
-      ],
-      "cardanoRelevance": "Reward account address (stake_...) for staking rewards",
-      "notes": "Reward addresses start with 0xE1 (stake_...) receive staking rewards"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "6bbed7733d38820acaa1ef36a93c17371d284dda6dc2efb2072846b44ac2d4c7",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "bytes",
+              "value": "e1e1c6b8f8c4e6d0c2a8f6e4d2c0b879df6c1244e0d5e1b1ccddff"
+            },
+            {
+              "type": "integer",
+              "value": "1000000"
+            }
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tx-output-multi-asset-multiple-policies",
+      "schemaVersion": 3,
+      "id": "tx-output-reward-address/roundtrip",
+      "category": "transactions",
+      "description": "Output to reward account address",
+      "inputHex": "82581be1e1c6b8f8c4e6d0c2a8f6e4d2c0b879df6c1244e0d5e1b1ccddff1a000f4240",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "6bbed7733d38820acaa1ef36a93c17371d284dda6dc2efb2072846b44ac2d4c7",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "bytes",
+              "value": "e1e1c6b8f8c4e6d0c2a8f6e4d2c0b879df6c1244e0d5e1b1ccddff"
+            },
+            {
+              "type": "integer",
+              "value": "1000000"
+            }
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-output-multi-asset-multiple-policies/decode",
       "category": "transactions",
       "description": "Output with multiple native asset policies",
       "inputHex": "82581d0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff821a004c4b40a2581ceeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeea1444e46543101581cffffffffffffffffffffffffffffffffffffffffffffffffffffffffa1434654311903e8",
-      "expectedOutput": [
-        "0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff",
-        [
-          5000000,
-          {
-            "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee": {
-              "4e465431": 1
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "8f96189514aa60216a3055c09ccaaf572b4f830a280269439108bb1dcf44cd70",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "bytes",
+              "value": "0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff"
             },
-            "ffffffffffffffffffffffffffffffffffffffffffffffffffffffff": {
-              "465431": 1000
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "5000000"
+                },
+                {
+                  "type": "map",
+                  "value": [
+                    [
+                      {
+                        "type": "bytes",
+                        "value": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+                      },
+                      {
+                        "type": "map",
+                        "value": [
+                          [
+                            {
+                              "type": "bytes",
+                              "value": "4e465431"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "1"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      {
+                        "type": "bytes",
+                        "value": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+                      },
+                      {
+                        "type": "map",
+                        "value": [
+                          [
+                            {
+                              "type": "bytes",
+                              "value": "465431"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "1000"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
             }
-          }
-        ]
-      ],
-      "diagnosticNotation": "[h'0179DF...', [5000000, {h'EE...': {h'NFT1': 1}, h'FF...': {h'FT1': 1000}}]]",
-      "shouldSucceed": true,
-      "complexity": "extreme",
-      "tags": [
-        "cardano",
-        "transaction",
-        "output",
-        "multi-asset",
-        "multiple-policies",
-        "nft"
-      ],
-      "cardanoRelevance": "Output with NFT and fungible tokens from different policies",
-      "notes": "Common pattern: ADA + NFT (qty 1) + fungible tokens"
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tx-body-minimal",
+      "schemaVersion": 3,
+      "id": "tx-output-multi-asset-multiple-policies/roundtrip",
+      "category": "transactions",
+      "description": "Output with multiple native asset policies",
+      "inputHex": "82581d0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff821a004c4b40a2581ceeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeea1444e46543101581cffffffffffffffffffffffffffffffffffffffffffffffffffffffffa1434654311903e8",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "8f96189514aa60216a3055c09ccaaf572b4f830a280269439108bb1dcf44cd70",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "bytes",
+              "value": "0179df6c1244e0d5e1b1ccdd63f9e1c6b8f8c4e6d0c2a8f6e4d2c0b8ff"
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "5000000"
+                },
+                {
+                  "type": "map",
+                  "value": [
+                    [
+                      {
+                        "type": "bytes",
+                        "value": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+                      },
+                      {
+                        "type": "map",
+                        "value": [
+                          [
+                            {
+                              "type": "bytes",
+                              "value": "4e465431"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "1"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      {
+                        "type": "bytes",
+                        "value": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+                      },
+                      {
+                        "type": "map",
+                        "value": [
+                          [
+                            {
+                              "type": "bytes",
+                              "value": "465431"
+                            },
+                            {
+                              "type": "integer",
+                              "value": "1000"
+                            }
+                          ]
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tx-body-minimal/decode",
       "category": "transactions",
       "description": "Minimal transaction body: {0: [], 1: [], 2: fee}",
       "inputHex": "a300d90102800180021a00029810",
-      "expectedOutput": {
-        "0": [],
-        "1": [],
-        "2": 170000
-      },
-      "diagnosticNotation": "{0: 258([]), 1: [], 2: 170000}",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "cardano",
-        "transaction",
-        "tx-body"
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
       ],
-      "cardanoRelevance": "Minimum viable transaction body structure",
-      "notes": "Invalid transaction (no inputs/outputs) but valid CBOR"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "0667f54a2fa3a8701b4c9c3ad078fe6d014083e3dc2c15872d96416536d99304",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "tag",
+                "tag": "258",
+                "value": {
+                  "type": "array",
+                  "value": []
+                }
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "170000"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "redeemer-spend",
+      "schemaVersion": 3,
+      "id": "tx-body-minimal/roundtrip",
+      "category": "transactions",
+      "description": "Minimal transaction body: {0: [], 1: [], 2: fee}",
+      "inputHex": "a300d90102800180021a00029810",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "0667f54a2fa3a8701b4c9c3ad078fe6d014083e3dc2c15872d96416536d99304",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "integer",
+                "value": "0"
+              },
+              {
+                "type": "tag",
+                "tag": "258",
+                "value": {
+                  "type": "array",
+                  "value": []
+                }
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "array",
+                "value": []
+              }
+            ],
+            [
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "170000"
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "redeemer-spend/decode",
       "category": "transactions",
       "description": "Redeemer: [tag, index, data, ex_units]",
       "inputHex": "840000d87981182a821a000f42401a1dcd6500",
-      "expectedOutput": [
-        0,
-        0,
-        {
-          "constructor": 0,
-          "fields": [
-            42
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "64c8cf58bd34f564d5229527851fc77a420c320968d5bf90889a4844f932c4df",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "0"
+            },
+            {
+              "type": "integer",
+              "value": "0"
+            },
+            {
+              "type": "tag",
+              "tag": "121",
+              "value": {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "integer",
+                    "value": "42"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "1000000"
+                },
+                {
+                  "type": "integer",
+                  "value": "500000000"
+                }
+              ]
+            }
           ]
-        },
-        [
-          1000000,
-          500000000
-        ]
-      ],
-      "diagnosticNotation": "[0, 0, 121([42]), [1000000, 500000000]]",
-      "shouldSucceed": true,
-      "complexity": "complex",
-      "tags": [
-        "cardano",
-        "redeemer",
-        "plutus",
-        "ex-units"
-      ],
-      "cardanoRelevance": "Redeemer structure with execution units"
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "redeemer-mint",
+      "schemaVersion": 3,
+      "id": "redeemer-spend/roundtrip",
+      "category": "transactions",
+      "description": "Redeemer: [tag, index, data, ex_units]",
+      "inputHex": "840000d87981182a821a000f42401a1dcd6500",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "64c8cf58bd34f564d5229527851fc77a420c320968d5bf90889a4844f932c4df",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "0"
+            },
+            {
+              "type": "integer",
+              "value": "0"
+            },
+            {
+              "type": "tag",
+              "tag": "121",
+              "value": {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "integer",
+                    "value": "42"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "1000000"
+                },
+                {
+                  "type": "integer",
+                  "value": "500000000"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "redeemer-mint/decode",
       "category": "transactions",
       "description": "Redeemer for minting",
       "inputHex": "840100d87980821a0007a1201a0ee6b280",
-      "expectedOutput": [
-        1,
-        0,
-        {
-          "constructor": 0,
-          "fields": []
-        },
-        [
-          500000,
-          250000000
-        ]
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
       ],
-      "diagnosticNotation": "[1, 0, 121([]), [500000, 250000000]]",
-      "shouldSucceed": true,
-      "complexity": "complex",
-      "tags": [
-        "cardano",
-        "redeemer",
-        "mint",
-        "plutus"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "006bfd9ef5bbbb15959b0bd9fcb8d763835494b68fa288f0a177bf575892644c",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "1"
+            },
+            {
+              "type": "integer",
+              "value": "0"
+            },
+            {
+              "type": "tag",
+              "tag": "121",
+              "value": {
+                "type": "array",
+                "value": []
+              }
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "500000"
+                },
+                {
+                  "type": "integer",
+                  "value": "250000000"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "redeemer-mint/roundtrip",
+      "category": "transactions",
+      "description": "Redeemer for minting",
+      "inputHex": "840100d87980821a0007a1201a0ee6b280",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.transactions"
       ],
-      "cardanoRelevance": "Minting redeemer with execution units"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "006bfd9ef5bbbb15959b0bd9fcb8d763835494b68fa288f0a177bf575892644c",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "array",
+          "value": [
+            {
+              "type": "integer",
+              "value": "1"
+            },
+            {
+              "type": "integer",
+              "value": "0"
+            },
+            {
+              "type": "tag",
+              "tag": "121",
+              "value": {
+                "type": "array",
+                "value": []
+              }
+            },
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "integer",
+                  "value": "500000"
+                },
+                {
+                  "type": "integer",
+                  "value": "250000000"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "operation": "roundtrip"
     }
   ]
 }

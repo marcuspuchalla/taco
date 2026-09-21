@@ -50,19 +50,53 @@ function toJsonSafe(value) {
     return Number(value);
   }
 
-  // Handle nachos Tagged values { tag, value }
-  if (value && typeof value === 'object' && 'tag' in value && 'value' in value && Object.keys(value).length === 2) {
+  // Handle nachos indefinite-length string wrappers:
+  //   { type: 'cbor-byte-string', bytes: Uint8Array, chunks: [...] }
+  //   { type: 'cbor-text-string', text: string, chunks: [...] }
+  if (value && typeof value === 'object' && typeof value.type === 'string') {
+    if (value.type === 'cbor-byte-string' && value.bytes instanceof Uint8Array) {
+      return { __cbor_bytes__: Buffer.from(value.bytes).toString('hex') };
+    }
+    if (value.type === 'cbor-text-string' && typeof value.text === 'string') {
+      return value.text;
+    }
+  }
+
+  // Handle nachos Tagged values. Shape varies: plain tags are { tag, value },
+  // Plutus tags (102, 121-127) are { tag, value, plutus } - so detect by the
+  // presence of a numeric `tag` plus `value` own-properties, NOT by key count.
+  if (
+    value && typeof value === 'object' && !Array.isArray(value) &&
+    typeof value.tag === 'number' &&
+    Object.prototype.hasOwnProperty.call(value, 'value')
+  ) {
+    const tag = Number(value.tag);
+    // Bignum tags: PROTOCOL requires the decimal string of the unsigned
+    // magnitude. nachos returns the SEMANTIC BigInt (negative for tag 3).
+    if ((tag === 2 || tag === 3) && typeof value.value === 'bigint') {
+      const magnitude = tag === 2 ? value.value : (-1n - value.value);
+      return { __cbor_tag__: tag, __cbor_value__: magnitude.toString() };
+    }
     return {
-      __cbor_tag__: Number(value.tag),
+      __cbor_tag__: tag,
       __cbor_value__: toJsonSafe(value.value)
     };
   }
 
-  // Handle Map objects
+  // Handle Map objects. Byte-string keys become bare lowercase hex (PROTOCOL.md).
   if (value instanceof Map) {
     const obj = {};
     for (const [k, v] of value) {
-      const key = typeof k === 'object' ? JSON.stringify(toJsonSafe(k)) : String(k);
+      let key;
+      if (k instanceof Uint8Array) {
+        key = Buffer.from(k).toString('hex');
+      } else if (k && typeof k === 'object' && k.type === 'cbor-byte-string' && k.bytes instanceof Uint8Array) {
+        key = Buffer.from(k.bytes).toString('hex');
+      } else if (typeof k === 'object' && k !== null) {
+        key = JSON.stringify(toJsonSafe(k));
+      } else {
+        key = String(k);
+      }
       obj[key] = toJsonSafe(v);
     }
     return obj;
@@ -81,6 +115,20 @@ function toJsonSafe(value) {
   }
 
   return value;
+}
+
+/**
+ * Convert a non-negative decimal string to big-endian magnitude bytes.
+ */
+function decimalToBytes(decimalStr) {
+  let n = BigInt(decimalStr);
+  if (n === 0n) return new Uint8Array([0]);
+  const bytes = [];
+  while (n > 0n) {
+    bytes.unshift(Number(n & 0xffn));
+    n >>= 8n;
+  }
+  return new Uint8Array(bytes);
 }
 
 /**
@@ -103,7 +151,13 @@ function fromJsonSafe(value) {
       }
     }
     if ('__cbor_tag__' in value && '__cbor_value__' in value) {
-      return { tag: value.__cbor_tag__, value: fromJsonSafe(value.__cbor_value__) };
+      const tag = value.__cbor_tag__;
+      // Bignum tags carry decimal magnitude strings on the wire; nachos
+      // encodes tag 2/3 content as byte strings.
+      if ((tag === 2 || tag === 3) && typeof value.__cbor_value__ === 'string' && /^[0-9]+$/.test(value.__cbor_value__)) {
+        return { tag, value: decimalToBytes(value.__cbor_value__) };
+      }
+      return { tag, value: fromJsonSafe(value.__cbor_value__) };
     }
     if ('__cbor_undefined__' in value) {
       return undefined;
@@ -130,7 +184,19 @@ function decodeHex(hexString) {
   const startTime = process.hrtime.bigint();
 
   try {
-    const result = decode(hexString);
+    const cleanHex = hexString.replace(/\s+/g, '');
+    const result = decode(cleanHex);
+
+    // A well-formed CBOR input is exactly ONE data item; trailing bytes
+    // (e.g. a stray break after a definite-length array) are an error.
+    const inputBytes = cleanHex.length / 2;
+    if (typeof result.bytesRead === 'number' && result.bytesRead < inputBytes) {
+      return {
+        success: false,
+        error: `Extraneous bytes after CBOR data item (${result.bytesRead} of ${inputBytes} bytes consumed)`
+      };
+    }
+
     const jsonResult = toJsonSafe(result.value);
 
     const endTime = process.hrtime.bigint();

@@ -268,7 +268,7 @@ export class TestReporter {
 - **Total:** ${suite.totalTests}
 - **Passed:** ${suite.passed} ✓
 - **Failed:** ${suite.failed} ✗
-- **Coverage:** ${(suite.coverage || 0).toFixed(2)}%
+- **Scheduled cases passed:** ${(suite.coverage || 0).toFixed(2)}%
 - **Duration:** ${suite.duration}ms
 
 `;
@@ -340,7 +340,7 @@ export class TestReporter {
       output += `──────────────────────────────────────────────────────\n`;
       output += `  Passed:     ${suite.passed}/${suite.totalTests}\n`;
       output += `  Failed:     ${suite.failed}\n`;
-      output += `  Coverage:   ${(suite.coverage || 0).toFixed(2)}%\n`;
+      output += `  Cases passed: ${(suite.coverage || 0).toFixed(2)}%\n`;
       output += `  Duration:   ${suite.duration}ms\n`;
 
       const failed = suite.tests.filter(t => !t.passed);

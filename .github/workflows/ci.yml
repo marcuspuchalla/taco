@@ -1,35 +1,46 @@
-name: CI
-
+name: CBOR observations
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
-
 jobs:
-  build-and-test:
+  fixtures-and-node:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-
+    timeout-minutes: 20
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
-
-      - name: Build containers
-        working-directory: ./docker
-        run: docker compose build
-
-      - name: Run test suite
-        working-directory: ./docker
-        run: docker compose up --abort-on-container-exit
-
-      - name: Upload test results
-        uses: actions/upload-artifact@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test && npm run build
+      - run: npm run test:matrix
+      - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: test-results
-          path: docker/reports/
-          retention-days: 30
+          name: node-observations
+          path: docker/reports/local
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        library: [python-cbor2, rust-ciborium, go-cbor, c-libcbor, java-cbor, csharp-cbor, php-cbor, ruby-cbor, perl-cbor]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - uses: docker/setup-buildx-action@v3
+      - run: bash docker/run-tests.sh ${{ matrix.library }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: observations-${{ matrix.library }}
+          path: docker/reports

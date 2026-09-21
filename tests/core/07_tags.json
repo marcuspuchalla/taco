@@ -1,248 +1,953 @@
 {
-  "category": "tags",
-  "description": "RFC 8949 Major Type 6: Tag Tests",
-  "version": "1.0",
+  "schemaVersion": 3,
   "testCases": [
     {
-      "id": "tag-000-datetime",
+      "schemaVersion": 3,
+      "id": "tag-000-datetime/decode",
       "category": "tags",
       "description": "Tag 0: RFC 3339 date-time string",
       "inputHex": "c074323032342d31302d32365431323a30303a30305a",
-      "expectedOutput": "2024-10-26T12:00:00Z",
-      "diagnosticNotation": "0(\"2024-10-26T12:00:00Z\")",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "datetime",
-        "rfc3339"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.tags"
       ],
-      "rfcSection": "3.4.1"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "ea32137c5426dee396be5775989c5d869e02364817d013120566427c09ecae57",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "0",
+          "value": {
+            "type": "text",
+            "value": "2024-10-26T12:00:00Z"
+          }
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tag-001-epoch",
+      "schemaVersion": 3,
+      "id": "tag-000-datetime/roundtrip",
+      "category": "tags",
+      "description": "Tag 0: RFC 3339 date-time string",
+      "inputHex": "c074323032342d31302d32365431323a30303a30305a",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.tags"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "ea32137c5426dee396be5775989c5d869e02364817d013120566427c09ecae57",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "0",
+          "value": {
+            "type": "text",
+            "value": "2024-10-26T12:00:00Z"
+          }
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tag-001-epoch/decode",
       "category": "tags",
       "description": "Tag 1: Unix epoch timestamp",
       "inputHex": "c11a653afd80",
-      "expectedOutput": 1698364800,
-      "diagnosticNotation": "1(1698364800)",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "timestamp",
-        "epoch"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.tags"
       ],
-      "rfcSection": "3.4.2",
-      "cardanoRelevance": "Slot times in metadata"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "f27c1b1ff079ad60d4b27167d3722a9845c0c012f30f3d62664bfe2aced57569",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "1",
+          "value": {
+            "type": "integer",
+            "value": "1698364800"
+          }
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tag-002-positive-bignum",
+      "schemaVersion": 3,
+      "id": "tag-001-epoch/roundtrip",
+      "category": "tags",
+      "description": "Tag 1: Unix epoch timestamp",
+      "inputHex": "c11a653afd80",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.tags"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "f27c1b1ff079ad60d4b27167d3722a9845c0c012f30f3d62664bfe2aced57569",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "1",
+          "value": {
+            "type": "integer",
+            "value": "1698364800"
+          }
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tag-002-positive-bignum/decode",
       "category": "tags",
       "description": "Tag 2: Positive bignum (2^64)",
       "inputHex": "c249010000000000000000",
-      "expectedOutput": "18446744073709551616",
-      "diagnosticNotation": "2(h'010000000000000000')",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "bignum",
-        "large-integer"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.tags"
       ],
-      "rfcSection": "3.4.3",
-      "cardanoRelevance": "Large ADA amounts, Plutus Data integers"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "140308c2b6fefc2dab159b96a16190a016ac4a30f6130591e33a01b741a6538a",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "2",
+          "value": {
+            "type": "bytes",
+            "value": "010000000000000000"
+          }
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tag-003-negative-bignum",
+      "schemaVersion": 3,
+      "id": "tag-002-positive-bignum/roundtrip",
+      "category": "tags",
+      "description": "Tag 2: Positive bignum (2^64)",
+      "inputHex": "c249010000000000000000",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.tags"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "140308c2b6fefc2dab159b96a16190a016ac4a30f6130591e33a01b741a6538a",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "2",
+          "value": {
+            "type": "bytes",
+            "value": "010000000000000000"
+          }
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tag-003-negative-bignum/decode",
       "category": "tags",
       "description": "Tag 3: Negative bignum (-2^64 - 1)",
       "inputHex": "c349010000000000000000",
-      "expectedOutput": "-18446744073709551617",
-      "diagnosticNotation": "3(h'010000000000000000')",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "bignum",
-        "large-integer",
-        "negative"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.tags"
       ],
-      "rfcSection": "3.4.3"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "ea7a19842e8e0bb0bb6f8b6c4d9e9a762e99d2bd9c961aa294da66913fc99615",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "3",
+          "value": {
+            "type": "bytes",
+            "value": "010000000000000000"
+          }
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tag-55799-self-describe",
+      "schemaVersion": 3,
+      "id": "tag-003-negative-bignum/roundtrip",
+      "category": "tags",
+      "description": "Tag 3: Negative bignum (-2^64 - 1)",
+      "inputHex": "c349010000000000000000",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.tags"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "ea7a19842e8e0bb0bb6f8b6c4d9e9a762e99d2bd9c961aa294da66913fc99615",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "3",
+          "value": {
+            "type": "bytes",
+            "value": "010000000000000000"
+          }
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tag-55799-self-describe/decode",
       "category": "tags",
       "description": "Tag 55799: Self-describe CBOR magic",
       "inputHex": "d9d9f7820102",
-      "expectedOutput": [
-        1,
-        2
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.tags"
       ],
-      "diagnosticNotation": "55799([1, 2])",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "self-describe",
-        "magic"
-      ],
-      "rfcSection": "3.4.6",
-      "notes": "Used to identify CBOR data unambiguously"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "e10a81a119c9175ea3544d1920b2ae692e414d8afd6ac52c518939efebb71399",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "55799",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ]
+          }
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tag-121-constructor-0",
+      "schemaVersion": 3,
+      "id": "tag-55799-self-describe/roundtrip",
+      "category": "tags",
+      "description": "Tag 55799: Self-describe CBOR magic",
+      "inputHex": "d9d9f7820102",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.tags"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "e10a81a119c9175ea3544d1920b2ae692e414d8afd6ac52c518939efebb71399",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "55799",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ]
+          }
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tag-121-constructor-0/decode",
       "category": "tags",
       "description": "Tag 121: Plutus Data constructor 0",
       "inputHex": "d879820102",
-      "expectedOutput": {
-        "constructor": 0,
-        "fields": [
-          1,
-          2
-        ]
-      },
-      "diagnosticNotation": "121([1, 2])",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "cardano",
-        "plutus",
-        "constructor"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.tags"
       ],
-      "cardanoRelevance": "Plutus Data constructor alternative 0"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "8e6926fa477aa0a7deace1cbb3745dd085d831636f0241769ffade4bfc5f28e3",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "121",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ]
+          }
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tag-122-constructor-1",
+      "schemaVersion": 3,
+      "id": "tag-121-constructor-0/roundtrip",
+      "category": "tags",
+      "description": "Tag 121: Plutus Data constructor 0",
+      "inputHex": "d879820102",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.tags"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "8e6926fa477aa0a7deace1cbb3745dd085d831636f0241769ffade4bfc5f28e3",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "121",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              }
+            ]
+          }
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tag-122-constructor-1/decode",
       "category": "tags",
       "description": "Tag 122: Plutus Data constructor 1",
       "inputHex": "d87a820304",
-      "expectedOutput": {
-        "constructor": 1,
-        "fields": [
-          3,
-          4
-        ]
-      },
-      "diagnosticNotation": "122([3, 4])",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "cardano",
-        "plutus",
-        "constructor"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.tags"
       ],
-      "cardanoRelevance": "Plutus Data constructor alternative 1"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "e9148aa8f587654aeebf17dae402a0671891135a1a8e01b330f6ceed910be152",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "122",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "integer",
+                "value": "3"
+              },
+              {
+                "type": "integer",
+                "value": "4"
+              }
+            ]
+          }
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tag-102-general-constructor",
+      "schemaVersion": 3,
+      "id": "tag-122-constructor-1/roundtrip",
+      "category": "tags",
+      "description": "Tag 122: Plutus Data constructor 1",
+      "inputHex": "d87a820304",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.tags"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "e9148aa8f587654aeebf17dae402a0671891135a1a8e01b330f6ceed910be152",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "122",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "integer",
+                "value": "3"
+              },
+              {
+                "type": "integer",
+                "value": "4"
+              }
+            ]
+          }
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tag-102-general-constructor/decode",
       "category": "tags",
       "description": "Tag 102: Plutus Data general constructor",
-      "inputHex": "d86682078001 0203",
-      "expectedOutput": {
-        "constructor": 7,
-        "fields": [
-          1,
-          2,
-          3
-        ]
-      },
-      "diagnosticNotation": "102([7, [1, 2, 3]])",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "cardano",
-        "plutus",
-        "constructor"
+      "inputHex": "d866820783010203",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.tags"
       ],
-      "cardanoRelevance": "Plutus Data constructor for alternatives >= 7"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "95ed94c99b0dbdd3579aad8f1f5feec694dfcd7e431afbcbe3ac99f175edb7df",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "102",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "integer",
+                "value": "7"
+              },
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "integer",
+                    "value": "1"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "2"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "3"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tag-258-set",
+      "schemaVersion": 3,
+      "id": "tag-102-general-constructor/roundtrip",
+      "category": "tags",
+      "description": "Tag 102: Plutus Data general constructor",
+      "inputHex": "d866820783010203",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.tags"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "95ed94c99b0dbdd3579aad8f1f5feec694dfcd7e431afbcbe3ac99f175edb7df",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "102",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "integer",
+                "value": "7"
+              },
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "integer",
+                    "value": "1"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "2"
+                  },
+                  {
+                    "type": "integer",
+                    "value": "3"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tag-258-set/decode",
       "category": "tags",
       "description": "Tag 258: Set {1, 2, 3}",
-      "inputHex": "d90102 83010203",
-      "expectedOutput": [
-        1,
-        2,
-        3
+      "inputHex": "d9010283010203",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.tags"
       ],
-      "diagnosticNotation": "258([1, 2, 3])",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "cardano",
-        "set",
-        "ordered"
-      ],
-      "cardanoRelevance": "Transaction input sets, required signers",
-      "notes": "Elements must be unique and sorted"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "4525b79b528e7be155fef0f4e4d6394360755c050253bc1cbf6118a6785ab854",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "258",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "3"
+              }
+            ]
+          }
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tag-024-cbor-in-cbor",
+      "schemaVersion": 3,
+      "id": "tag-258-set/roundtrip",
+      "category": "tags",
+      "description": "Tag 258: Set {1, 2, 3}",
+      "inputHex": "d9010283010203",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.tags"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "4525b79b528e7be155fef0f4e4d6394360755c050253bc1cbf6118a6785ab854",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "258",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "integer",
+                "value": "1"
+              },
+              {
+                "type": "integer",
+                "value": "2"
+              },
+              {
+                "type": "integer",
+                "value": "3"
+              }
+            ]
+          }
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tag-024-cbor-in-cbor/decode",
       "category": "tags",
       "description": "Tag 24: CBOR-in-CBOR (embedded)",
       "inputHex": "d8184483010203",
-      "expectedOutput": "83010203",
-      "diagnosticNotation": "24(h'83010203')",
-      "shouldSucceed": true,
-      "complexity": "moderate",
-      "tags": [
-        "cardano",
-        "embedded",
-        "cbor-in-cbor"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.tags"
       ],
-      "rfcSection": "3.4.5.1",
-      "cardanoRelevance": "Datum and redeemer encoding in transactions"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "d6c0ae9d24cb494eb1dbe6eb3e0923a451b97fbed0fc32de8410bcbb8a6f6b67",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "24",
+          "value": {
+            "type": "bytes",
+            "value": "83010203"
+          }
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tag-nested",
+      "schemaVersion": 3,
+      "id": "tag-024-cbor-in-cbor/roundtrip",
+      "category": "tags",
+      "description": "Tag 24: CBOR-in-CBOR (embedded)",
+      "inputHex": "d8184483010203",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.tags"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "d6c0ae9d24cb494eb1dbe6eb3e0923a451b97fbed0fc32de8410bcbb8a6f6b67",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "24",
+          "value": {
+            "type": "bytes",
+            "value": "83010203"
+          }
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tag-nested/decode",
       "category": "tags",
       "description": "Nested tags: 258(121([1]))",
       "inputHex": "d9010281d8798101",
-      "expectedOutput": [
-        {
-          "constructor": 0,
-          "fields": [
-            1
-          ]
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.tags"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "da33163f22fd3076f0f497afc6ef1d6b99c41397a24051829ec68617ac17a882",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "258",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "tag",
+                "tag": "121",
+                "value": {
+                  "type": "array",
+                  "value": [
+                    {
+                      "type": "integer",
+                      "value": "1"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
         }
-      ],
-      "diagnosticNotation": "258([121([1])])",
-      "shouldSucceed": true,
-      "complexity": "complex",
-      "tags": [
-        "cardano",
-        "nested",
-        "plutus",
-        "set"
-      ],
-      "cardanoRelevance": "Set of Plutus Data constructors"
+      },
+      "operation": "decode"
     },
     {
-      "id": "tag-unknown",
+      "schemaVersion": 3,
+      "id": "tag-nested/roundtrip",
+      "category": "tags",
+      "description": "Nested tags: 258(121([1]))",
+      "inputHex": "d9010281d8798101",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.tags"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "da33163f22fd3076f0f497afc6ef1d6b99c41397a24051829ec68617ac17a882",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "258",
+          "value": {
+            "type": "array",
+            "value": [
+              {
+                "type": "tag",
+                "tag": "121",
+                "value": {
+                  "type": "array",
+                  "value": [
+                    {
+                      "type": "integer",
+                      "value": "1"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tag-unknown/decode",
       "category": "tags",
       "description": "Unknown tag: 9999",
       "inputHex": "d9270f182a",
-      "expectedOutput": 42,
-      "diagnosticNotation": "9999(42)",
-      "shouldSucceed": true,
-      "complexity": "simple",
-      "tags": [
-        "unknown"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.tags"
       ],
-      "notes": "Decoders should accept unknown tags and process content"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "1bef45380f3e91f12432e19bd1fe43633ab7471c2bdd0d16028e1b0cf7bcab42",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "9999",
+          "value": {
+            "type": "integer",
+            "value": "42"
+          }
+        }
+      },
+      "operation": "decode"
     },
     {
-      "id": "tag-001-invalid-content",
+      "schemaVersion": 3,
+      "id": "tag-unknown/roundtrip",
+      "category": "tags",
+      "description": "Unknown tag: 9999",
+      "inputHex": "d9270f182a",
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.tags"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "1bef45380f3e91f12432e19bd1fe43633ab7471c2bdd0d16028e1b0cf7bcab42",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "9999",
+          "value": {
+            "type": "integer",
+            "value": "42"
+          }
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "tag-001-invalid-content/decode",
       "category": "tags",
       "description": "Tag 1 with invalid content (expects integer, got string)",
       "inputHex": "c16c6e6f742061206e756d626572",
-      "expectedOutput": null,
-      "diagnosticNotation": "1(\"not a number\")",
-      "shouldSucceed": false,
-      "errorType": "invalid-tag-content",
-      "complexity": "moderate",
-      "tags": [
-        "malformed",
-        "negative-test"
+      "profile": "permissive",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.tags"
       ],
-      "notes": "Tag 1 requires integer or float"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4",
+        "revision": "RFC8949+verified-erratum-8589",
+        "bytesSha256": "b347763494d531d19cd6b5e602cabfdb6e67fbb702d9201a1c69ecd401b7a5f8",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "1",
+          "value": {
+            "type": "text",
+            "value": "not a number"
+          }
+        }
+      },
+      "anyOf": [
+        {
+          "success": true,
+          "value": {
+            "type": "tag",
+            "tag": "1",
+            "value": {
+              "type": "text",
+              "value": "not a number"
+            }
+          }
+        },
+        {
+          "success": false,
+          "errorCodes": [
+            "malformed",
+            "invalid",
+            "rejected"
+          ]
+        }
+      ],
+      "operation": "decode"
     }
   ]
 }

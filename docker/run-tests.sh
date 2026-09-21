@@ -1,83 +1,32 @@
-#!/bin/bash
-#
-# TACO - Docker Test Runner
-# Usage: ./run-tests.sh [options]
-#
-# Options:
-#   --build      Force rebuild of containers
-#   --parallel   Run library containers in parallel (default)
-#   --sequential Run library containers one at a time
-#   --clean      Remove containers and images after run
-#   --help       Show this help message
-#
-
-set -e
-
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-cd "$SCRIPT_DIR"
-
-# Default options
-BUILD_FLAG=""
-CLEAN_AFTER=false
-
-# Parse arguments
-while [[ $# -gt 0 ]]; do
-    case $1 in
-        --build)
-            BUILD_FLAG="--build"
-            shift
-            ;;
-        --clean)
-            CLEAN_AFTER=true
-            shift
-            ;;
-        --help)
-            head -20 "$0" | tail -n +2 | sed 's/^# //'
-            exit 0
-            ;;
-        *)
-            echo "Unknown option: $1"
-            exit 1
-            ;;
-    esac
+#!/usr/bin/env bash
+set -euo pipefail
+TACO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$TACO_ROOT"
+npm test
+npm run build
+export GIT_SHA="$(git rev-parse HEAD)"
+export SOURCE_DIFF_SHA256="$(git diff HEAD --binary | shasum -a 256 | cut -d ' ' -f 1)"
+mkdir -p docker/reports
+# Optional service names select a reproducible subset; all 26 are the default.
+if [[ $# -gt 0 ]]; then
+  services=("$@")
+else
+  services=($(node -e 'const x=require("./docker/libraries.json");console.log([...x.node,...x.native].join(" "))'))
+fi
+export CONTAINERS="$(printf '%s:8080,' "${services[@]}")"
+CONTAINERS="${CONTAINERS%,}"
+cd docker
+trap 'docker compose down --remove-orphans >/dev/null 2>&1 || true' EXIT
+# Shared Node image serves one isolated library per container.
+docker compose build test-runner
+for service in "${services[@]}"; do
+  if [[ "$service" == node-* ]]; then docker compose build node-nachos; break; fi
 done
-
-echo "========================================"
-echo "  TACO - Docker Runner"
-echo "========================================"
-echo ""
-
-# Create reports directory
-mkdir -p reports
-
-# Build and run
-echo "Starting containers..."
-docker compose up $BUILD_FLAG --abort-on-container-exit --exit-code-from test-runner
-
-# Show results
-echo ""
-echo "========================================"
-echo "  Test Results"
-echo "========================================"
-echo ""
-
-if [ -f "reports/summary.json" ]; then
-    cat reports/summary.json | python3 -c "
-import sys, json
-data = json.load(sys.stdin)
-print('Rankings:')
-for i, r in enumerate(data['rankings']):
-    medal = ['🥇', '🥈', '🥉'][i] if i < 3 else '  '
-    print(f\"{medal} {i+1}. {r['name']}: {r['passRate']}% ({r['passed']}/{r['total']})\")
-" 2>/dev/null || cat reports/summary.json
-fi
-
-# Cleanup if requested
-if [ "$CLEAN_AFTER" = true ]; then
-    echo ""
-    echo "Cleaning up..."
-    docker compose down --rmi local --volumes
-fi
-
-echo ""
-echo "Reports saved to: $SCRIPT_DIR/reports/"
+for service in "${services[@]}"; do
+  if [[ "$service" != node-* ]]; then docker compose build "$service"; fi
+done
+docker compose up -d --wait --wait-timeout 120 "${services[@]}"
+docker inspect $(docker compose ps -q) --format '{{json .}}' > reports/runtime-containers.jsonl
+docker image inspect $(docker compose images -q | sort -u) > reports/runtime-images.json
+# docker compose run propagates the runner's status, including unavailable adapters.
+docker compose run --rm --no-deps test-runner

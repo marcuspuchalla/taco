@@ -1,96 +1,603 @@
 {
-  "category": "metadata",
-  "description": "CIP-25 NFT Metadata Tests",
-  "version": "1.0",
+  "schemaVersion": 3,
   "testCases": [
     {
-      "id": "cip25-simple-nft",
+      "schemaVersion": 3,
+      "id": "cip25-simple-nft/decode",
       "category": "metadata",
       "description": "CIP-25: Simple NFT with name and image",
       "inputHex": "a163373231a1581caaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1464e4654303031a2646e616d656c4d79204669727374204e465465696d6167657835697066733a2f2f516d586e6e797566647a41574c3543715a32526e534e67506276436331414c543733733665705072526e5a315879",
-      "expectedOutput": {
-        "721": {
-          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
-            "4e4654303031": {
-              "name": "My First NFT",
-              "image": "ipfs://QmXnnyufdzAWL5CqZ2RnSNgPbvCc1ALT73s6epPrRnZ1Xy"
-            }
-          }
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.metadata"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "a5a8d061f537f844547271a8bdb2a6bf2eb0204c82a23f78977dab9ec7846205",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "721"
+              },
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "bytes",
+                      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                    },
+                    {
+                      "type": "map",
+                      "value": [
+                        [
+                          {
+                            "type": "bytes",
+                            "value": "4e4654303031"
+                          },
+                          {
+                            "type": "map",
+                            "value": [
+                              [
+                                {
+                                  "type": "text",
+                                  "value": "name"
+                                },
+                                {
+                                  "type": "text",
+                                  "value": "My First NFT"
+                                }
+                              ],
+                              [
+                                {
+                                  "type": "text",
+                                  "value": "image"
+                                },
+                                {
+                                  "type": "text",
+                                  "value": "ipfs://QmXnnyufdzAWL5CqZ2RnSNgPbvCc1ALT73s6epPrRnZ1Xy"
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
         }
       },
-      "diagnosticNotation": "{\"721\": {h'AA...': {h'NFT001': {...}}}}",
-      "shouldSucceed": true,
-      "complexity": "complex",
-      "tags": [
-        "cardano",
-        "metadata",
-        "cip-25",
-        "nft"
-      ],
-      "cardanoRelevance": "CIP-25 NFT metadata standard (label 721)",
-      "cip": "CIP-25"
+      "operation": "decode"
     },
     {
-      "id": "cip25-nft-with-description",
+      "schemaVersion": 3,
+      "id": "cip25-simple-nft/roundtrip",
+      "category": "metadata",
+      "description": "CIP-25: Simple NFT with name and image",
+      "inputHex": "a163373231a1581caaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1464e4654303031a2646e616d656c4d79204669727374204e465465696d6167657835697066733a2f2f516d586e6e797566647a41574c3543715a32526e534e67506276436331414c543733733665705072526e5a315879",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.metadata"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "a5a8d061f537f844547271a8bdb2a6bf2eb0204c82a23f78977dab9ec7846205",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "721"
+              },
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "bytes",
+                      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                    },
+                    {
+                      "type": "map",
+                      "value": [
+                        [
+                          {
+                            "type": "bytes",
+                            "value": "4e4654303031"
+                          },
+                          {
+                            "type": "map",
+                            "value": [
+                              [
+                                {
+                                  "type": "text",
+                                  "value": "name"
+                                },
+                                {
+                                  "type": "text",
+                                  "value": "My First NFT"
+                                }
+                              ],
+                              [
+                                {
+                                  "type": "text",
+                                  "value": "image"
+                                },
+                                {
+                                  "type": "text",
+                                  "value": "ipfs://QmXnnyufdzAWL5CqZ2RnSNgPbvCc1ALT73s6epPrRnZ1Xy"
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip25-nft-with-description/decode",
       "category": "metadata",
       "description": "CIP-25: NFT with name, image, and description",
       "inputHex": "a163373231a1581cbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbba148546f6b656e303031a3646e616d65725370616365204578706c6f7265722023343265696d61676570697066733a2f2f516d486173683132336b6465736372697074696f6e7641206272617665207370616365206578706c6f726572",
-      "expectedOutput": {
-        "721": {
-          "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": {
-            "546f6b656e303031": {
-              "name": "Space Explorer #42",
-              "image": "ipfs://QmHash123",
-              "description": "A brave space explorer"
-            }
-          }
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.metadata"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "bf43e4448cdcdb32f205bc60845e9443834444b6bb98d8c21dcda8747fe4cf3a",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "721"
+              },
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "bytes",
+                      "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                    },
+                    {
+                      "type": "map",
+                      "value": [
+                        [
+                          {
+                            "type": "bytes",
+                            "value": "546f6b656e303031"
+                          },
+                          {
+                            "type": "map",
+                            "value": [
+                              [
+                                {
+                                  "type": "text",
+                                  "value": "name"
+                                },
+                                {
+                                  "type": "text",
+                                  "value": "Space Explorer #42"
+                                }
+                              ],
+                              [
+                                {
+                                  "type": "text",
+                                  "value": "image"
+                                },
+                                {
+                                  "type": "text",
+                                  "value": "ipfs://QmHash123"
+                                }
+                              ],
+                              [
+                                {
+                                  "type": "text",
+                                  "value": "description"
+                                },
+                                {
+                                  "type": "text",
+                                  "value": "A brave space explorer"
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
         }
       },
-      "diagnosticNotation": "{\"721\": {...}}",
-      "shouldSucceed": true,
-      "complexity": "complex",
-      "tags": [
-        "cardano",
-        "metadata",
-        "cip-25",
-        "nft"
-      ],
-      "cip": "CIP-25"
+      "operation": "decode"
     },
     {
-      "id": "cip25-nft-with-files",
+      "schemaVersion": 3,
+      "id": "cip25-nft-with-description/roundtrip",
+      "category": "metadata",
+      "description": "CIP-25: NFT with name, image, and description",
+      "inputHex": "a163373231a1581cbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbba148546f6b656e303031a3646e616d65725370616365204578706c6f7265722023343265696d61676570697066733a2f2f516d486173683132336b6465736372697074696f6e7641206272617665207370616365206578706c6f726572",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.metadata"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "bf43e4448cdcdb32f205bc60845e9443834444b6bb98d8c21dcda8747fe4cf3a",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "721"
+              },
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "bytes",
+                      "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                    },
+                    {
+                      "type": "map",
+                      "value": [
+                        [
+                          {
+                            "type": "bytes",
+                            "value": "546f6b656e303031"
+                          },
+                          {
+                            "type": "map",
+                            "value": [
+                              [
+                                {
+                                  "type": "text",
+                                  "value": "name"
+                                },
+                                {
+                                  "type": "text",
+                                  "value": "Space Explorer #42"
+                                }
+                              ],
+                              [
+                                {
+                                  "type": "text",
+                                  "value": "image"
+                                },
+                                {
+                                  "type": "text",
+                                  "value": "ipfs://QmHash123"
+                                }
+                              ],
+                              [
+                                {
+                                  "type": "text",
+                                  "value": "description"
+                                },
+                                {
+                                  "type": "text",
+                                  "value": "A brave space explorer"
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip25-nft-with-files/decode",
       "category": "metadata",
       "description": "CIP-25: NFT with files array",
       "inputHex": "a163373231a1581ccccccccccccccccccccccccccccccccccccccccccccccccccccccccca146417274303031a3646e616d656b4469676974616c2041727465696d6167656e697066733a2f2f516d496d6167656566696c657381a3646e616d65697468756d626e61696c696d656469615479706569696d6167652f706e67637372636e697066733a2f2f516d5468756d62",
-      "expectedOutput": {
-        "721": {
-          "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
-            "417274303031": {
-              "name": "Digital Art",
-              "image": "ipfs://QmImage",
-              "files": [
-                {
-                  "name": "thumbnail",
-                  "mediaType": "image/png",
-                  "src": "ipfs://QmThumb"
-                }
-              ]
-            }
-          }
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.metadata"
+      ],
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "99779c4c6415666e4a00cf69fd696ba7fdd5efc3dd792fc2d53d848649c62ce6",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "721"
+              },
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "bytes",
+                      "value": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+                    },
+                    {
+                      "type": "map",
+                      "value": [
+                        [
+                          {
+                            "type": "bytes",
+                            "value": "417274303031"
+                          },
+                          {
+                            "type": "map",
+                            "value": [
+                              [
+                                {
+                                  "type": "text",
+                                  "value": "name"
+                                },
+                                {
+                                  "type": "text",
+                                  "value": "Digital Art"
+                                }
+                              ],
+                              [
+                                {
+                                  "type": "text",
+                                  "value": "image"
+                                },
+                                {
+                                  "type": "text",
+                                  "value": "ipfs://QmImage"
+                                }
+                              ],
+                              [
+                                {
+                                  "type": "text",
+                                  "value": "files"
+                                },
+                                {
+                                  "type": "array",
+                                  "value": [
+                                    {
+                                      "type": "map",
+                                      "value": [
+                                        [
+                                          {
+                                            "type": "text",
+                                            "value": "name"
+                                          },
+                                          {
+                                            "type": "text",
+                                            "value": "thumbnail"
+                                          }
+                                        ],
+                                        [
+                                          {
+                                            "type": "text",
+                                            "value": "mediaType"
+                                          },
+                                          {
+                                            "type": "text",
+                                            "value": "image/png"
+                                          }
+                                        ],
+                                        [
+                                          {
+                                            "type": "text",
+                                            "value": "src"
+                                          },
+                                          {
+                                            "type": "text",
+                                            "value": "ipfs://QmThumb"
+                                          }
+                                        ]
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
         }
       },
-      "diagnosticNotation": "{\"721\": {...files: [...]}}",
-      "shouldSucceed": true,
-      "complexity": "extreme",
-      "tags": [
-        "cardano",
-        "metadata",
-        "cip-25",
-        "nft",
-        "files"
+      "operation": "decode"
+    },
+    {
+      "schemaVersion": 3,
+      "id": "cip25-nft-with-files/roundtrip",
+      "category": "metadata",
+      "description": "CIP-25: NFT with files array",
+      "inputHex": "a163373231a1581ccccccccccccccccccccccccccccccccccccccccccccccccccccccccca146417274303031a3646e616d656b4469676974616c2041727465696d6167656e697066733a2f2f516d496d6167656566696c657381a3646e616d65697468756d626e61696c696d656469615479706569696d6167652f706e67637372636e697066733a2f2f516d5468756d62",
+      "profile": "permissive",
+      "layer": "cardano-structure",
+      "requirementIds": [
+        "cardano.metadata"
       ],
-      "cip": "CIP-25",
-      "cardanoRelevance": "NFT with additional files (thumbnails, etc.)"
+      "origin": {
+        "kind": "synthetic",
+        "source": "https://github.com/IntersectMBO/cardano-ledger",
+        "revision": "ae2c8912b204d11e102faeb617b6faa6a8c9f934",
+        "bytesSha256": "99779c4c6415666e4a00cf69fd696ba7fdd5efc3dd792fc2d53d848649c62ce6",
+        "oracle": "Independent TACO RFC 8949 wire oracle; does not assert ledger validity"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "map",
+          "value": [
+            [
+              {
+                "type": "text",
+                "value": "721"
+              },
+              {
+                "type": "map",
+                "value": [
+                  [
+                    {
+                      "type": "bytes",
+                      "value": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+                    },
+                    {
+                      "type": "map",
+                      "value": [
+                        [
+                          {
+                            "type": "bytes",
+                            "value": "417274303031"
+                          },
+                          {
+                            "type": "map",
+                            "value": [
+                              [
+                                {
+                                  "type": "text",
+                                  "value": "name"
+                                },
+                                {
+                                  "type": "text",
+                                  "value": "Digital Art"
+                                }
+                              ],
+                              [
+                                {
+                                  "type": "text",
+                                  "value": "image"
+                                },
+                                {
+                                  "type": "text",
+                                  "value": "ipfs://QmImage"
+                                }
+                              ],
+                              [
+                                {
+                                  "type": "text",
+                                  "value": "files"
+                                },
+                                {
+                                  "type": "array",
+                                  "value": [
+                                    {
+                                      "type": "map",
+                                      "value": [
+                                        [
+                                          {
+                                            "type": "text",
+                                            "value": "name"
+                                          },
+                                          {
+                                            "type": "text",
+                                            "value": "thumbnail"
+                                          }
+                                        ],
+                                        [
+                                          {
+                                            "type": "text",
+                                            "value": "mediaType"
+                                          },
+                                          {
+                                            "type": "text",
+                                            "value": "image/png"
+                                          }
+                                        ],
+                                        [
+                                          {
+                                            "type": "text",
+                                            "value": "src"
+                                          },
+                                          {
+                                            "type": "text",
+                                            "value": "ipfs://QmThumb"
+                                          }
+                                        ]
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      "operation": "roundtrip"
     }
   ]
 }
