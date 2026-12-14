@@ -9,7 +9,7 @@ import { EXTENSION_OPERATIONS } from '../shared/nachos-extensions.mjs';
 export { deepEqual } from '../shared/protocol.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const RUNNER_VERSION = '3.0.0';
+const RUNNER_VERSION = '3.1.0';
 const TIMEOUT_MS = Number(process.env.TIMEOUT_MS || 10000);
 const hash = value => createHash('sha256').update(value).digest('hex');
 export const normalizeResult = value => legacyToTyped(value);
@@ -121,11 +121,17 @@ export function summarize(tests, catalog = []) {
   }
   const requirements = catalog.map(requirement => {
     const cases = tests.filter(test => test.requirementIds.includes(requirement.id));
-    return { ...requirement, total: cases.length, passed: cases.filter(test => test.passed).length, status: !cases.length ? 'not_tested' : cases.every(test => test.passed) ? 'pass' : cases.some(test => test.passed) ? 'partial' : 'fail' };
+    const passed = cases.filter(test => test.passed).length;
+    const unsupported = cases.filter(test => test.category === 'unsupported').length;
+    const notTested = cases.filter(test => test.category === 'not_tested').length;
+    const status = notTested === cases.length ? 'not_tested'
+      : unsupported === cases.length ? 'unsupported'
+      : passed === cases.length ? 'pass' : passed ? 'partial' : 'fail';
+    return { ...requirement, total: cases.length, passed, unsupported, notTested, status };
   });
   const bridgeErrors = tests.filter(test => test.category === 'bridge_error').length;
   const adapterLimitations = tests.filter(test => test.category === 'adapter_limitation').length;
-  return { total: tests.length, passed: tests.filter(test => test.passed).length, bridgeErrors, adapterLimitations, eligibleForRanking: bridgeErrors === 0 && adapterLimitations === 0, groups, requirements, coveredRequirements: requirements.filter(r => r.status === 'pass').length, requirementDenominator: requirements.length };
+  return { total: tests.length, passed: tests.filter(test => test.passed).length, bridgeErrors, adapterLimitations, eligibleForRanking: tests.length > 0 && bridgeErrors === 0 && adapterLimitations === 0 && !tests.some(test => test.category === 'not_tested'), groups, requirements, coveredRequirements: requirements.filter(r => r.status === 'pass').length, requirementDenominator: requirements.length };
 }
 
 async function waitForContainer(container) {
@@ -186,6 +192,14 @@ export async function main() {
   await writeFile(join(reportDir, 'summary.json'), JSON.stringify(summary, null, 2) + '\n');
   let markdown = `# CBOR coverage observations\n\nCorpus: \`${provenance.corpusSha256}\`\n\nOperations and profiles are scored separately. Every scheduled case remains in its denominator. Unsupported features, adapter limitations, and failures are visible. Rows with adapter or infrastructure faults are ineligible for ranking. These are observed adapter results, not claims of full protocol or cryptographic validity.\n\n| Library | Actual version | Passed / scheduled | Complete requirements / catalog | Ranking eligible |\n| --- | --- | --- | --- | --- |\n`;
   for (const row of results) markdown += `| ${row.container} | ${row.health.version ?? 'unknown'} | ${row.summary.passed}/${row.summary.total} | ${row.summary.coveredRequirements}/${catalog.length} | ${!row.adapterInvalid && row.summary.eligibleForRanking ? 'yes' : 'no'} |\n`;
+  markdown += '\n## Requirement comparison\n\nPass means every scheduled assertion passed. Partial means some did. Unsupported describes the adapter interface.\n';
+  for (const row of results) {
+    markdown += '\n### ' + row.container + '\n\n';
+    for (const status of ['pass','partial','fail','unsupported','not_tested']) {
+      const matching = row.summary.requirements.filter(r => r.status === status);
+      if (matching.length) markdown += '- ' + status + ' (' + matching.length + ') ' + matching.map(r => r.id).join(', ') + '\n';
+    }
+  }
   for (const row of results) { markdown += `\n## ${row.container}\n\n| Profile / operation | Passed | Scheduled | Categories |\n| --- | --- | --- | --- |\n`; for (const [name, group] of Object.entries(row.summary.groups)) markdown += `| ${name} | ${group.passed} | ${group.total} | ${JSON.stringify(group.categories)} |\n`; }
   await writeFile(join(reportDir, 'TEST_RESULTS.md'), markdown);
   await writeFile(join(reportDir, 'README_TABLE.md'), markdown.slice(0, markdown.indexOf('\n## ')));

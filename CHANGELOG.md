@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [0.5.0] - 2026-12-14
+
+- Compare 3,228 operations across 52 requirements, including embedded CBOR, base encodings, labeled sequences and selected RFC 9165 and RFC 9741 controls.
+- Distinguish unsupported, untested and failed requirements. Add direct Node benchmarks and pin Nachos 0.5.0.
+
 ## [1.0.0] - 2025-12-01
 
 ### Added

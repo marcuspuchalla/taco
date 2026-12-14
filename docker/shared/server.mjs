@@ -74,6 +74,8 @@ export async function startServer(id, port = 8080, host = '0.0.0.0') {
     } catch (error) { send({ success: false, error: { code: 'bridge_error', message: error.message } }, 500); }
   });
   await new Promise(resolve => server.listen(port, host, resolve));
+  // Long matrices leave pooled connections idle while other adapters run.
+  server.keepAliveTimeout = 60000;
   server.on('close', () => { codec?.terminate(); for (const task of pending.values()) clearTimeout(task.timer); });
   return { server, health, port: server.address().port };
 }

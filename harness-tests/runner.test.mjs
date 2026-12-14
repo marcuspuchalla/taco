@@ -69,3 +69,13 @@ test('unsupported extensions and backend faults cannot satisfy negative validati
     assert.equal(result.passed,false,code);
   }
 });
+test('requirement reports distinguish missing capability, unavailable tests and wrong results', () => {
+  const cases = ['unsupported','not_tested','mismatch','pass'].map(category => ({
+    ...base, category, passed: category === 'pass', requirementIds: [category]
+  }));
+  const summary = summarize(cases, cases.map(c => ({ id: c.category })));
+  assert.deepEqual(summary.requirements.map(r => r.status), ['unsupported','not_tested','fail','pass']);
+  assert.equal(summary.eligibleForRanking, false);
+  assert.equal(summary.coveredRequirements, 1);
+  assert.equal(summary.requirementDenominator, 4);
+});

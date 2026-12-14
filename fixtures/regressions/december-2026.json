@@ -1,0 +1,981 @@
+{
+  "schemaVersion": 3,
+  "testCases": [
+    {
+      "schemaVersion": 3,
+      "id": "rfc8949.embedded-item-embedded-invalid-date",
+      "description": "embedded invalid date",
+      "category": "regressions",
+      "inputHex": "d81842c000",
+      "profile": "rfc8949",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.embedded-item"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4.5.1",
+        "bytesSha256": "715959cdd5cea3743a6b652fbefb350d3a2216fce4471c36e59a2ea52034a33e"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "24",
+          "value": {
+            "type": "bytes",
+            "value": "c000"
+          }
+        }
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc8949.embedded-item-embedded-duplicate-keys",
+      "description": "embedded duplicate keys",
+      "category": "regressions",
+      "inputHex": "d81845a201000101",
+      "profile": "rfc8949",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.embedded-item"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4.5.1",
+        "bytesSha256": "349403e115a9443ec3492214686ccf46fa19fe480029c2aadaf799920866e9e8"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "24",
+          "value": {
+            "type": "bytes",
+            "value": "a201000101"
+          }
+        }
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc8949.embedded-item-embedded-invalid-utf8",
+      "description": "embedded invalid utf8",
+      "category": "regressions",
+      "inputHex": "d8184261ff",
+      "profile": "rfc8949",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.embedded-item"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4.5.1",
+        "bytesSha256": "1653cc1318003f5d8dca8652b3f9d693976742c0793de2d7426c0930a2a0a925"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "24",
+          "value": {
+            "type": "bytes",
+            "value": "61ff"
+          }
+        }
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc8949.embedded-item-chunked-item",
+      "description": "chunked item",
+      "category": "regressions",
+      "inputHex": "d8185f4118412aff",
+      "profile": "rfc8949",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.embedded-item"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4.5.1",
+        "bytesSha256": "cddadc0fcb871850fe5aa222bfb62245ecd3081ab9ba0d32439def02c88675db"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "24",
+          "value": {
+            "type": "bytes",
+            "value": "182a"
+          }
+        }
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc8949.embedded-item-empty",
+      "description": "empty",
+      "category": "regressions",
+      "inputHex": "d81840",
+      "profile": "rfc8949",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.embedded-item"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4.5.1",
+        "bytesSha256": "bbea0557003f68aaa181cf430afdbec6d6259558c23a1f0eba3076bbe5ea388f"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "malformed",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc8949.embedded-item-two-items",
+      "description": "two items",
+      "category": "regressions",
+      "inputHex": "d818420102",
+      "profile": "rfc8949",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.embedded-item"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4.5.1",
+        "bytesSha256": "9eae3aa856239f07b596e430968c9dc99c97a55c8ed976edfbae8a52f89f0142"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "malformed",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc8949.embedded-item-truncated",
+      "description": "truncated",
+      "category": "regressions",
+      "inputHex": "d8184118",
+      "profile": "rfc8949",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.embedded-item"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4.5.1",
+        "bytesSha256": "0a00c568e18dc4a8980e6e3723949c1ae32b494674cf6bcb02afe1cd64135758"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "malformed",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc8949.base-encoding-padded",
+      "description": "padded",
+      "category": "regressions",
+      "inputHex": "d8226459513d3d",
+      "profile": "rfc8949",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.base-encoding"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4.5.3",
+        "bytesSha256": "925542051935e1f9f3bbc34e0a9a9ad69617fe340c4d7d8284e4738f9c8f45ac"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "34",
+          "value": {
+            "type": "text",
+            "value": "YQ=="
+          }
+        }
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc8949.base-encoding-url",
+      "description": "url",
+      "category": "regressions",
+      "inputHex": "d821625951",
+      "profile": "rfc8949",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.base-encoding"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4.5.3",
+        "bytesSha256": "c358872f86bdb8a35c9ce6b0d3e8f012a8e0c4fcc36c8cc2a74118d9e533fe65"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "33",
+          "value": {
+            "type": "text",
+            "value": "YQ"
+          }
+        }
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc8949.base-encoding-empty",
+      "description": "empty",
+      "category": "regressions",
+      "inputHex": "d82260",
+      "profile": "rfc8949",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.base-encoding"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4.5.3",
+        "bytesSha256": "dbe87bfd9478f277a327b909136d1aa273fdb6ff789a047d35ce456c23825e7b"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "34",
+          "value": {
+            "type": "text",
+            "value": ""
+          }
+        }
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc8949.base-encoding-url-padding",
+      "description": "url padding",
+      "category": "regressions",
+      "inputHex": "d8216459513d3d",
+      "profile": "rfc8949",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.base-encoding"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4.5.3",
+        "bytesSha256": "8498d51136702ea509fb66a2eeb0c9f257004c153a4448940dc47011a11fa418"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "malformed",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc8949.base-encoding-missing-padding",
+      "description": "missing padding",
+      "category": "regressions",
+      "inputHex": "d822625951",
+      "profile": "rfc8949",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.base-encoding"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4.5.3",
+        "bytesSha256": "4b3b7f8fcc32ac0cf14b062aa8d863a0dbe7f44db299c26c796c79677379033d"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "malformed",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc8949.base-encoding-nonzero-pad-bits",
+      "description": "nonzero pad bits",
+      "category": "regressions",
+      "inputHex": "d8226459523d3d",
+      "profile": "rfc8949",
+      "layer": "core",
+      "requirementIds": [
+        "rfc8949.base-encoding"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4.5.3",
+        "bytesSha256": "e01095b9a0d39d763a433d3475dee4d5888167c737a1e336487526c4a12b48d3"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "malformed",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "iana.embedded-sequence-empty",
+      "description": "empty",
+      "category": "regressions",
+      "inputHex": "d83f40",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "iana.embedded-sequence"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.iana.org/assignments/cbor-tags/cbor-tags.xhtml",
+        "bytesSha256": "b30f72b96e51e754474ad2636de60d9d8e9cbb01122fc3691ab2e31071e30a52"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "63",
+          "value": {
+            "type": "bytes",
+            "value": ""
+          }
+        }
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "iana.embedded-sequence-two-items",
+      "description": "two items",
+      "category": "regressions",
+      "inputHex": "d83f420102",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "iana.embedded-sequence"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.iana.org/assignments/cbor-tags/cbor-tags.xhtml",
+        "bytesSha256": "33eec130f167fa9bfb1a90223581b00c24c7f7d58b6bf26555e44dc6e74443a9"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "63",
+          "value": {
+            "type": "bytes",
+            "value": "0102"
+          }
+        }
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "iana.embedded-sequence-chunked",
+      "description": "chunked",
+      "category": "regressions",
+      "inputHex": "d83f5f4118412aff",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "iana.embedded-sequence"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.iana.org/assignments/cbor-tags/cbor-tags.xhtml",
+        "bytesSha256": "9603193f9ee57c03eda6038d0c871148b255838cf377eca5840dd05f935d70aa"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "63",
+          "value": {
+            "type": "bytes",
+            "value": "182a"
+          }
+        }
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "iana.embedded-sequence-truncated-final",
+      "description": "truncated final",
+      "category": "regressions",
+      "inputHex": "d83f420118",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "iana.embedded-sequence"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.iana.org/assignments/cbor-tags/cbor-tags.xhtml",
+        "bytesSha256": "aca60ad6e5cd5e80f8dc85f7d463ac5b91da43655b02342444f3b269ea54e98a"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "malformed",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "iana.embedded-sequence-wrong-type",
+      "description": "wrong type",
+      "category": "regressions",
+      "inputHex": "d83f80",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "iana.embedded-sequence"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.iana.org/assignments/cbor-tags/cbor-tags.xhtml",
+        "bytesSha256": "2a0e1f8c8f2101109c2bbd5d0eaa22a807ff7e626087b5bb048f588dedc2b2c3"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "malformed",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "iana.embedded-sequence-break",
+      "description": "break",
+      "category": "regressions",
+      "inputHex": "d83f41ff",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "iana.embedded-sequence"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.iana.org/assignments/cbor-tags/cbor-tags.xhtml",
+        "bytesSha256": "069c3ad4bf7a971a74a22da176478dbd038341a62d43ffae38b699cd34fb7297"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "malformed",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9277.sequence-label-published-label",
+      "description": "published label",
+      "category": "regressions",
+      "inputHex": "d9d9f8da6374021243424f52",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9277.sequence-label"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9277.html#section-2.3",
+        "bytesSha256": "ec27147cafb882e694025f98ab37e6d0f2f950f46638afed15debec40a269576"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "tag",
+          "tag": "55800",
+          "value": {
+            "type": "tag",
+            "tag": "1668547090",
+            "value": {
+              "type": "bytes",
+              "value": "424f52"
+            }
+          }
+        }
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9277.sequence-label-wrong-marker",
+      "description": "wrong marker",
+      "category": "regressions",
+      "inputHex": "d9d9f8da6374021243424f53",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9277.sequence-label"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9277.html#section-2.3",
+        "bytesSha256": "78ae576b4d1f60aa48e061c9c565a572ada404e3e0edd5a88c22230733450900"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "malformed",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9277.sequence-label-text-marker",
+      "description": "text marker",
+      "category": "regressions",
+      "inputHex": "d9d9f8da6374021263424f52",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9277.sequence-label"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9277.html#section-2.3",
+        "bytesSha256": "0f1543f206e156b51e3c246877e12133c73bc15bb50c9a2743bdd76f05c5886c"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "malformed",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9277.sequence-label-no-protocol",
+      "description": "no protocol",
+      "category": "regressions",
+      "inputHex": "d9d9f843424f52",
+      "profile": "registered",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9277.sequence-label"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9277.html#section-2.3",
+        "bytesSha256": "6699e3a53f68e7116ed50bdff1ac9da803e1197309eda8c0581c2111648eca1a"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid",
+          "malformed",
+          "rejected"
+        ]
+      },
+      "operations": [
+        "decode"
+      ]
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9165.controls-plus-true",
+      "description": "CDDL .plus match",
+      "category": "regressions",
+      "inputHex": "03",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9165.controls"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9165.html",
+        "bytesSha256": "084fed08b978af4d7d196a7446a86b58009e636b611db16211b65a9aadff29c5"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "operations": [
+        "cddl-validate"
+      ],
+      "options": {
+        "schema": "root = 1 .plus 2"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9165.controls-plus-false",
+      "description": "CDDL .plus mismatch",
+      "category": "regressions",
+      "inputHex": "04",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9165.controls"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9165.html",
+        "bytesSha256": "e52d9c508c502347344d8c07ad91cbd6068afc75ff6292f062a09ca381c89e71"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid"
+        ]
+      },
+      "operations": [
+        "cddl-validate"
+      ],
+      "options": {
+        "schema": "root = 1 .plus 2"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9165.controls-cat-true",
+      "description": "CDDL .cat match",
+      "category": "regressions",
+      "inputHex": "626162",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9165.controls"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9165.html",
+        "bytesSha256": "ecdd97405c79b408ee7791029d05d2b57893d9b06a1282531e0df729daefcef5"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "operations": [
+        "cddl-validate"
+      ],
+      "options": {
+        "schema": "root = \"a\" .cat \"b\""
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9165.controls-cat-false",
+      "description": "CDDL .cat mismatch",
+      "category": "regressions",
+      "inputHex": "626163",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9165.controls"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9165.html",
+        "bytesSha256": "268a6cb0fda1c6f872af9fada6e289f31abeb8a9c2e18104ef29a65f0898448d"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid"
+        ]
+      },
+      "operations": [
+        "cddl-validate"
+      ],
+      "options": {
+        "schema": "root = \"a\" .cat \"b\""
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9741.controls-hex-true",
+      "description": "CDDL .hex match",
+      "category": "regressions",
+      "inputHex": "624646",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9741.controls"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9741.html",
+        "bytesSha256": "cd7fbaa6e592ebb16b76740c5dd74196c9e5b9b11ac98d377b246c3f273c4452"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "operations": [
+        "cddl-validate"
+      ],
+      "options": {
+        "schema": "root = tstr .hex h'ff'"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9741.controls-hex-false",
+      "description": "CDDL .hex mismatch",
+      "category": "regressions",
+      "inputHex": "624645",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9741.controls"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9741.html",
+        "bytesSha256": "db30d9a71301e855327a2711fbc92bf77e5cee1c53b9da91452839bf04a88d65"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid"
+        ]
+      },
+      "operations": [
+        "cddl-validate"
+      ],
+      "options": {
+        "schema": "root = tstr .hex h'ff'"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9741.controls-base10-true",
+      "description": "CDDL .base10 match",
+      "category": "regressions",
+      "inputHex": "623432",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9741.controls"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9741.html",
+        "bytesSha256": "9fa6eb003f14425eb9c8e6baacfbcaab26257357b829c7bfa74ffcc4f31c1780"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "operations": [
+        "cddl-validate"
+      ],
+      "options": {
+        "schema": "root = tstr .base10 42"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9741.controls-base10-false",
+      "description": "CDDL .base10 mismatch",
+      "category": "regressions",
+      "inputHex": "623433",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9741.controls"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9741.html",
+        "bytesSha256": "9363eaa993870cd359391f65a251e449990cda3b7b562a01f5e66c2dd362f7bf"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid"
+        ]
+      },
+      "operations": [
+        "cddl-validate"
+      ],
+      "options": {
+        "schema": "root = tstr .base10 42"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9741.controls-b64u-true",
+      "description": "CDDL .b64u match",
+      "category": "regressions",
+      "inputHex": "625951",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9741.controls"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9741.html",
+        "bytesSha256": "5f0aa30b59cde2d1824c1ab57284c55f0592b745e563daa5b5147bddfd8eefb2"
+      },
+      "expected": {
+        "success": true,
+        "value": {
+          "type": "simple",
+          "value": 21
+        }
+      },
+      "operations": [
+        "cddl-validate"
+      ],
+      "options": {
+        "schema": "root = tstr .b64u h'61'"
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "id": "rfc9741.controls-b64u-false",
+      "description": "CDDL .b64u mismatch",
+      "category": "regressions",
+      "inputHex": "625967",
+      "profile": "permissive",
+      "layer": "extension",
+      "requirementIds": [
+        "rfc9741.controls"
+      ],
+      "origin": {
+        "kind": "normative-regression",
+        "source": "https://www.rfc-editor.org/rfc/rfc9741.html",
+        "bytesSha256": "5b12cf855f82db6de0caef33dcc0a35056e38f8486b7473fd86c5a2fcd09ab3c"
+      },
+      "expected": {
+        "success": false,
+        "errorCodes": [
+          "invalid"
+        ]
+      },
+      "operations": [
+        "cddl-validate"
+      ],
+      "options": {
+        "schema": "root = tstr .b64u h'61'"
+      }
+    }
+  ]
+}

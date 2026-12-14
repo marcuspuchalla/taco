@@ -274,5 +274,41 @@
     "source": "https://www.rfc-editor.org/rfc/rfc9581.html",
     "layer": "extension",
     "claim": "All associated assertions and operations must pass; does not imply entire RFC compliance"
+  },
+  {
+    "id": "rfc8949.embedded-item",
+    "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4.5.1",
+    "claim": "Tag 24 contains one well-formed encoded item. Embedded validity is independent.",
+    "layer": "core"
+  },
+  {
+    "id": "rfc8949.base-encoding",
+    "source": "https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4.5.3",
+    "claim": "Base64 padding, base64url and zero pad bits.",
+    "layer": "core"
+  },
+  {
+    "id": "iana.embedded-sequence",
+    "source": "https://www.iana.org/assignments/cbor-tags/cbor-tags.xhtml",
+    "claim": "Tag 63 contains an RFC 8742 sequence of zero or more well-formed items.",
+    "layer": "extension"
+  },
+  {
+    "id": "rfc9277.sequence-label",
+    "source": "https://www.rfc-editor.org/rfc/rfc9277.html#section-2.3",
+    "claim": "Recognize the 12-byte labeled sequence header and its exact BOR byte marker.",
+    "layer": "extension"
+  },
+  {
+    "id": "rfc9165.controls",
+    "source": "https://www.rfc-editor.org/rfc/rfc9165.html",
+    "layer": "extension",
+    "claim": "Paired positive and negative CDDL controls for .plus, .cat"
+  },
+  {
+    "id": "rfc9741.controls",
+    "source": "https://www.rfc-editor.org/rfc/rfc9741.html",
+    "layer": "extension",
+    "claim": "Paired positive and negative CDDL controls for .hex, .base10, .b64u"
   }
 ]
