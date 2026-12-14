@@ -10,11 +10,26 @@ import { decode as cborX } from 'cbor-x'
 import { decode as cborg } from 'cborg'
 import { decode as cbor2 } from 'cbor2'
 import cbor from 'cbor'
+// Compare against the previous shipped codec on the same host and process.
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { pathToFileURL } from 'node:url'
+const dir = mkdtempSync(join(tmpdir(), 'taco-baseline-'))
+let baseline
+try {
+  execFileSync('tar', ['-xzf', fileURLToPath(new URL('../vendor/marcuspuchalla-nachos-0.5.0.tgz', import.meta.url)), '-C', dir, 'package/dist', 'package/package.json'])
+  baseline = (await import(pathToFileURL(join(dir, 'package/dist/index.js')).href)).decode
+} finally {
+  rmSync(dir, { recursive: true, force: true })
+}
 const codecs = {
+  'Nachos baseline': bytes => baseline(bytes, {allowTrailingData:false}).value,
   '@marcuspuchalla/nachos': bytes => nachos(bytes, {allowTrailingData:false}).value,
   'cbor-x': cborX, cborg, cbor2, cbor: bytes => cbor.decodeFirstSync(bytes)
 }
 const version = name => {
+  if (name === 'Nachos baseline') return '0.5.0'
   let dir = dirname(fileURLToPath(import.meta.resolve(name)))
   while (dirname(dir) !== dir) {
     try {
@@ -48,7 +63,8 @@ for (const [name,decode] of Object.entries(codecs)) {
       assert.equal(sum,count*expected.length)
       return count*1000/elapsed
     }
-    batch()
+    // Let quick decoders warm up too. Short batches otherwise measure JIT startup.
+    for (let i=0; i<3; i++) batch()
     rates.push(Math.round(Array.from({length:7},batch).sort((a,b)=>a-b)[3]))
   }
   console.log('| '+[name,version(name),...rates].join(' | ')+' |')

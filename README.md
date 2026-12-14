@@ -1,6 +1,6 @@
 # TACO — CBOR ecosystem observations
 
-TACO 0.5.0 compares named CBOR requirements across independent libraries using the same reviewed corpus. It has 3,228 operations, 52 catalog requirements, 26 adapters across ten languages, and a reviewed Nachos 0.5.0 tarball. Unsupported profiles, native data-model limitations, codec bugs and infrastructure faults are visible; passing a corpus is not full RFC or ledger compliance.
+TACO 0.6.0 compares named CBOR requirements across independent libraries using the same reviewed corpus. It has 3,252 operations, 55 catalog requirements, 26 adapters across ten languages, and a reviewed Nachos 0.6.0 tarball. Unsupported profiles, native data-model limitations, codec bugs and infrastructure faults are visible; passing a corpus is not full RFC or ledger compliance.
 
 Use Node 24 (`nvm use`). `npm ci --ignore-scripts && npm test && npm run build` validates the harness, fixture expectations and generated files. `npm run test:matrix` runs the 17 Node libraries in separate processes. `npm run docker:test` builds and runs all 26 containers; `bash docker/run-tests.sh node-nachos python-cbor2` selects an explicit subset. These commands propagate infrastructure failures. Reports are written to `docker/reports`, including per-profile/operation counts, requirement drill-down, actual versions and artifact provenance.
 
@@ -8,7 +8,7 @@ Use Node 24 (`nvm use`). `npm ci --ignore-scripts && npm test && npm run build` 
 
 See [protocol 3](docker/PROTOCOL.md), the [requirement catalog](fixtures/requirements.json), and [library catalog](docs/library-catalog.json). All six former roadmap requirements now have explicit assertions: incremental sequences, RFC 9164, RFC 9581, CDDL, CIP-21 and COSE signature verification. Extension operations are negotiated independently; an adapter without an exposed operation reports unsupported, which is not evidence that its wider ecosystem lacks that functionality. Raw generic tag preservation is reported separately from optional semantics. The reviewed Nachos archive is vendored for reproducible installs. Published observations retain the source, library versions and execution limits of each run.
 
-Run `npm run benchmark` for direct, correctness-checked Node decoding measurements. The [December measurements](docs/benchmark-2026-12.md) separate codec throughput from HTTP and adapter overhead. Results vary with CPU and workload. The legacy tables below and the September container reports describe earlier snapshots. CI artifacts contain the current per-adapter reports.
+Run `npm run benchmark` for direct, correctness-checked Node decoding measurements. The [0.6.0 measurements](docs/benchmark-06.md) separate codec throughput from HTTP and adapter overhead. Results vary with CPU and workload. The legacy tables below and the September container reports describe earlier snapshots. CI artifacts contain the current per-adapter reports.
 
 <details>
 <summary>Earlier project notes (historical)</summary>

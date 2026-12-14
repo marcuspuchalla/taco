@@ -309,6 +309,24 @@
     "id": "rfc9741.controls",
     "source": "https://www.rfc-editor.org/rfc/rfc9741.html",
     "layer": "extension",
-    "claim": "Paired positive and negative CDDL controls for .hex, .base10, .b64u"
+    "claim": "Paired positive and negative CDDL controls for .hex, .base10, .b64u, .hexuc, .hexlc, .b64c, .b32 and .h32"
+  },
+  {
+    "id": "iana.rational",
+    "source": "https://peteroupc.github.io/CBOR/rational.html",
+    "layer": "extension",
+    "claim": "Validate signed numerators and positive integer denominators in tag 30."
+  },
+  {
+    "id": "rfc3986.uri",
+    "source": "https://www.rfc-editor.org/rfc/rfc3986.html",
+    "layer": "extension",
+    "claim": "Check generic URI syntax in tag 32, including authority, escaping and IPv6."
+  },
+  {
+    "id": "cose.mac0",
+    "source": "https://www.rfc-editor.org/rfc/rfc9052.html#section-6.2",
+    "layer": "extension",
+    "claim": "Verify COSE_Mac0 HMAC 256/256 against a published message with positive and tampered controls."
   }
 ]
